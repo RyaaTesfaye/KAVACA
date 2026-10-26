@@ -1,0 +1,179 @@
+[gd_scene load_steps=16 format=3 uid="uid://dfn7ceb5tuaqv"]
+
+[ext_resource type="Texture2D" uid="uid://cqwckaq8phumc" path="res://assets/sprites/characters/Player.png" id="1_63gmd"]
+[ext_resource type="Script" uid="uid://djhbc37wawq8y" path="res://scripts/controllers/player_controllers.gd" id="1_evu54"]
+[ext_resource type="Script" uid="uid://lqokrotn77fd" path="res://components/state_machine/state_machine.gd" id="3_20a5v"]
+[ext_resource type="Script" uid="uid://dxaverhdpicll" path="res://components/state_machine/idle.gd" id="4_66m18"]
+[ext_resource type="Script" uid="uid://c1mlbm0wwxc8" path="res://components/state_machine/move.gd" id="5_hnx7c"]
+[ext_resource type="Script" uid="uid://dvggqog7215oc" path="res://components/state_machine/dash.gd" id="6_0vfx5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_evu54"]
+radius = 4.0
+height = 8.0
+
+[sub_resource type="Animation" id="Animation_tohjq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_sbyux"]
+resource_name = "idle_atas"
+length = 1.20002
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15, 16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_evu54"]
+resource_name = "idle_bawah"
+length = 1.20002
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_20a5v"]
+resource_name = "idle_horizon"
+length = 1.20002
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_hnx7c"]
+resource_name = "run_atas"
+step = 0.166667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [30, 31, 32, 33, 34, 35]
+}
+
+[sub_resource type="Animation" id="Animation_k40r0"]
+resource_name = "run_bawah"
+length = 1.20002
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [18, 19, 20, 21, 22, 23]
+}
+
+[sub_resource type="Animation" id="Animation_66m18"]
+resource_name = "run_horizon"
+length = 1.00002
+loop_mode = 1
+step = 0.166667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hnx7c"]
+_data = {
+&"RESET": SubResource("Animation_tohjq"),
+&"idle_atas": SubResource("Animation_sbyux"),
+&"idle_bawah": SubResource("Animation_evu54"),
+&"idle_horizon": SubResource("Animation_20a5v"),
+&"run_atas": SubResource("Animation_hnx7c"),
+&"run_bawah": SubResource("Animation_k40r0"),
+&"run_horizon": SubResource("Animation_66m18")
+}
+
+[node name="baskara" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_evu54")
+durasi_dash = 0.2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_63gmd")
+offset = Vector2(0, -8)
+hframes = 6
+vframes = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CapsuleShape2D_evu54")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_hnx7c")
+}
+
+[node name="DashTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.54, 2.54)
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_20a5v")
+metadata/_custom_type_script = "uid://lqokrotn77fd"
+
+[node name="idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_66m18")
+
+[node name="move" type="Node" parent="StateMachine"]
+script = ExtResource("5_hnx7c")
+
+[node name="dash" type="Node" parent="StateMachine"]
+script = ExtResource("6_0vfx5")

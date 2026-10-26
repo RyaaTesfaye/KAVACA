@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cushyvah3hs05"]
+
+[ext_resource type="Texture2D" uid="uid://dhwl0l38jslwn" path="res://icon.svg" id="1_0e48y"]
+[ext_resource type="PackedScene" uid="uid://dfn7ceb5tuaqv" path="res://scenes/actors/player/baskara.tscn" id="2_epypp"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 644.0
+offset_bottom = 372.0
+texture = ExtResource("1_0e48y")
+
+[node name="baskara" parent="." instance=ExtResource("2_epypp")]
