@@ -140,6 +140,7 @@ _data = {
 }
 
 [node name="baskara" type="CharacterBody2D"]
+y_sort_enabled = true
 motion_mode = 1
 script = ExtResource("1_evu54")
 durasi_dash = 0.2

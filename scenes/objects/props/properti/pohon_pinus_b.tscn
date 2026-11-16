@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://sca1p8pwkhc2"]
+
+[ext_resource type="Texture2D" uid="uid://k0vg41ta1qjr" path="res://assets/tilesets/Trees/Big_Spruce_tree.png" id="1_xl333"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceqeo"]
+atlas = ExtResource("1_xl333")
+region = Rect2(64, 0, 64, 80)
+
+[node name="pohonPinusB" type="Sprite2D"]
+y_sort_enabled = true
+position = Vector2(0, -24)
+texture = SubResource("AtlasTexture_ceqeo")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(0, 20)
+polygon = PackedVector2Array(-5, -2, 4, -3, 6, 3, 0, 4, -7, 3)
