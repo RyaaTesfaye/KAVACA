@@ -4,7 +4,7 @@ extends Node
 
 signal pindah_state(state_baru :String)
 
-var player : CharacterBody2D
+var aktor : CharacterBody2D
 
 func masuk():
 	pass

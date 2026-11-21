@@ -1,8 +1,8 @@
 extends State
 
 func masuk():
-	player.velocity = player.velocity.normalized() * (player.speed * player.kecepatan_dash)
-	player.dash_timer.wait_time = player.durasi_dash
-	player.dash_timer.start()
-	await player.dash_timer.timeout
+	aktor.velocity = aktor.velocity.normalized() * (aktor.speed * aktor.kecepatan_dash)
+	aktor.dash_timer.wait_time = aktor.durasi_dash
+	aktor.dash_timer.start()
+	await aktor.dash_timer.timeout
 	pindah_state.emit("Idle")
