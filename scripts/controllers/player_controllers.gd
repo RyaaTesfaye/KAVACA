@@ -2,9 +2,9 @@ extends CharacterBody2D
 
 
 @export var speed = 100
-@export var kecepatan_dash = 2.5
+@export var kecepatan_dash = 7
 @export var durasi_dash = 0.5
-@export var hp = 5
+@export var hp = 100
 @export var kebal : bool = false
 
 @onready var sprite = $Sprite2D

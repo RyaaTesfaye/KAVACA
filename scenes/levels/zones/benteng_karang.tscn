@@ -1,15 +1,18 @@
-[gd_scene load_steps=79 format=3 uid="uid://8gmbjxjeudll"]
+[gd_scene load_steps=85 format=3 uid="uid://8gmbjxjeudll"]
 
 [ext_resource type="Texture2D" uid="uid://b2royg8ni0m8h" path="res://assets/tilesets/Tiles/Grass/Grass_Tiles_2.png" id="1_1f8tk"]
 [ext_resource type="Texture2D" uid="uid://cr0ba17yxp58l" path="res://assets/tilesets/Tiles/Grass/Grass_2_Middle.png" id="2_dhv5p"]
 [ext_resource type="Texture2D" uid="uid://cdk2l1iflvlag" path="res://assets/tilesets/Tiles/Cliff/Stone_Cliff_2_Tile.png" id="3_s1dmf"]
+[ext_resource type="Texture2D" uid="uid://bj2akxrovjgar" path="res://assets/tilesets/Tiles/Cave/Cave_Floor_2.png" id="4_d4eq8"]
 [ext_resource type="Texture2D" uid="uid://ciydhuxpghtdf" path="res://assets/tilesets/Tiles/Waterfall/Waterfall_2.png" id="4_ngpcw"]
 [ext_resource type="Texture2D" uid="uid://vjk61jt5g3kw" path="res://assets/tilesets/Tiles/Water/Water_Middle_Anim_1.png" id="5_7vtpx"]
 [ext_resource type="Texture2D" uid="uid://cpcnypdgfdjbp" path="res://assets/tilesets/Tiles/Water/Water_Middle_Anim_2.png" id="6_20j6v"]
 [ext_resource type="Texture2D" uid="uid://bv83r5jfvspf5" path="res://assets/tilesets/Tiles/Water/Water_Tile_2_Anim.png" id="7_epo25"]
 [ext_resource type="Texture2D" uid="uid://b642ylp48872f" path="res://assets/tilesets/Trees/Medium_Spruce_Tree.png" id="8_ej7xu"]
 [ext_resource type="Texture2D" uid="uid://k0vg41ta1qjr" path="res://assets/tilesets/Trees/Big_Spruce_tree.png" id="9_3ekeg"]
+[ext_resource type="Texture2D" uid="uid://bkldv3tfi3igr" path="res://assets/tilesets/Tiles/Cave/Cave_Floor_Middle.png" id="9_3u5yq"]
 [ext_resource type="Texture2D" uid="uid://c7dgw2gwaepkp" path="res://assets/tilesets/Outdoor decoration/Camp_Decor.png" id="10_5sdl4"]
+[ext_resource type="Texture2D" uid="uid://c2hiajxofftjl" path="res://assets/tilesets/Tiles/Beach/Beach_Tiles.png" id="10_vl4ap"]
 [ext_resource type="Texture2D" uid="uid://bit7kbxqd7fnv" path="res://assets/tilesets/Outdoor decoration/Well.png" id="11_d4eq8"]
 [ext_resource type="Texture2D" uid="uid://ojms0cht7815" path="res://assets/tilesets/Tiles/Waterfall/Waterfall_2_tanah.png" id="12_3u5yq"]
 [ext_resource type="Texture2D" uid="uid://desbsu4ehvlbs" path="res://assets/tilesets/Tiles/Bridge/Bridge_Wood.png" id="13_vl4ap"]
@@ -163,6 +166,23 @@ texture = ExtResource("2_dhv5p")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t4nth"]
 texture = ExtResource("3_s1dmf")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ujnsp"]
+texture = ExtResource("4_d4eq8")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xjkau"]
 texture = ExtResource("4_ngpcw")
@@ -386,6 +406,91 @@ texture = ExtResource("7_epo25")
 1:4/0 = 0
 0:4/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i7tnn"]
+texture = ExtResource("9_3u5yq")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5m34l"]
+texture = ExtResource("10_vl4ap")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+19:0/0 = 0
+20:0/0 = 0
+21:0/0 = 0
+22:0/0 = 0
+23:0/0 = 0
+24:0/0 = 0
+25:0/0 = 0
+26:0/0 = 0
+27:0/0 = 0
+28:0/0 = 0
+29:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+19:1/0 = 0
+20:1/0 = 0
+21:1/0 = 0
+22:1/0 = 0
+23:1/0 = 0
+24:1/0 = 0
+25:1/0 = 0
+26:1/0 = 0
+27:1/0 = 0
+28:1/0 = 0
+29:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+17:2/0 = 0
+20:2/0 = 0
+21:2/0 = 0
+22:2/0 = 0
+25:2/0 = 0
+26:2/0 = 0
+27:2/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_5sdl4"]
 sources/0 = SubResource("TileSetAtlasSource_5o483")
 sources/1 = SubResource("TileSetAtlasSource_6jqwf")
@@ -394,6 +499,9 @@ sources/4 = SubResource("TileSetAtlasSource_xjkau")
 sources/5 = SubResource("TileSetAtlasSource_4iog4")
 sources/6 = SubResource("TileSetAtlasSource_ej7xu")
 sources/7 = SubResource("TileSetAtlasSource_3ekeg")
+sources/3 = SubResource("TileSetAtlasSource_ujnsp")
+sources/8 = SubResource("TileSetAtlasSource_i7tnn")
+sources/9 = SubResource("TileSetAtlasSource_5m34l")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j5tl1"]
 texture = ExtResource("8_ej7xu")
