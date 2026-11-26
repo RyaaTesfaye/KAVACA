@@ -2,10 +2,13 @@ extends CharacterBody2D
 
 
 @export var speed = 100
-@export var kecepatan_dash = 7
+@export var kecepatan_dash = 3
 @export var durasi_dash = 0.5
-@export var hp = 100
 @export var kebal : bool = false
+@export var max_stamina: float = 100.0
+@export var biaya_dash: float = 35.0      
+@export var regen_stamina: float = 35.0   
+var stamina: float = 100.0
 
 @onready var sprite = $Sprite2D
 @onready var anim = $AnimationPlayer
@@ -19,10 +22,15 @@ var last_anim_dir = "_bawah"
 
 func _ready() -> void:
 	state_machine.inisialisasi(self)
+	GlobalSignal.stamina_berubah.emit(stamina, max_stamina)
 	
 	
 func _physics_process(delta: float) -> void:
 	move_and_slide()
+	
+	if stamina < max_stamina:
+		stamina = min(stamina + regen_stamina * delta, max_stamina)
+		GlobalSignal.stamina_berubah.emit(stamina, max_stamina)
 		
 		
 	
@@ -44,13 +52,12 @@ func update_arah():
 		
 
 
-func _on_hurtbox_kena_hit(damage_masuk: int) -> void:
+func _on_hurtbox_kena_hit(damage_masuk: int,posisi_penyerang: Vector2) -> void:
 	if kebal:
 		return
-	hp -= damage_masuk
+	GameManager.ubah_hp(-damage_masuk)
 	
-	if hp <= 0:
-		hp = 0
+	if GameManager.hp <= 0:
 		anim.play("collapse")
 		
 	kebal = true
@@ -61,4 +68,14 @@ func _on_hurtbox_kena_hit(damage_masuk: int) -> void:
 func _on_timer_kebal_timeout() -> void:
 	kebal = false
 	sprite.modulate.a = 1
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pakai_potion"):
+		if GameManager.pakai_potion():
+			efek_heal()
+			
+func efek_heal() -> void:
+	sprite.modulate = Color(0.4, 1.0, 0.4)
+	var tween = create_tween()
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.25)
 	

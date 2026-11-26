@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbowt05trs3d1"]
+
+[ext_resource type="Texture2D" uid="uid://bl0g8atan3eer" path="res://assets/sprites/environment/Ruins/portal_on.png" id="1_qrjw7"]
+[ext_resource type="Texture2D" uid="uid://bb8ft3144nq6o" path="res://assets/sprites/environment/Ruins/portal_off.png" id="2_4f8tn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alloc"]
+atlas = ExtResource("1_qrjw7")
+region = Rect2(0, 0, 74, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ls17"]
+atlas = ExtResource("2_4f8tn")
+region = Rect2(0, 0, 74, 73)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bnnok"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alloc")
+}],
+"loop": true,
+"name": &"hidup",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ls17")
+}],
+"loop": true,
+"name": &"mati",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nrr6j"]
+radius = 45.0444
+
+[node name="PortalBoss" type="Area2D"]
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -44)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_bnnok")
+animation = &"mati"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -45)
+shape = SubResource("CircleShape2D_nrr6j")

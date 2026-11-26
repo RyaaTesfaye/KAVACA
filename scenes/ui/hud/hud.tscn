@@ -1,0 +1,177 @@
+[gd_scene load_steps=22 format=3 uid="uid://b6ovtmkonv71k"]
+
+[ext_resource type="Texture2D" uid="uid://cth6ddm01nybe" path="res://assets/sprites/ui/bar hp kavaca.png" id="1_a660p"]
+[ext_resource type="Script" uid="uid://dwkuctd7ew1ba" path="res://scenes/ui/hud/hud.gd" id="1_m7evv"]
+[ext_resource type="Texture2D" uid="uid://bljcxh3rsr3f" path="res://assets/sprites/ui/isi bar hp kavaca.png" id="2_m7evv"]
+[ext_resource type="Texture2D" uid="uid://2s6adnnabcmd" path="res://assets/sprites/ui/bar dash kavaca.png" id="3_7kkr4"]
+[ext_resource type="Texture2D" uid="uid://d1lsk1rfwaxqk" path="res://assets/sprites/ui/isi bar dash kavaca.png" id="4_o6s6k"]
+[ext_resource type="Texture2D" uid="uid://ckhntqv86djfe" path="res://assets/sprites/ui/koin kavaca.png" id="5_ct28o"]
+[ext_resource type="Texture2D" uid="uid://bw1g2t72v24hp" path="res://assets/sprites/ui/Button Pause.png" id="6_devq0"]
+[ext_resource type="Texture2D" uid="uid://my4qsr61x6ep" path="res://assets/sprites/ui/Pause Hover.png" id="7_a3iiw"]
+[ext_resource type="Texture2D" uid="uid://c850tlm06jap2" path="res://assets/sprites/ui/potion kavaca.png" id="8_tsfp7"]
+[ext_resource type="Texture2D" uid="uid://brex0p52hmuwe" path="res://assets/sprites/ui/armor enable.png" id="9_y6bai"]
+[ext_resource type="Texture2D" uid="uid://cban0e2ic5est" path="res://assets/sprites/ui/armor disable.png" id="10_qd53f"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m7evv"]
+font_size = 33
+
+[sub_resource type="LabelSettings" id="LabelSettings_7kkr4"]
+font_size = 27
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkg7y"]
+atlas = ExtResource("9_y6bai")
+region = Rect2(0, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr60q"]
+atlas = ExtResource("10_qd53f")
+region = Rect2(0, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48s3h"]
+atlas = ExtResource("9_y6bai")
+region = Rect2(57, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncqqj"]
+atlas = ExtResource("10_qd53f")
+region = Rect2(57, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdayf"]
+atlas = ExtResource("9_y6bai")
+region = Rect2(114, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_211po"]
+atlas = ExtResource("10_qd53f")
+region = Rect2(114, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m3cg"]
+atlas = ExtResource("9_y6bai")
+region = Rect2(171, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne1ra"]
+atlas = ExtResource("10_qd53f")
+region = Rect2(171, 0, 56, 56)
+
+[node name="hud" type="CanvasLayer"]
+script = ExtResource("1_m7evv")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="KiriAtas" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="HPbar" type="TextureProgressBar" parent="MarginContainer/KiriAtas"]
+custom_minimum_size = Vector2(230.4, 45.6)
+layout_mode = 2
+texture_under = ExtResource("1_a660p")
+texture_progress = ExtResource("2_m7evv")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/KiriAtas"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+
+[node name="Dashbar" type="TextureProgressBar" parent="MarginContainer/KiriAtas/MarginContainer"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+texture_under = ExtResource("3_7kkr4")
+texture_progress = ExtResource("4_o6s6k")
+
+[node name="KananAtas" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="KoinIcon" type="TextureRect" parent="MarginContainer/KananAtas"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("5_ct28o")
+
+[node name="KoinLabel" type="Label" parent="MarginContainer/KananAtas"]
+layout_mode = 2
+text = "120"
+label_settings = SubResource("LabelSettings_m7evv")
+
+[node name="Control" type="Control" parent="MarginContainer/KananAtas"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="PauseButton" type="TextureButton" parent="MarginContainer/KananAtas"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture_normal = ExtResource("6_devq0")
+texture_hover = ExtResource("7_a3iiw")
+stretch_mode = 5
+
+[node name="KiriBawah" type="Control" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Potion" type="TextureRect" parent="MarginContainer/KiriBawah"]
+custom_minimum_size = Vector2(45, 55)
+layout_mode = 0
+offset_right = 22.0
+offset_bottom = 30.0
+texture = ExtResource("8_tsfp7")
+
+[node name="LabelPotion" type="Label" parent="MarginContainer/KiriBawah"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 10.0
+offset_right = 85.0
+offset_bottom = 47.0
+text = "x3"
+label_settings = SubResource("LabelSettings_7kkr4")
+
+[node name="TengahBawah" type="HBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 8
+
+[node name="SlotHelm" type="TextureButton" parent="MarginContainer/TengahBawah"]
+custom_minimum_size = Vector2(85, 85)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_gkg7y")
+texture_disabled = SubResource("AtlasTexture_nr60q")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SlotChest" type="TextureButton" parent="MarginContainer/TengahBawah"]
+custom_minimum_size = Vector2(85, 85)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_48s3h")
+texture_disabled = SubResource("AtlasTexture_ncqqj")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SlotLegs" type="TextureButton" parent="MarginContainer/TengahBawah"]
+custom_minimum_size = Vector2(85, 85)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_rdayf")
+texture_disabled = SubResource("AtlasTexture_211po")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SlotBoots" type="TextureButton" parent="MarginContainer/TengahBawah"]
+custom_minimum_size = Vector2(85, 85)
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = SubResource("AtlasTexture_8m3cg")
+texture_disabled = SubResource("AtlasTexture_ne1ra")
+ignore_texture_size = true
+stretch_mode = 5

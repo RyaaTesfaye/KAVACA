@@ -1,6 +1,6 @@
 extends State
 
-@export var gerak_serang: float = 120.0
+@export var gerak_serang: float = 80.0
 @export var rem_serang: float = 600.0
 
 var step_attack : int = 0

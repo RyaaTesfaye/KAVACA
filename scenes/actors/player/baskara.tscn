@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://dfn7ceb5tuaqv"]
+[gd_scene load_steps=39 format=3 uid="uid://dfn7ceb5tuaqv"]
 
 [ext_resource type="Texture2D" uid="uid://bj43wmblkvgfm" path="res://assets/sprites/characters/Player.png" id="1_63gmd"]
 [ext_resource type="Script" uid="uid://djhbc37wawq8y" path="res://scripts/controllers/player_controllers.gd" id="1_evu54"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://c1mlbm0wwxc8" path="res://components/state_machine/move.gd" id="5_hnx7c"]
 [ext_resource type="Script" uid="uid://dvggqog7215oc" path="res://components/state_machine/dash.gd" id="6_0vfx5"]
 [ext_resource type="Script" uid="uid://dtndeqdy3g7o2" path="res://components/state_machine/attack.gd" id="7_66m18"]
+[ext_resource type="PackedScene" uid="uid://b6ovtmkonv71k" path="res://scenes/ui/hud/hud.tscn" id="10_oigyk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_evu54"]
 radius = 4.0
@@ -817,7 +818,6 @@ collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_evu54")
-durasi_dash = 0.2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_63gmd")
@@ -892,6 +892,8 @@ script = ExtResource("6_0vfx5")
 [node name="attack" type="Node" parent="StateMachine"]
 script = ExtResource("7_66m18")
 metadata/_custom_type_script = "uid://cotofxjlioyiw"
+
+[node name="hud" parent="." instance=ExtResource("10_oigyk")]
 
 [connection signal="timeout" from="TimerKebal" to="." method="_on_timer_kebal_timeout"]
 [connection signal="kena_hit" from="Hurtbox" to="." method="_on_hurtbox_kena_hit"]

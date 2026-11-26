@@ -4,7 +4,10 @@ class_name Slime
 @export var speed: float = 50.0
 @export var max_hp: int = 3
 @export var radius_patroli: float = 100
-@export var jarak_maks_kejar : float = 200
+@export var jarak_maks_kejar : float = 300
+@export var kuat_knockback: float = 100
+@export var rem_knockback: float = 800.0 
+var arah_knockback: Vector2 = Vector2.ZERO
 
 var posisi_awal: Vector2
 var hp: int
@@ -23,15 +26,17 @@ func _ready():
 	posisi_awal = global_position
 
 
-func _on_hurtbox_kena_hit(damage_masuk: int) -> void:
-	hp -= damage_masuk
-	
+func _on_hurtbox_kena_hit(damage_masuk: int,posisi_penyerang : Vector2) -> void:
 	if is_dead:
 		return
+	
+	hp -= damage_masuk
+	
 	if hp <= 0:
 		is_dead = true
 		mati()
 	else:
+		arah_knockback = (global_position - posisi_penyerang).normalized()
 		fsm.ganti_state("enemy_hurt")
 
 func mati():

@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://dnk8q1u05t4sv"]
+
+[ext_resource type="Texture2D" uid="uid://bsfevu2vpahme" path="res://assets/sprites/environment/Ruins/obor_altaron.png" id="1_rb7qb"]
+[ext_resource type="Texture2D" uid="uid://i0j07738iqh0" path="res://assets/sprites/environment/Ruins/obor_altaroff.png" id="2_17rgo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjh6h"]
+atlas = ExtResource("1_rb7qb")
+region = Rect2(0, 0, 21, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl05r"]
+atlas = ExtResource("2_17rgo")
+region = Rect2(0, 0, 21, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rjtjd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjh6h")
+}],
+"loop": true,
+"name": &"hidup",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl05r")
+}],
+"loop": true,
+"name": &"mati",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yveb5"]
+size = Vector2(20, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rb7qb"]
+size = Vector2(14, 8)
+
+[node name="oborAltar" type="StaticBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -29)
+sprite_frames = SubResource("SpriteFrames_rjtjd")
+animation = &"mati"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9.5)
+shape = SubResource("RectangleShape2D_yveb5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_rb7qb")

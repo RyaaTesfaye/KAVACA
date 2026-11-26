@@ -6,7 +6,7 @@ func masuk():
 	aktor.anim.play("idle" + aktor.last_anim_dir)
 	
 func update_physics(delta: float):
-	if Input.is_action_just_pressed("dash"):
+	if Input.is_action_just_pressed("dash") and aktor.stamina >= aktor.biaya_dash:
 		pindah_state.emit("Dash")
 		return
 	if Input.is_action_just_pressed("attack"):
