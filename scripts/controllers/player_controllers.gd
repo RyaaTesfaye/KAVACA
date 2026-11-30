@@ -7,7 +7,8 @@ extends CharacterBody2D
 @export var kebal : bool = false
 @export var max_stamina: float = 100.0
 @export var biaya_dash: float = 35.0      
-@export var regen_stamina: float = 35.0   
+@export var regen_stamina: float = 70.0 
+var last_dir: Vector2 = Vector2.DOWN  
 var stamina: float = 100.0
 
 @onready var sprite = $Sprite2D
@@ -35,6 +36,8 @@ func _physics_process(delta: float) -> void:
 		
 	
 func update_arah():
+	if velocity != Vector2.ZERO:
+		last_dir = velocity.normalized()
 	if velocity.x != 0:
 		last_anim_dir = "_horizon"
 		sprite.flip_h = (velocity.x < 0)
@@ -61,13 +64,13 @@ func _on_hurtbox_kena_hit(damage_masuk: int,posisi_penyerang: Vector2) -> void:
 		anim.play("collapse")
 		
 	kebal = true
-	sprite.modulate.a = 0.5
+	sprite.modulate = Color(1.0, 0.3, 0.3, 0.9)
 	timer_kebal.start()
 
 
 func _on_timer_kebal_timeout() -> void:
 	kebal = false
-	sprite.modulate.a = 1
+	sprite.modulate = Color(1, 1, 1, 1)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pakai_potion"):

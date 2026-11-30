@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dlj2d0joes1o7"
+path="res://.godot/imported/Player Stab.MP3-1e5c488267acc8653a2cc78ee87ba19b.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Player Stab.MP3"
+dest_files=["res://.godot/imported/Player Stab.MP3-1e5c488267acc8653a2cc78ee87ba19b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

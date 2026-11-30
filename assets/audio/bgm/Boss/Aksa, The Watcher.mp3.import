@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dphn4w86fir27"
+path="res://.godot/imported/Aksa, The Watcher.mp3-932a3338c601a29df0913daa24d64a34.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/bgm/Boss/Aksa, The Watcher.mp3"
+dest_files=["res://.godot/imported/Aksa, The Watcher.mp3-932a3338c601a29df0913daa24d64a34.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

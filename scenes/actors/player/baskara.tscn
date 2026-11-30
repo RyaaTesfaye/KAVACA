@@ -841,7 +841,7 @@ libraries = {
 one_shot = true
 
 [node name="TimerKebal" type="Timer" parent="."]
-wait_time = 0.7
+wait_time = 0.5
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="."]

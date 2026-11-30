@@ -6,7 +6,11 @@ class_name Slime
 @export var radius_patroli: float = 100
 @export var jarak_maks_kejar : float = 300
 @export var kuat_knockback: float = 100
-@export var rem_knockback: float = 800.0 
+@export var rem_knockback: float = 800.0
+@export var akselerasi: float = 6.0      
+@export var radius_pisah: float = 32.0    
+@export var kekuatan_pisah: float = 150.0
+
 var arah_knockback: Vector2 = Vector2.ZERO
 
 var posisi_awal: Vector2

@@ -1,5 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://cbowt05trs3d1"]
+[gd_scene load_steps=8 format=3 uid="uid://cbowt05trs3d1"]
 
+[ext_resource type="Script" uid="uid://b3xulptymqyki" path="res://scenes/objects/interactables/portal_boss.gd" id="1_4f8tn"]
 [ext_resource type="Texture2D" uid="uid://bl0g8atan3eer" path="res://assets/sprites/environment/Ruins/portal_on.png" id="1_qrjw7"]
 [ext_resource type="Texture2D" uid="uid://bb8ft3144nq6o" path="res://assets/sprites/environment/Ruins/portal_off.png" id="2_4f8tn"]
 
@@ -34,8 +35,10 @@ animations = [{
 radius = 45.0444
 
 [node name="PortalBoss" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_4f8tn")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -44)
 scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_bnnok")
@@ -44,3 +47,6 @@ animation = &"mati"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -45)
 shape = SubResource("CircleShape2D_nrr6j")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

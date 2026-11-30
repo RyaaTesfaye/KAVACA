@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://djxijb5mcyvxl"
+path="res://.godot/imported/Final Boss.mp3-b3cb7cc129b5810e32e03a9a0bcae7b2.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/bgm/Boss/Final Boss.mp3"
+dest_files=["res://.godot/imported/Final Boss.mp3-b3cb7cc129b5810e32e03a9a0bcae7b2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

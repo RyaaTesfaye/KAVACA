@@ -1,5 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://dnk8q1u05t4sv"]
+[gd_scene load_steps=9 format=3 uid="uid://dnk8q1u05t4sv"]
 
+[ext_resource type="Script" uid="uid://bija8wdj3xdbs" path="res://scenes/objects/interactables/obor_altar.gd" id="1_17rgo"]
 [ext_resource type="Texture2D" uid="uid://bsfevu2vpahme" path="res://assets/sprites/environment/Ruins/obor_altaron.png" id="1_rb7qb"]
 [ext_resource type="Texture2D" uid="uid://i0j07738iqh0" path="res://assets/sprites/environment/Ruins/obor_altaroff.png" id="2_17rgo"]
 
@@ -37,6 +38,7 @@ size = Vector2(20, 17)
 size = Vector2(14, 8)
 
 [node name="oborAltar" type="StaticBody2D"]
+script = ExtResource("1_17rgo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -29)

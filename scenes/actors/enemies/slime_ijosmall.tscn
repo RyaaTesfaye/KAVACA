@@ -1,0 +1,219 @@
+[gd_scene load_steps=21 format=3 uid="uid://dkys43gw3cfa2"]
+
+[ext_resource type="Script" uid="uid://vofrhbxj3ntu" path="res://scenes/actors/enemies/slime_ijogede.gd" id="1_xasrl"]
+[ext_resource type="Texture2D" uid="uid://cojcjqqhx52jn" path="res://assets/sprites/enemies/Enemies/Slime/Slime_Small/Slime_Small_Green.png" id="2_xasrl"]
+[ext_resource type="Script" uid="uid://ciahxjs6n7um8" path="res://components/combat/hurtbox.gd" id="3_rbxdt"]
+[ext_resource type="Script" uid="uid://c47350rl5ktoi" path="res://components/combat/hitbox.gd" id="4_pkgy7"]
+[ext_resource type="Script" uid="uid://lqokrotn77fd" path="res://components/state_machine/state_machine.gd" id="5_ah0g4"]
+[ext_resource type="Script" uid="uid://beliatfohhlt5" path="res://scenes/actors/enemies/enemy_move.gd" id="6_8bso4"]
+[ext_resource type="Script" uid="uid://dqttobo40m7fr" path="res://scenes/actors/enemies/enemy_hurt.gd" id="7_ld0x1"]
+[ext_resource type="Script" uid="uid://bc6crkk3tihfs" path="res://scenes/actors/enemies/enemy_idle.gd" id="8_smpuj"]
+[ext_resource type="Script" uid="uid://b6w2lj3jn4ayh" path="res://scenes/actors/enemies/enemy_wander.gd" id="9_mnltw"]
+[ext_resource type="Script" uid="uid://kwxku8vlcvbe" path="res://scenes/actors/enemies/enemy_return.gd" id="10_rxidm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hcyp7"]
+radius = 3.0
+
+[sub_resource type="Animation" id="Animation_sh008"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [25]
+}
+
+[sub_resource type="Animation" id="Animation_wpwmg"]
+resource_name = "collapse"
+length = 0.8
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19, 20, 21, 22, 23]
+}
+
+[sub_resource type="Animation" id="Animation_xjo7j"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_isdo0"]
+resource_name = "move"
+length = 1.60002
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_ebu84"]
+resource_name = "take_damage"
+length = 0.40002
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [24, 25]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_po7qq"]
+_data = {
+&"RESET": SubResource("Animation_sh008"),
+&"collapse": SubResource("Animation_wpwmg"),
+&"idle": SubResource("Animation_xjo7j"),
+&"move": SubResource("Animation_isdo0"),
+&"take_damage": SubResource("Animation_ebu84")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0hket"]
+radius = 113.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_npaco"]
+radius = 3.0
+height = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ebu84"]
+radius = 3.0
+
+[node name="slime_ijosmall" type="CharacterBody2D" groups=["enemy"]]
+y_sort_enabled = true
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_xasrl")
+speed = 125.0
+max_hp = 1
+kuat_knockback = 150.0
+akselerasi = 10.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 3)
+texture = ExtResource("2_xasrl")
+offset = Vector2(0, -8)
+hframes = 8
+vframes = 4
+frame = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+light_mask = 3
+visibility_layer = 4
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_hcyp7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_po7qq")
+}
+
+[node name="AreaDeteksi" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteksi"]
+light_mask = 2
+visibility_layer = 0
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_0hket")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+light_mask = 8
+visibility_layer = 0
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("3_rbxdt")
+metadata/_custom_type_script = "uid://ciahxjs6n7um8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+light_mask = 8
+visibility_layer = 0
+position = Vector2(0, -3)
+shape = SubResource("CapsuleShape2D_npaco")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4_pkgy7")
+damage = 15
+metadata/_custom_type_script = "uid://c47350rl5ktoi"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+light_mask = 0
+visibility_layer = 16
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_ebu84")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5_ah0g4")
+metadata/_custom_type_script = "uid://lqokrotn77fd"
+
+[node name="enemy_move" type="Node" parent="StateMachine"]
+script = ExtResource("6_8bso4")
+metadata/_custom_type_script = "uid://cotofxjlioyiw"
+
+[node name="enemy_hurt" type="Node" parent="StateMachine"]
+script = ExtResource("7_ld0x1")
+metadata/_custom_type_script = "uid://cotofxjlioyiw"
+
+[node name="enemy_idle" type="Node" parent="StateMachine"]
+script = ExtResource("8_smpuj")
+metadata/_custom_type_script = "uid://cotofxjlioyiw"
+
+[node name="enemy_wander" type="Node" parent="StateMachine"]
+script = ExtResource("9_mnltw")
+metadata/_custom_type_script = "uid://cotofxjlioyiw"
+
+[node name="enemy_return" type="Node" parent="StateMachine"]
+script = ExtResource("10_rxidm")
+metadata/_custom_type_script = "uid://cotofxjlioyiw"
+
+[node name="navagent" type="NavigationAgent2D" parent="."]
+debug_enabled = true
+
+[node name="TimerRute" type="Timer" parent="."]
+
+[connection signal="body_entered" from="AreaDeteksi" to="." method="_on_area_deteksi_body_entered"]
+[connection signal="body_exited" from="AreaDeteksi" to="." method="_on_area_deteksi_body_exited"]
+[connection signal="kena_hit" from="Hurtbox" to="." method="_on_hurtbox_kena_hit"]
+[connection signal="timeout" from="TimerRute" to="." method="_on_timer_rute_timeout"]

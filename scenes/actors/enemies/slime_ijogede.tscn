@@ -108,7 +108,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0hket"]
-radius = 133.0
+radius = 121.004
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_npaco"]
 radius = 7.0
@@ -117,13 +117,18 @@ height = 14.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_ebu84"]
 radius = 8.0
 
-[node name="slime_ijogede" type="CharacterBody2D"]
+[node name="slime_ijogede" type="CharacterBody2D" groups=["enemy"]]
 y_sort_enabled = true
 collision_layer = 4
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_7f4fq")
-max_hp = 20
+speed = 35.0
+max_hp = 5
+jarak_maks_kejar = 200.0
+kuat_knockback = 40.0
+akselerasi = 3.5
+kekuatan_pisah = 50.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_wlhw3")
@@ -149,7 +154,7 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteksi"]
 light_mask = 2
-visibility_layer = 0
+visibility_layer = 2
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_0hket")
 

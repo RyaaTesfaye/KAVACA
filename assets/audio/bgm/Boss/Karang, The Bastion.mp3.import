@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cynqmg3ll07vm"
+path="res://.godot/imported/Karang, The Bastion.mp3-de50caa37f85c6faf5fd41f9ca54f76c.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/bgm/Boss/Karang, The Bastion.mp3"
+dest_files=["res://.godot/imported/Karang, The Bastion.mp3-de50caa37f85c6faf5fd41f9ca54f76c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
