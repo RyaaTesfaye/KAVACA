@@ -1,0 +1,88 @@
+Tile index for dungeon_tileset.png (16x16, 8 columns). id = row * 8 + column.
+
+ 0  col 0 row 0  floor_a
+ 1  col 1 row 0  floor_b
+ 2  col 2 row 0  floor_c
+ 3  col 3 row 0  floor_cracked
+ 4  col 4 row 0  floor_moss
+ 5  col 5 row 0  floor_rubble
+ 6  col 6 row 0  floor_bones
+ 7  col 7 row 0  floor_grate
+ 8  col 0 row 1  floor_shadow_a
+ 9  col 1 row 1  floor_shadow_b
+10  col 2 row 1  floor_shadow_c
+11  col 3 row 1  stairs_down
+12  col 4 row 1  stairs_up
+13  col 5 row 1  plate_up
+14  col 6 row 1  plate_down
+15  col 7 row 1  pit
+16  col 0 row 2  carpet_tl
+17  col 1 row 2  carpet_t
+18  col 2 row 2  carpet_tr
+19  col 3 row 2  pit_edge
+20  col 4 row 2  wall_top_tl
+21  col 5 row 2  wall_top_t
+22  col 6 row 2  wall_top_tr
+23  col 7 row 2  wall_inner_nw
+24  col 0 row 3  carpet_l
+25  col 1 row 3  carpet_c
+26  col 2 row 3  carpet_r
+27  col 3 row 3  wall_top_single
+28  col 4 row 3  wall_top_l
+29  col 5 row 3  wall_top_c
+30  col 6 row 3  wall_top_r
+31  col 7 row 3  wall_inner_ne
+32  col 0 row 4  carpet_bl
+33  col 1 row 4  carpet_b
+34  col 2 row 4  carpet_br
+35  col 3 row 4  wall_top_ns
+36  col 4 row 4  wall_top_bl
+37  col 5 row 4  wall_top_b
+38  col 6 row 4  wall_top_br
+39  col 7 row 4  wall_inner_sw
+40  col 0 row 5  wall_face_a
+41  col 1 row 5  wall_face_b
+42  col 2 row 5  wall_face_left
+43  col 3 row 5  wall_face_right
+44  col 4 row 5  wall_face_cracked
+45  col 5 row 5  wall_face_moss
+46  col 6 row 5  wall_face_window
+47  col 7 row 5  wall_face_banner_red
+48  col 0 row 6  wall_face_door
+49  col 1 row 6  wall_face_door_open
+50  col 2 row 6  wall_face_banner_blue
+51  col 3 row 6  wall_face_single
+52  col 4 row 6  wall_top_ew
+53  col 5 row 6  wall_top_ns_w
+54  col 6 row 6  wall_top_ns_e
+55  col 7 row 6  wall_inner_se
+56  col 0 row 7  water_0
+57  col 1 row 7  water_1
+58  col 2 row 7  water_2
+59  col 3 row 7  water_3
+60  col 4 row 7  water_edge_0
+61  col 5 row 7  water_edge_1
+62  col 6 row 7  water_edge_2
+63  col 7 row 7  water_edge_3
+64  col 0 row 8  lava_0
+65  col 1 row 8  lava_1
+66  col 2 row 8  lava_2
+67  col 3 row 8  lava_3
+68  col 4 row 8  lava_edge_0
+69  col 5 row 8  lava_edge_1
+70  col 6 row 8  lava_edge_2
+71  col 7 row 8  lava_edge_3
+72  col 0 row 9  spikes_0
+73  col 1 row 9  spikes_1
+74  col 2 row 9  spikes_2
+75  col 3 row 9  spikes_3
+76  col 4 row 9  wall_top_ew_n
+77  col 5 row 9  wall_top_ew_s
+78  col 6 row 9  floor_moss_b
+79  col 7 row 9  floor_cracked_b
+
+Animated tiles (4 frames each, left to right): water, water_edge, lava, lava_edge, spikes.
+They are already animated in the Tiled .tsx. *_edge tiles go on the top row of a pool (shadow under the ledge).
+Walls: wall_top_* is the top of a wall seen from above, wall_face_* is the front of the wall (the row facing you).
+  Put a wall_face tile under every wall_top tile whose south side is open, and floor_shadow_* under the face.
+  wall_inner_* are inner corners. wall_top_single / ns / ew are for 1-tile-thick walls and pillars.

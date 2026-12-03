@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="32" height="17" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="47">
+ <tileset firstgid="1" source="dungeon_tileset.tsx"/>
+ <tileset firstgid="81" source="dungeon_objects.tsx"/>
+ <layer id="1" name="ground" width="32" height="17">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,11,9,10,11,9,10,11,9,10,11,9,10,0,0,0,0,9,10,11,9,10,11,9,10,11,13,10,11,0,0
+0,0,3,6,2,79,5,2,8,1,2,3,1,2,0,0,0,0,7,6,3,1,2,3,1,2,3,1,2,3,0,0
+0,0,3,5,2,17,18,18,18,18,19,3,1,7,0,0,0,0,1,5,3,61,61,61,61,61,61,1,2,3,0,0
+0,0,3,1,2,25,26,26,26,26,27,3,1,2,11,9,10,11,1,2,79,57,57,57,57,57,57,1,2,4,0,0
+0,0,4,1,2,33,34,34,34,34,35,3,1,2,0,0,0,0,1,2,3,57,57,57,57,57,57,1,2,3,0,0
+0,0,3,1,2,3,1,6,5,1,2,3,1,2,0,0,0,0,7,2,4,1,2,3,1,2,4,1,2,3,0,0
+0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0
+0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,80,0,0,0,0,0,0
+0,0,11,9,10,11,1,2,11,9,10,11,0,0,0,0,10,11,9,10,11,9,10,11,1,4,11,9,10,11,0,0
+0,0,4,79,2,3,1,6,3,1,2,5,0,0,0,0,5,79,20,20,20,20,2,80,4,2,3,1,80,3,0,0
+0,0,3,1,2,69,69,69,69,1,2,3,0,0,0,0,4,3,16,16,16,16,2,3,1,2,73,73,4,3,0,0
+0,0,3,1,2,65,65,65,65,1,80,5,9,10,11,9,2,3,16,16,16,16,2,3,14,2,73,73,2,3,0,0
+0,0,3,1,6,65,65,65,65,1,2,3,0,0,0,0,2,3,1,2,3,1,2,3,1,2,73,73,2,12,0,0
+0,0,3,5,2,3,1,4,3,80,2,3,0,0,0,0,5,79,1,2,3,1,8,4,1,4,3,6,2,3,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="2" name="walls" width="32" height="17">
+  <data encoding="csv">
+30,56,38,38,38,38,38,38,38,38,38,38,38,38,40,30,30,56,38,38,38,38,38,38,38,38,38,38,38,38,40,30
+30,56,41,41,48,42,41,47,41,42,41,48,41,42,40,30,30,56,41,45,41,42,49,41,41,46,41,41,41,42,40,30
+30,31,0,0,0,0,0,0,0,0,0,0,0,0,29,30,30,31,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,0,0,37,38,38,39,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,0,0,43,41,42,44,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,0,0,21,22,22,23,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,0,0,29,30,30,31,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,32,36,36,36,55,0,0,54,36,36,36,22,22,24,56,38,38,36,36,36,36,36,55,0,0,54,36,36,36,24,30
+30,56,41,46,41,44,0,0,43,47,41,41,40,30,30,56,41,50,41,41,51,42,41,44,0,0,43,45,41,42,40,30
+30,31,0,0,0,0,0,0,0,0,0,0,29,30,30,31,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,37,38,38,39,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,43,41,41,44,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,21,22,22,23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,31,0,0,0,0,0,0,0,0,0,0,29,30,30,31,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,30
+30,32,22,22,22,22,22,22,22,22,22,22,24,30,30,32,22,22,22,22,22,22,22,22,22,22,22,22,22,22,24,30
+</data>
+ </layer>
+ <objectgroup id="3" name="objects">
+  <object id="1" name="bookshelf" gid="100" x="32" y="48" width="16" height="32"/>
+  <object id="2" name="bookshelf" gid="100" x="208" y="48" width="16" height="32"/>
+  <object id="3" name="brazier" gid="103" x="64" y="48" width="16" height="32"/>
+  <object id="4" name="brazier" gid="103" x="176" y="48" width="16" height="32"/>
+  <object id="5" name="table" gid="99" x="112" y="64" width="32" height="16"/>
+  <object id="6" name="candles" gid="104" x="144" y="128" width="16" height="16"/>
+  <object id="7" name="skull_pile" gid="87" x="192" y="128" width="16" height="16"/>
+  <object id="8" name="pillar" gid="101" x="32" y="112" width="16" height="32"/>
+  <object id="9" name="pillar" gid="101" x="208" y="112" width="16" height="32"/>
+  <object id="10" name="cobweb" gid="88" x="288" y="48" width="16" height="16"/>
+  <object id="11" name="pot" gid="83" x="304" y="48" width="16" height="16"/>
+  <object id="12" name="pot" gid="83" x="320" y="48" width="16" height="16"/>
+  <object id="13" name="barrel" gid="81" x="464" y="96" width="16" height="16"/>
+  <object id="14" name="barrel" gid="81" x="448" y="112" width="16" height="16"/>
+  <object id="15" name="barrel" gid="81" x="464" y="112" width="16" height="16"/>
+  <object id="16" name="crate" gid="82" x="288" y="128" width="16" height="16"/>
+  <object id="17" name="crate" gid="82" x="304" y="128" width="16" height="16"/>
+  <object id="18" name="crate" gid="82" x="288" y="112" width="16" height="16"/>
+  <object id="19" name="bones" gid="86" x="48" y="240" width="16" height="16"/>
+  <object id="20" name="skull" gid="85" x="160" y="192" width="16" height="16"/>
+  <object id="21" name="pot_broken" gid="84" x="160" y="256" width="16" height="16"/>
+  <object id="22" name="chains" gid="89" x="96" y="160" width="16" height="16"/>
+  <object id="23" name="chains" gid="89" x="400" y="160" width="16" height="16"/>
+  <object id="24" name="brazier" gid="103" x="256" y="192" width="16" height="32"/>
+  <object id="25" name="chest_closed" gid="97" x="448" y="192" width="16" height="16"/>
+  <object id="26" name="chest_opening" gid="105" x="464" y="192" width="16" height="16"/>
+  <object id="27" name="coins" gid="91" x="448" y="208" width="16" height="16"/>
+  <object id="28" name="key" gid="90" x="272" y="256" width="16" height="16"/>
+  <object id="29" name="potion_red" gid="92" x="320" y="256" width="16" height="16"/>
+  <object id="30" name="potion_blue" gid="93" x="336" y="256" width="16" height="16"/>
+  <object id="31" name="potion_green" gid="94" x="352" y="240" width="16" height="16"/>
+  <object id="32" name="lever_off" gid="95" x="368" y="176" width="16" height="16"/>
+  <object id="33" name="skull" gid="85" x="384" y="256" width="16" height="16"/>
+  <object id="34" name="cobweb" gid="88" x="32" y="176" width="16" height="16"/>
+  <object id="35" name="crate" gid="82" x="32" y="256" width="16" height="16"/>
+  <object id="36" name="barrel" gid="81" x="48" y="256" width="16" height="16"/>
+  <object id="37" name="torch_wall" gid="102" x="48" y="32" width="16" height="16"/>
+  <object id="38" name="torch_wall" gid="102" x="192" y="32" width="16" height="16"/>
+  <object id="39" name="torch_wall" gid="102" x="336" y="32" width="16" height="16"/>
+  <object id="40" name="torch_wall" gid="102" x="448" y="32" width="16" height="16"/>
+  <object id="41" name="torch_wall" gid="102" x="80" y="160" width="16" height="16"/>
+  <object id="42" name="torch_wall" gid="102" x="160" y="160" width="16" height="16"/>
+  <object id="43" name="torch_wall" gid="102" x="288" y="160" width="16" height="16"/>
+  <object id="44" name="torch_wall" gid="102" x="368" y="160" width="16" height="16"/>
+  <object id="45" name="torch_wall" gid="102" x="448" y="160" width="16" height="16"/>
+  <object id="46" name="torch_wall" gid="102" x="256" y="80" width="16" height="16"/>
+ </objectgroup>
+</map>
