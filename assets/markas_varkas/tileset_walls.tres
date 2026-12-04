@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" format=3 uid="uid://by7txtr5xvalb"]
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://by7txtr5xvalb"]
 
 [ext_resource type="Texture2D" uid="uid://c2e37h474b5b" path="res://assets/markas_varkas/tiles_walls.png" id="1_tex"]
 

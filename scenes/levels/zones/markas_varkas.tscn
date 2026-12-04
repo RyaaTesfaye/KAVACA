@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dv33oyabhhbbf"]
+[gd_scene load_steps=97 format=4 uid="uid://dv33oyabhhbbf"]
 
 [ext_resource type="TileSet" uid="uid://dnaypo352dluq" path="res://assets/markas_varkas/tileset_ground.tres" id="1_ground"]
 [ext_resource type="TileSet" uid="uid://dg4w6lcha13l7" path="res://assets/markas_varkas/tileset_decals.tres" id="2_decals"]
