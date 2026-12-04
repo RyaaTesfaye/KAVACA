@@ -1,0 +1,287 @@
+[gd_scene load_steps=15 format=3 uid="uid://dreptgmmxb1"]
+
+[ext_resource type="Script" uid="uid://2i3hcwsqahj7" path="res://scenes/ui/menus/menu_prasasti.gd" id="1_prasasti"]
+[ext_resource type="Theme" uid="uid://d2o1wbq0gk7st" path="res://resources/ui/kavaca_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://bp54rdjhcfow4" path="res://assets/sprites/ui/all button_biasa.png" id="3_btn_normal"]
+[ext_resource type="Texture2D" uid="uid://drf4ov5ra7nbs" path="res://assets/sprites/ui/allbutton_hover.png" id="4_btn_hover"]
+[ext_resource type="FontFile" uid="uid://cfg6curt7h4ej" path="res://assets/fonts/alagard.ttf" id="5_alagard"]
+[ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="6_pixeloid"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="7_pixeloid_bold"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul_atas"]
+font = ExtResource("5_alagard")
+font_size = 32
+font_color = Color(0.96, 0.82, 0.42, 1)
+outline_size = 6
+outline_color = Color(0.03, 0.04, 0.06, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_btn_kecil"]
+font = ExtResource("7_pixeloid_bold")
+font_size = 17
+font_color = Color(0.98, 0.94, 0.84, 1)
+outline_size = 3
+outline_color = Color(0.05, 0.03, 0.02, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kode"]
+font = ExtResource("7_pixeloid_bold")
+font_size = 18
+font_color = Color(0.96, 0.82, 0.44, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul_det"]
+font = ExtResource("5_alagard")
+font_size = 32
+font_color = Color(0.97, 0.96, 0.92, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub_det"]
+font = ExtResource("6_pixeloid")
+font_size = 18
+font_color = Color(0.68, 0.82, 0.9, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_desk"]
+font = ExtResource("6_pixeloid")
+font_size = 18
+font_color = Color(0.88, 0.88, 0.86, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_btn_utama"]
+font = ExtResource("7_pixeloid_bold")
+font_size = 18
+font_color = Color(0.98, 0.94, 0.84, 1)
+outline_size = 4
+outline_color = Color(0.05, 0.03, 0.02, 0.95)
+
+[node name="MenuPrasasti" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_prasasti")
+
+[node name="LatarWarna" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.06, 0.05, 1)
+
+[node name="LatarGambar" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginUtama" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxUtama" type="VBoxContainer" parent="MarginUtama"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="BarAtas" type="HBoxContainer" parent="MarginUtama/VBoxUtama"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelJudulPeta" type="Label" parent="MarginUtama/VBoxUtama/BarAtas"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PRASASTI KAVACA"
+label_settings = SubResource("LabelSettings_judul_atas")
+
+[node name="BtnDevBuka" type="TextureButton" parent="MarginUtama/VBoxUtama/BarAtas"]
+custom_minimum_size = Vector2(230, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginUtama/VBoxUtama/BarAtas/BtnDevBuka"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[DEV] Buka: OFF"
+label_settings = SubResource("LabelSettings_btn_kecil")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnReset" type="TextureButton" parent="MarginUtama/VBoxUtama/BarAtas"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginUtama/VBoxUtama/BarAtas/BtnReset"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Reset Progres"
+label_settings = SubResource("LabelSettings_btn_kecil")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnMenuUtama" type="TextureButton" parent="MarginUtama/VBoxUtama/BarAtas"]
+custom_minimum_size = Vector2(186, 44)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginUtama/VBoxUtama/BarAtas/BtnMenuUtama"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Menu Utama"
+label_settings = SubResource("LabelSettings_btn_kecil")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IsiUtama" type="HBoxContainer" parent="MarginUtama/VBoxUtama"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PanelKiri" type="PanelContainer" parent="MarginUtama/VBoxUtama/IsiUtama"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.9
+
+[node name="ScrollPrasasti" type="ScrollContainer" parent="MarginUtama/VBoxUtama/IsiUtama/PanelKiri"]
+layout_mode = 2
+
+[node name="GridPrasasti" type="GridContainer" parent="MarginUtama/VBoxUtama/IsiUtama/PanelKiri/ScrollPrasasti"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 4
+
+[node name="PanelDetail" type="PanelContainer" parent="MarginUtama/VBoxUtama/IsiUtama"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxDetail" type="VBoxContainer" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BingkaiGambar" type="PanelContainer" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
+custom_minimum_size = Vector2(0, 165)
+layout_mode = 2
+
+[node name="GambarDetail" type="TextureRect" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail/BingkaiGambar"]
+visible = false
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SimbolPlaceholder" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail/BingkaiGambar"]
+layout_mode = 2
+text = "[SLOT GAMBAR: PROLOG I]"
+label_settings = SubResource("LabelSettings_kode")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelKode" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
+layout_mode = 2
+text = "PROLOG I"
+label_settings = SubResource("LabelSettings_kode")
+
+[node name="LabelJudul" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
+layout_mode = 2
+text = "Malam Bara"
+label_settings = SubResource("LabelSettings_judul_det")
+autowrap_mode = 2
+
+[node name="LabelSub" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
+layout_mode = 2
+text = "Runtuhnya Tanah Asal"
+label_settings = SubResource("LabelSettings_sub_det")
+
+[node name="LabelStatus" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
+layout_mode = 2
+text = "Status: Belum Selesai"
+label_settings = SubResource("LabelSettings_kode")
+
+[node name="LabelDeskripsi" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Deskripsi prasasti."
+label_settings = SubResource("LabelSettings_desk")
+autowrap_mode = 2
+
+[node name="LabelInfoBawah" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
+layout_mode = 2
+text = "HP penuh & stok Potion siap."
+label_settings = SubResource("LabelSettings_sub_det")
+autowrap_mode = 2
+
+[node name="BtnMainkan" type="TextureButton" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail/BtnMainkan"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Mainkan"
+label_settings = SubResource("LabelSettings_btn_utama")
+horizontal_alignment = 1
+vertical_alignment = 1

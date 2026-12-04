@@ -125,6 +125,7 @@ motion_mode = 1
 script = ExtResource("1_xasrl")
 speed = 125.0
 max_hp = 1
+koin_drop = 4
 kuat_knockback = 150.0
 akselerasi = 10.0
 

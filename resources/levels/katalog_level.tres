@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="KatalogLevel" load_steps=15 format=3 uid="uid://dphq027lisxq4"]
+
+[ext_resource type="Script" uid="uid://bq1boc7fqssnq" path="res://resources/levels/katalog_level.gd" id="1_katalog"]
+[ext_resource type="Script" uid="uid://csueodyasrcd1" path="res://resources/levels/level_data.gd" id="2_level"]
+[ext_resource type="Texture2D" uid="uid://c76ip54kjjsga" path="res://assets/sprites/vfx/prasasti_1.png" id="3_pras1"]
+[ext_resource type="Texture2D" uid="uid://b3pkdqmev11ea" path="res://assets/sprites/vfx/prasasti_2.png" id="4_pras2"]
+[ext_resource type="Texture2D" uid="uid://mjqixtdv3hmc" path="res://assets/sprites/vfx/prasasti_3.png" id="5_pras3"]
+[ext_resource type="Texture2D" uid="uid://cpusap4wiciqg" path="res://assets/sprites/vfx/prasasti_hutanAksa.png" id="6_pras4"]
+
+[sub_resource type="Resource" id="LevelData_prolog1"]
+script = ExtResource("2_level")
+level_id = "prolog_1"
+kode_babak = "PROLOG I"
+judul_level = "Malam Bara"
+subjudul = "Runtuhnya Tanah Asal"
+deskripsi = "Malam ketika api Varkas melahap rumah keluarga Baskara. Darma tumbang dalam balutan Zirah Kavaca, sementara Mira mengorbankan nyawa demi melarikan Baskara kecil bersama Liontin terakhirnya."
+scene_path = "res://scenes/levels/prolog/prolog_1_penyerangan.tscn"
+gambar_prasasti_terbuka = ExtResource("3_pras1")
+gambar_prasasti_terkunci = ExtResource("3_pras1")
+prasyarat_level_id = ""
+adalah_coming_soon = false
+lanjut_otomatis_ke_level_id = "prolog_2"
+teks_transisi_lanjut = "Sepuluh Tahun Kemudian..."
+
+[sub_resource type="Resource" id="LevelData_prolog2"]
+script = ExtResource("2_level")
+level_id = "prolog_2"
+kode_babak = "PROLOG II"
+judul_level = "Suaka yang Retak"
+subjudul = "Sepuluh Tahun"
+deskripsi = "Sepuluh tahun hidup tenang di desa pengasingan mendadak berakhir. Paksaan segel Varkas membangunkan hawa hangat Liontin Mira, menuntun sergapan pasukan tulang hingga pusaka itu terampas."
+scene_path = "res://scenes/levels/prolog/prolog_2_pelarian.tscn"
+gambar_prasasti_terbuka = ExtResource("4_pras2")
+gambar_prasasti_terkunci = ExtResource("4_pras2")
+prasyarat_level_id = "prolog_1"
+adalah_coming_soon = false
+lanjut_otomatis_ke_level_id = "prolog_3"
+teks_transisi_lanjut = "Kembali ke Desa Asal..."
+
+[sub_resource type="Resource" id="LevelData_prolog3"]
+script = ExtResource("2_level")
+level_id = "prolog_3"
+kode_babak = "PROLOG III"
+judul_level = "Sumpah di Atas Abu"
+subjudul = "Pulang & Warisan"
+deskripsi = "Baskara pulang ke tanah asal yang kini sunyi dan berziarah di pusara Mira. Di hadapan Darma yang selamat namun lumpuh sebelah, ia mengucap sumpah dan menerima pedang tua ayahnya untuk mulai berlatih."
+scene_path = "res://scenes/levels/prolog/prolog_3_desa_asal.tscn"
+gambar_prasasti_terbuka = ExtResource("5_pras3")
+gambar_prasasti_terkunci = ExtResource("5_pras3")
+prasyarat_level_id = "prolog_2"
+adalah_coming_soon = false
+lanjut_otomatis_ke_level_id = ""
+teks_transisi_lanjut = ""
+
+[sub_resource type="Resource" id="LevelData_babak1"]
+script = ExtResource("2_level")
+level_id = "babak_1"
+kode_babak = "BABAK I"
+judul_level = "Rimba Aksa"
+subjudul = "Belantara Sang Pengintai"
+deskripsi = "Langkah pertama menuju rimba cemara berkabut tempat Helm Kavaca disembunyikan. Nyalakan dua altar kuno yang padam, lalu hadapi Aksa sang penjaga reruntuhan di balik kabut."
+scene_path = "res://scenes/levels/zones/hutan_aksa.tscn"
+gambar_prasasti_terbuka = ExtResource("6_pras4")
+gambar_prasasti_terkunci = ExtResource("6_pras4")
+prasyarat_level_id = "prolog_3"
+adalah_coming_soon = false
+lanjut_otomatis_ke_level_id = ""
+teks_transisi_lanjut = ""
+
+[sub_resource type="Resource" id="LevelData_babak2"]
+script = ExtResource("2_level")
+level_id = "babak_2"
+kode_babak = "BABAK II"
+judul_level = "Benteng Karang"
+subjudul = "Zirah Dada di Balik Tebing"
+deskripsi = "Kubu batu milik Karang, sang perisai tak tergoyahkan. Di jantung pertahanan terjal ini, Zirah Dada Kavaca tersegel menanti pewarisnya. (Segera Hadir)"
+scene_path = "res://scenes/levels/zones/benteng_karang.tscn"
+prasyarat_level_id = "babak_1"
+adalah_coming_soon = true
+lanjut_otomatis_ke_level_id = ""
+teks_transisi_lanjut = ""
+
+[sub_resource type="Resource" id="LevelData_babak3"]
+script = ExtResource("2_level")
+level_id = "babak_3"
+kode_babak = "BABAK III"
+judul_level = "Undakan Sura"
+subjudul = "Zirah Kaki di Lembah Taring"
+deskripsi = "Lembah berundak yang dikuasai Sura sang pemburu buas. Ketangkasan dan nyali akan diuji demi merebut kembali Zirah Kaki Kavaca. (Segera Hadir)"
+scene_path = "res://scenes/levels/zones/undakan_sura.tscn"
+prasyarat_level_id = "babak_2"
+adalah_coming_soon = true
+lanjut_otomatis_ke_level_id = ""
+teks_transisi_lanjut = ""
+
+[sub_resource type="Resource" id="LevelData_babak4"]
+script = ExtResource("2_level")
+level_id = "babak_4"
+kode_babak = "BABAK IV"
+judul_level = "Lintasan Maruta"
+subjudul = "Sepatu di Jalur Badai"
+deskripsi = "Jalur puncak berbadai tempat Maruta berjaga secepat kilat. Rebut Sepatu Kavaca sebagai kepingan terakhir sebelum menghadapi dalang segala tragedi. (Segera Hadir)"
+scene_path = "res://scenes/levels/zones/lintasan_maruta.tscn"
+prasyarat_level_id = "babak_3"
+adalah_coming_soon = true
+lanjut_otomatis_ke_level_id = ""
+teks_transisi_lanjut = ""
+
+[sub_resource type="Resource" id="LevelData_akhir"]
+script = ExtResource("2_level")
+level_id = "babak_akhir"
+kode_babak = "BABAK AKHIR"
+judul_level = "Markas Varkas"
+subjudul = "Liontin & Zirah Utuh"
+deskripsi = "Pertarungan puncak dengan Zirah Kavaca utuh di tubuh Baskara. Tembus tahta Varkas untuk membalas Malam Bara dan merebut kembali Liontin Mira. (Segera Hadir)"
+scene_path = "res://scenes/levels/zones/markas_varkas.tscn"
+prasyarat_level_id = "babak_4"
+adalah_coming_soon = true
+lanjut_otomatis_ke_level_id = ""
+teks_transisi_lanjut = ""
+
+[resource]
+script = ExtResource("1_katalog")
+daftar_level = Array[ExtResource("2_level")]([SubResource("LevelData_prolog1"), SubResource("LevelData_prolog2"), SubResource("LevelData_prolog3"), SubResource("LevelData_babak1"), SubResource("LevelData_babak2"), SubResource("LevelData_babak3"), SubResource("LevelData_babak4"), SubResource("LevelData_akhir")])

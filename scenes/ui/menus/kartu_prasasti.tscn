@@ -1,0 +1,108 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/menus/kartu_prasasti.gd" id="1_kartu"]
+[ext_resource type="Theme" uid="uid://d2o1wbq0gk7st" path="res://resources/ui/kavaca_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="3_pixeloid"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="4_pixeloid_bold"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kode"]
+font = ExtResource("4_pixeloid_bold")
+font_size = 9
+font_color = Color(0.96, 0.82, 0.44, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bingkai"]
+bg_color = Color(0.12, 0.1, 0.08, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.38, 0.3, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_placeholder"]
+font = ExtResource("4_pixeloid_bold")
+font_size = 9
+font_color = Color(0.76, 0.68, 0.52, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul"]
+font = ExtResource("4_pixeloid_bold")
+font_size = 18
+font_color = Color(0.96, 0.94, 0.9, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_badge"]
+font = ExtResource("3_pixeloid")
+font_size = 9
+font_color = Color(0.96, 0.82, 0.44, 1)
+
+[node name="KartuPrasasti" type="Button"]
+custom_minimum_size = Vector2(168, 206)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_kartu")
+
+[node name="MarginIsi" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxIsi" type="VBoxContainer" parent="MarginIsi"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="LabelKode" type="Label" parent="MarginIsi/VBoxIsi"]
+layout_mode = 2
+mouse_filter = 2
+text = "PROLOG I"
+label_settings = SubResource("LabelSettings_kode")
+horizontal_alignment = 1
+
+[node name="BingkaiGambar" type="PanelContainer" parent="MarginIsi/VBoxIsi"]
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bingkai")
+
+[node name="GambarPrasasti" type="TextureRect" parent="MarginIsi/VBoxIsi/BingkaiGambar"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelPlaceholder" type="Label" parent="MarginIsi/VBoxIsi/BingkaiGambar"]
+layout_mode = 2
+mouse_filter = 2
+text = "[GAMBAR]"
+label_settings = SubResource("LabelSettings_placeholder")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelJudul" type="Label" parent="MarginIsi/VBoxIsi"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+text = "Malam Bara"
+label_settings = SubResource("LabelSettings_judul")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelBadge" type="Label" parent="MarginIsi/VBoxIsi"]
+layout_mode = 2
+mouse_filter = 2
+text = "TERBUKA"
+label_settings = SubResource("LabelSettings_badge")
+horizontal_alignment = 1

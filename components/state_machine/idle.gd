@@ -1,15 +1,20 @@
 extends State
 
 func masuk():
-	aktor.velocity = Vector2(0,0)
+	if not aktor.mode_autopilot:
+		aktor.velocity = Vector2(0,0)
+		aktor.anim.play("idle" + aktor.last_anim_dir)
 	
-	aktor.anim.play("idle" + aktor.last_anim_dir)
-	
-func update_physics(delta: float):
-	if Input.is_action_just_pressed("dash") and aktor.stamina >= aktor.biaya_dash:
+func update_physics(_delta: float):
+	if aktor.mode_autopilot:
+		return
+	if not GameManager.boleh_kontrol_player():
+		aktor.velocity = Vector2.ZERO
+		return
+	if Input.is_action_just_pressed("dash") and aktor.boleh_dash():
 		pindah_state.emit("Dash")
 		return
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_just_pressed("attack") and aktor.boleh_serang():
 		pindah_state.emit("Attack")
 		return
 	

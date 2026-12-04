@@ -1,0 +1,249 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/popups/toko_ui.gd" id="1_toko"]
+[ext_resource type="Texture2D" uid="uid://ckhntqv86djfe" path="res://assets/sprites/ui/koin kavaca.png" id="2_koin"]
+[ext_resource type="Theme" path="res://resources/ui/kavaca_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/all button_biasa.png" id="4_btn_normal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/allbutton_hover.png" id="5_btn_hover"]
+[ext_resource type="FontFile" uid="uid://cfg6curt7h4ej" path="res://assets/fonts/alagard.ttf" id="6_alagard"]
+[ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="7_pixeloid"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="8_pixeloid_bold"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul"]
+font = ExtResource("6_alagard")
+font_size = 32
+font_color = Color(0.96, 0.82, 0.42, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_koin"]
+font = ExtResource("8_pixeloid_bold")
+font_size = 18
+font_color = Color(1, 0.92, 0.5, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_item"]
+font = ExtResource("7_pixeloid")
+font_size = 18
+font_color = Color(0.95, 0.94, 0.9, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.85)
+
+[sub_resource type="LabelSettings" id="LabelSettings_btn_beli"]
+font = ExtResource("8_pixeloid_bold")
+font_size = 18
+font_color = Color(0.98, 0.94, 0.84, 1)
+outline_size = 3
+outline_color = Color(0.05, 0.03, 0.02, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_btn_tutup"]
+font = ExtResource("8_pixeloid_bold")
+font_size = 18
+font_color = Color(0.98, 0.94, 0.84, 1)
+outline_size = 4
+outline_color = Color(0.05, 0.03, 0.02, 0.95)
+
+[node name="TokoUI" type="CanvasLayer"]
+script = ExtResource("1_toko")
+
+[node name="LatarGelap" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+color = Color(0.03, 0.04, 0.06, 0.68)
+
+[node name="PanelToko" type="PanelContainer" parent="LatarGelap"]
+custom_minimum_size = Vector2(620, 370)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -185.0
+offset_right = 310.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxUtama" type="VBoxContainer" parent="LatarGelap/PanelToko"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderBox" type="HBoxContainer" parent="LatarGelap/PanelToko/VBoxUtama"]
+layout_mode = 2
+
+[node name="LabelJudulToko" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/HeaderBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LAPAK PEDAGANG KELILING"
+label_settings = SubResource("LabelSettings_judul")
+
+[node name="IkonKoin" type="TextureRect" parent="LatarGelap/PanelToko/VBoxUtama/HeaderBox"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("2_koin")
+stretch_mode = 5
+
+[node name="LabelKoinToko" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/HeaderBox"]
+layout_mode = 2
+text = "Koin: 0"
+label_settings = SubResource("LabelSettings_koin")
+
+[node name="LabelInfo" type="Label" parent="LatarGelap/PanelToko/VBoxUtama"]
+layout_mode = 2
+text = "Pilih bekal perjalananmu, Baskara."
+label_settings = SubResource("LabelSettings_item")
+
+[node name="BarisPotion" type="HBoxContainer" parent="LatarGelap/PanelToko/VBoxUtama"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Ikon" type="TextureRect" parent="LatarGelap/PanelToko/VBoxUtama/BarisPotion"]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TeksItem" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/BarisPotion"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ramuan Penyembuh"
+label_settings = SubResource("LabelSettings_item")
+
+[node name="BtnBeli" type="TextureButton" parent="LatarGelap/PanelToko/VBoxUtama/BarisPotion"]
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_btn_normal")
+texture_pressed = ExtResource("5_btn_hover")
+texture_hover = ExtResource("5_btn_hover")
+texture_focused = ExtResource("5_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/BarisPotion/BtnBeli"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "15 Koin"
+label_settings = SubResource("LabelSettings_btn_beli")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BarisDamage" type="HBoxContainer" parent="LatarGelap/PanelToko/VBoxUtama"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Ikon" type="TextureRect" parent="LatarGelap/PanelToko/VBoxUtama/BarisDamage"]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TeksItem" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/BarisDamage"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Batu Asah Darma"
+label_settings = SubResource("LabelSettings_item")
+
+[node name="BtnBeli" type="TextureButton" parent="LatarGelap/PanelToko/VBoxUtama/BarisDamage"]
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_btn_normal")
+texture_pressed = ExtResource("5_btn_hover")
+texture_hover = ExtResource("5_btn_hover")
+texture_focused = ExtResource("5_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/BarisDamage/BtnBeli"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "25 Koin"
+label_settings = SubResource("LabelSettings_btn_beli")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BarisHP" type="HBoxContainer" parent="LatarGelap/PanelToko/VBoxUtama"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Ikon" type="TextureRect" parent="LatarGelap/PanelToko/VBoxUtama/BarisHP"]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TeksItem" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/BarisHP"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Jimat Vitalitas"
+label_settings = SubResource("LabelSettings_item")
+
+[node name="BtnBeli" type="TextureButton" parent="LatarGelap/PanelToko/VBoxUtama/BarisHP"]
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_btn_normal")
+texture_pressed = ExtResource("5_btn_hover")
+texture_hover = ExtResource("5_btn_hover")
+texture_focused = ExtResource("5_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/BarisHP/BtnBeli"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "20 Koin"
+label_settings = SubResource("LabelSettings_btn_beli")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnTutup" type="TextureButton" parent="LatarGelap/PanelToko/VBoxUtama"]
+custom_minimum_size = Vector2(215, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_btn_normal")
+texture_pressed = ExtResource("5_btn_hover")
+texture_hover = ExtResource("5_btn_hover")
+texture_focused = ExtResource("5_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LatarGelap/PanelToko/VBoxUtama/BtnTutup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Tutup [Esc]"
+label_settings = SubResource("LabelSettings_btn_tutup")
+horizontal_alignment = 1
+vertical_alignment = 1

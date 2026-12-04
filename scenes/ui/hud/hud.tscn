@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://b6ovtmkonv71k"]
+[gd_scene load_steps=33 format=3 uid="uid://b6ovtmkonv71k"]
 
 [ext_resource type="Texture2D" uid="uid://cth6ddm01nybe" path="res://assets/sprites/ui/bar hp kavaca.png" id="1_a660p"]
 [ext_resource type="Script" uid="uid://dwkuctd7ew1ba" path="res://scenes/ui/hud/hud.gd" id="1_m7evv"]
@@ -11,12 +11,47 @@
 [ext_resource type="Texture2D" uid="uid://c850tlm06jap2" path="res://assets/sprites/ui/potion kavaca.png" id="8_tsfp7"]
 [ext_resource type="Texture2D" uid="uid://brex0p52hmuwe" path="res://assets/sprites/ui/armor enable.png" id="9_y6bai"]
 [ext_resource type="Texture2D" uid="uid://cban0e2ic5est" path="res://assets/sprites/ui/armor disable.png" id="10_qd53f"]
+[ext_resource type="PackedScene" uid="uid://b2r45jo4vkl3a" path="res://scenes/ui/popups/layar_akhir.tscn" id="11_layar"]
+[ext_resource type="Texture2D" uid="uid://d1ilddi2yffkx" path="res://assets/sprites/ui/hp_bosss_barrr.png" id="12_boss_bar"]
+[ext_resource type="Texture2D" uid="uid://b4wcntaumi2hk" path="res://assets/sprites/ui/hp_bosss_isi.png" id="13_boss_isi"]
+[ext_resource type="FontFile" uid="uid://cfg6curt7h4ej" path="res://assets/fonts/alagard.ttf" id="14_alagard"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="15_pixeloid_bold"]
+[ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="16_pixeloid"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_objektif"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.1, 0.08, 0.07, 0.82)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.86, 0.7, 0.36, 0.92)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_objektif"]
+font = ExtResource("16_pixeloid")
+font_size = 18
+font_color = Color(0.97, 0.95, 0.9, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.92)
 
 [sub_resource type="LabelSettings" id="LabelSettings_m7evv"]
-font_size = 33
+font = ExtResource("15_pixeloid_bold")
+font_size = 27
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.95)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7kkr4"]
+font = ExtResource("15_pixeloid_bold")
 font_size = 27
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.95)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gkg7y"]
 atlas = ExtResource("9_y6bai")
@@ -25,6 +60,20 @@ region = Rect2(0, 0, 56, 56)
 [sub_resource type="AtlasTexture" id="AtlasTexture_nr60q"]
 atlas = ExtResource("10_qd53f")
 region = Rect2(0, 0, 56, 56)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cd_helm"]
+font = ExtResource("15_pixeloid_bold")
+font_size = 27
+font_color = Color(0.95, 0.96, 1, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_key_helm"]
+font = ExtResource("15_pixeloid_bold")
+font_size = 18
+font_color = Color(1, 0.92, 0.55, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.95)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_48s3h"]
 atlas = ExtResource("9_y6bai")
@@ -49,6 +98,13 @@ region = Rect2(171, 0, 56, 56)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ne1ra"]
 atlas = ExtResource("10_qd53f")
 region = Rect2(171, 0, 56, 56)
+
+[sub_resource type="LabelSettings" id="LabelSettings_boss"]
+font = ExtResource("14_alagard")
+font_size = 32
+font_color = Color(1, 0.9, 0.58, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 0.95)
 
 [node name="hud" type="CanvasLayer"]
 script = ExtResource("1_m7evv")
@@ -85,6 +141,33 @@ custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 texture_under = ExtResource("3_7kkr4")
 texture_progress = ExtResource("4_o6s6k")
+
+[node name="MarginObjektif" type="MarginContainer" parent="MarginContainer/KiriAtas"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+
+[node name="PanelObjektif" type="PanelContainer" parent="MarginContainer/KiriAtas/MarginObjektif"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_objektif")
+
+[node name="HBoxObjektif" type="HBoxContainer" parent="MarginContainer/KiriAtas/MarginObjektif/PanelObjektif"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TandaObjektif" type="ColorRect" parent="MarginContainer/KiriAtas/MarginObjektif/PanelObjektif/HBoxObjektif"]
+custom_minimum_size = Vector2(6, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.96, 0.82, 0.44, 1)
+
+[node name="LabelObjektif" type="Label" parent="MarginContainer/KiriAtas/MarginObjektif/PanelObjektif/HBoxObjektif"]
+layout_mode = 2
+text = "Lari ke gerbang timur"
+label_settings = SubResource("LabelSettings_objektif")
 
 [node name="KananAtas" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2
@@ -149,6 +232,53 @@ texture_disabled = SubResource("AtlasTexture_nr60q")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="OverlayCdHelm" type="ColorRect" parent="MarginContainer/TengahBawah/SlotHelm"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.08, 0.72)
+
+[node name="LabelCdHelm" type="Label" parent="MarginContainer/TengahBawah/SlotHelm"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_cd_helm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BingkaiAktifHelm" type="ReferenceRect" parent="MarginContainer/TengahBawah/SlotHelm"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+border_color = Color(0.25, 0.95, 1, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="LabelTombolHelm" type="Label" parent="MarginContainer/TengahBawah/SlotHelm"]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 24.0
+offset_bottom = 26.0
+text = "1"
+label_settings = SubResource("LabelSettings_key_helm")
+
 [node name="SlotChest" type="TextureButton" parent="MarginContainer/TengahBawah"]
 custom_minimum_size = Vector2(85, 85)
 layout_mode = 2
@@ -175,3 +305,37 @@ texture_normal = SubResource("AtlasTexture_8m3cg")
 texture_disabled = SubResource("AtlasTexture_ne1ra")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="BossBarContainer" type="VBoxContainer" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="BossHPBar" type="TextureProgressBar" parent="MarginContainer/BossBarContainer"]
+custom_minimum_size = Vector2(508, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+value = 100.0
+nine_patch_stretch = true
+texture_over = ExtResource("12_boss_bar")
+texture_progress = ExtResource("13_boss_isi")
+
+[node name="LatarBarBoss" type="ColorRect" parent="MarginContainer/BossBarContainer/BossHPBar"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 52.0
+offset_right = 460.0
+offset_bottom = 76.0
+mouse_filter = 2
+color = Color(0.08, 0.05, 0.1, 0.85)
+
+[node name="LabelNamaBoss" type="Label" parent="MarginContainer/BossBarContainer"]
+layout_mode = 2
+text = "AKSA, THE WATCHER"
+label_settings = SubResource("LabelSettings_boss")
+horizontal_alignment = 1
+
+[node name="LayarAkhir" parent="." instance=ExtResource("11_layar")]

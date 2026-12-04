@@ -2,31 +2,41 @@ extends StaticBody2D
 
 signal dinyalakan
 
+@export var teks_interaksi: String = "[E] Nyalakan Altar"
+
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area_deteksi: Area2D = $AreaDeteksi
+@onready var label_interaksi: Label = $LabelInteraksi
 
 var player_dekat: bool = false
 var sudah_nyala: bool = false
 
 func _ready() -> void:
 	anim.play("mati")
+	label_interaksi.text = teks_interaksi
+	label_interaksi.visible = false
+
+func _physics_process(_delta: float) -> void:
+	if label_interaksi:
+		label_interaksi.visible = player_dekat and (not sudah_nyala) and GameManager.boleh_kontrol_player()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if player_dekat and not sudah_nyala and event.is_action_pressed("interact"):
+	if player_dekat and not sudah_nyala and GameManager.boleh_kontrol_player() and event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
 		nyalakan_altar()
 
 func nyalakan_altar() -> void:
 	sudah_nyala = true
+	label_interaksi.visible = false
 	anim.play("hidup")
 	dinyalakan.emit()
-
-
 
 func _on_area_deteksi_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_dekat = true
 
-
 func _on_area_deteksi_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_dekat = false
+		if label_interaksi:
+			label_interaksi.visible = false

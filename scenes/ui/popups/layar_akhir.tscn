@@ -1,0 +1,164 @@
+[gd_scene load_steps=12 format=3 uid="uid://b2r45jo4vkl3a"]
+
+[ext_resource type="Script" uid="uid://cnhs8it42wcjg" path="res://scenes/ui/popups/layar_akhir.gd" id="1_54tmk"]
+[ext_resource type="Theme" uid="uid://d2o1wbq0gk7st" path="res://resources/ui/kavaca_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://bp54rdjhcfow4" path="res://assets/sprites/ui/all button_biasa.png" id="3_btn_normal"]
+[ext_resource type="Texture2D" uid="uid://drf4ov5ra7nbs" path="res://assets/sprites/ui/allbutton_hover.png" id="4_btn_hover"]
+[ext_resource type="FontFile" uid="uid://cfg6curt7h4ej" path="res://assets/fonts/alagard.ttf" id="5_alagard"]
+[ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="6_pixeloid"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="7_pixeloid_bold"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_notif"]
+font = ExtResource("7_pixeloid_bold")
+font_size = 18
+font_color = Color(0.98, 0.9, 0.55, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul"]
+font = ExtResource("5_alagard")
+font_size = 48
+font_color = Color(0.96, 0.82, 0.42, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font = ExtResource("6_pixeloid")
+font_size = 18
+font_color = Color(0.96, 0.94, 0.9, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tombol"]
+font = ExtResource("7_pixeloid_bold")
+font_size = 18
+font_color = Color(0.98, 0.94, 0.84, 1)
+outline_size = 4
+outline_color = Color(0.05, 0.03, 0.02, 0.95)
+
+[node name="LayarAkhir" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_54tmk")
+
+[node name="LabelNotif" type="Label" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 28.0
+offset_right = 360.0
+offset_bottom = 66.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_notif")
+horizontal_alignment = 1
+
+[node name="PanelGelap" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.05, 0.04, 0.03, 0.84)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelGelap"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -195.0
+offset_right = 360.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="LabelJudul" type="Label" parent="PanelGelap/VBoxContainer"]
+layout_mode = 2
+text = "PERMAINAN DIJEDA"
+label_settings = SubResource("LabelSettings_judul")
+horizontal_alignment = 1
+
+[node name="LabelSub" type="Label" parent="PanelGelap/VBoxContainer"]
+layout_mode = 2
+text = "Istirahat sejenak, Baskara."
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="TombolUtama" type="TextureButton" parent="PanelGelap/VBoxContainer"]
+custom_minimum_size = Vector2(340, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelGelap/VBoxContainer/TombolUtama"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Lanjutkan"
+label_settings = SubResource("LabelSettings_tombol")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolPrasasti" type="TextureButton" parent="PanelGelap/VBoxContainer"]
+custom_minimum_size = Vector2(340, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelGelap/VBoxContainer/TombolPrasasti"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Prasasti Kavaca"
+label_settings = SubResource("LabelSettings_tombol")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolMenu" type="TextureButton" parent="PanelGelap/VBoxContainer"]
+custom_minimum_size = Vector2(340, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelGelap/VBoxContainer/TombolMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Menu Utama"
+label_settings = SubResource("LabelSettings_tombol")
+horizontal_alignment = 1
+vertical_alignment = 1

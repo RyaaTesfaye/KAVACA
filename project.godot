@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="KAVACA"
-run/main_scene="uid://dfn7ceb5tuaqv"
+run/main_scene="uid://dbgxob3u2ba3t"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -20,18 +20,22 @@ config/icon="res://icon.svg"
 GlobalSignal="*res://scripts/autoloads/global_signal.gd"
 GameManager="*res://scripts/autoloads/game_manager.gd"
 AudioManager="*res://scripts/autoloads/audio_manager.gd"
+DialogManager="*res://scenes/ui/popups/dialog_manager.tscn"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=360
-window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
 
 [global_group]
 
 player=""
 enemy=""
+
+[gui]
+
+theme/custom_font="res://assets/fonts/PixeloidSans.ttf"
 
 [input]
 
@@ -118,4 +122,5 @@ textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.388235, 0.772549, 0.854902, 1)
+2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

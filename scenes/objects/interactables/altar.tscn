@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://cr1bv7dftfec8"]
+[gd_scene load_steps=11 format=3 uid="uid://cr1bv7dftfec8"]
 
 [ext_resource type="Texture2D" uid="uid://c5qui2m2p066y" path="res://assets/sprites/environment/Ruins/altar_on.png" id="1_jl8pj"]
 [ext_resource type="Script" uid="uid://dn2iasr4or85g" path="res://scenes/objects/interactables/altar.gd" id="1_p5grd"]
 [ext_resource type="Texture2D" uid="uid://1vny8ddycpe4" path="res://assets/sprites/environment/Ruins/altar_off.png" id="2_p5grd"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="4_font_bold"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2rcro"]
 atlas = ExtResource("1_jl8pj")
@@ -37,6 +38,13 @@ size = Vector2(34, 14)
 [sub_resource type="CircleShape2D" id="CircleShape2D_jl8pj"]
 radius = 23.0868
 
+[sub_resource type="LabelSettings" id="LabelSettings_interaksi"]
+font = ExtResource("4_font_bold")
+font_size = 9
+font_color = Color(0.98, 0.92, 0.62, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
+
 [node name="altar" type="StaticBody2D"]
 script = ExtResource("1_p5grd")
 
@@ -55,6 +63,18 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteksi"]
 position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_jl8pj")
+
+[node name="LabelInteraksi" type="Label" parent="."]
+visible = false
+z_index = 20
+z_as_relative = false
+offset_left = -64.0
+offset_top = -66.0
+offset_right = 64.0
+offset_bottom = -50.0
+text = "[E] Nyalakan Altar"
+label_settings = SubResource("LabelSettings_interaksi")
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="AreaDeteksi" to="." method="_on_area_deteksi_body_entered"]
 [connection signal="body_exited" from="AreaDeteksi" to="." method="_on_area_deteksi_body_exited"]

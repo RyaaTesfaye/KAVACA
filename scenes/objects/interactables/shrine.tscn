@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://dla71xjxxneuf"]
+
+[ext_resource type="Script" uid="uid://clgup4un8q7n8" path="res://scenes/objects/interactables/shrine.gd" id="1_e1gu0"]
+[ext_resource type="Texture2D" uid="uid://dmb7xkiokoyfg" path="res://assets/sprites/environment/Ruins/shrine_on.png" id="2_shon"]
+[ext_resource type="Texture2D" uid="uid://tjhssbcwc645" path="res://assets/sprites/environment/Ruins/shrine_off.png" id="3_shoff"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="4_font_bold"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on"]
+atlas = ExtResource("2_shon")
+region = Rect2(0, 0, 59, 99)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_off"]
+atlas = ExtResource("3_shoff")
+region = Rect2(0, 0, 59, 99)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_trysw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_on")
+}],
+"loop": true,
+"name": &"hidup",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_off")
+}],
+"loop": true,
+"name": &"mati",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jl8pj"]
+size = Vector2(38, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jl8pj"]
+radius = 28.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4a3y2"]
+font = ExtResource("4_font_bold")
+font_size = 9
+font_color = Color(0.98, 0.92, 0.62, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
+
+[node name="shrine" type="StaticBody2D"]
+script = ExtResource("1_e1gu0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -34)
+scale = Vector2(0.72, 0.72)
+sprite_frames = SubResource("SpriteFrames_trysw")
+animation = &"mati"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_jl8pj")
+
+[node name="AreaDeteksi" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteksi"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_jl8pj")
+
+[node name="LabelInteraksi" type="Label" parent="."]
+visible = false
+z_index = 20
+z_as_relative = false
+offset_left = -56.0
+offset_top = -82.0
+offset_right = 56.0
+offset_bottom = -66.0
+text = "[E] Pulihkan & Simpan"
+label_settings = SubResource("LabelSettings_4a3y2")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="AreaDeteksi" to="." method="_on_area_deteksi_body_entered"]
+[connection signal="body_exited" from="AreaDeteksi" to="." method="_on_area_deteksi_body_exited"]

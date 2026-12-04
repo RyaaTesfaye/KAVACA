@@ -1,0 +1,85 @@
+[gd_resource type="TileSet" load_steps=25 format=3 uid="uid://rnnxp3tbfywi"]
+
+[ext_resource type="Texture2D" uid="uid://us0heqeup2wh" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/floors/floor_dark_1.png" id="1_44l12"]
+[ext_resource type="Texture2D" uid="uid://di63jhok6f256" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/floors/floor_dark_2.png" id="2_8j1f5"]
+[ext_resource type="Texture2D" uid="uid://b3jtfrsmngx7u" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/walls/wall_dark_top.png" id="3_lyfay"]
+[ext_resource type="Texture2D" uid="uid://c8ehxagdk30qk" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/doors/gate_portcullis.png" id="4_ewo5f"]
+[ext_resource type="Texture2D" uid="uid://8cjuomclj5fl" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/floors/floor_stone_1.png" id="5_xeoug"]
+[ext_resource type="Texture2D" uid="uid://i610mnbttpua" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/floors/floor_stone_2.png" id="6_thamo"]
+[ext_resource type="Texture2D" uid="uid://dv6f2v0u1s6ur" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/floors/floor_cracked.png" id="7_7omlp"]
+[ext_resource type="Texture2D" uid="uid://gv305dediege" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/floors/floor_blue_1.png" id="8_byeif"]
+[ext_resource type="Texture2D" uid="uid://e6na35buwhva" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/floors/floor_blue_2.png" id="9_dnauk"]
+[ext_resource type="Texture2D" uid="uid://c4crexrvgosrd" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/floors/carpet_red.png" id="10_bxxpa"]
+[ext_resource type="Texture2D" uid="uid://dauuvn1inmv5l" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/walls/wall_stone_face.png" id="11_w654x"]
+[ext_resource type="Texture2D" uid="uid://bhx8bavj8fr4v" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/walls/wall_stone_top.png" id="12_iia4k"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_44l12"]
+texture = ExtResource("1_44l12")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8j1f5"]
+texture = ExtResource("2_8j1f5")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lyfay"]
+texture = ExtResource("3_lyfay")
+0:0/0 = 0
+0:0/0/y_sort_origin = 8
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.52, 8, -3.52, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ewo5f"]
+texture = ExtResource("4_ewo5f")
+0:0/0 = 0
+0:0/0/y_sort_origin = 8
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.52, 8, -3.52, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xeoug"]
+texture = ExtResource("5_xeoug")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_thamo"]
+texture = ExtResource("6_thamo")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7omlp"]
+texture = ExtResource("7_7omlp")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_byeif"]
+texture = ExtResource("8_byeif")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dnauk"]
+texture = ExtResource("9_dnauk")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bxxpa"]
+texture = ExtResource("10_bxxpa")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w654x"]
+texture = ExtResource("11_w654x")
+0:0/0 = 0
+0:0/0/y_sort_origin = 8
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iia4k"]
+texture = ExtResource("12_iia4k")
+0:0/0 = 0
+0:0/0/y_sort_origin = 8
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.52, 8, -3.52, 8, 8, -8, 8)
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_44l12")
+sources/1 = SubResource("TileSetAtlasSource_8j1f5")
+sources/2 = SubResource("TileSetAtlasSource_xeoug")
+sources/3 = SubResource("TileSetAtlasSource_thamo")
+sources/4 = SubResource("TileSetAtlasSource_7omlp")
+sources/5 = SubResource("TileSetAtlasSource_byeif")
+sources/6 = SubResource("TileSetAtlasSource_dnauk")
+sources/7 = SubResource("TileSetAtlasSource_bxxpa")
+sources/8 = SubResource("TileSetAtlasSource_w654x")
+sources/9 = SubResource("TileSetAtlasSource_iia4k")
+sources/10 = SubResource("TileSetAtlasSource_lyfay")
+sources/11 = SubResource("TileSetAtlasSource_ewo5f")

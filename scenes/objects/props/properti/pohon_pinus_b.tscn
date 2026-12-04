@@ -6,11 +6,13 @@
 atlas = ExtResource("1_xl333")
 region = Rect2(64, 0, 64, 80)
 
-[node name="pohonPinusB" type="Sprite2D"]
+[node name="pohonPinusB" type="StaticBody2D"]
 y_sort_enabled = true
-position = Vector2(0, -24)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -34)
 texture = SubResource("AtlasTexture_ceqeo")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-position = Vector2(0, 20)
-polygon = PackedVector2Array(-5, -2, 4, -3, 6, 3, 0, 4, -7, 3)
+position = Vector2(0, -4)
+polygon = PackedVector2Array(-6, -4, 6, -4, 8, 4, 0, 6, -8, 4)

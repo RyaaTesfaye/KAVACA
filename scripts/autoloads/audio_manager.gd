@@ -11,7 +11,7 @@ func _ready() -> void:
 	
 	
 	for i in range(2):
-		var player := AudioStreamPlayer.new()
+		var player = AudioStreamPlayer.new()
 		player.bus = "BGM"
 		add_child(player)
 		bgm_players.append(player)
@@ -19,6 +19,8 @@ func _ready() -> void:
 func play_bgm(stream: AudioStream, fade_duration: float = 1.0) -> void:
 	if stream == null:
 		return
+	if stream is AudioStreamMP3:
+		stream.loop = true
 	
 	
 	if stream == current_stream and bgm_players[active_index].playing:
@@ -27,9 +29,9 @@ func play_bgm(stream: AudioStream, fade_duration: float = 1.0) -> void:
 	if fade_tween and fade_tween.is_running():
 		fade_tween.kill()
 	
-	var old_player := bgm_players[active_index]
+	var old_player = bgm_players[active_index]
 	active_index = 1 - active_index
-	var new_player := bgm_players[active_index]
+	var new_player = bgm_players[active_index]
 	
 	current_stream = stream
 	new_player.stream = stream
@@ -44,7 +46,7 @@ func play_bgm(stream: AudioStream, fade_duration: float = 1.0) -> void:
 		fade_tween.chain().tween_callback(old_player.stop)
 
 func stop_bgm(fade_duration: float = 1.0) -> void:
-	var active_player := bgm_players[active_index]
+	var active_player = bgm_players[active_index]
 	if not active_player.playing:
 		return
 	
@@ -60,7 +62,7 @@ func play_sfx(stream: AudioStream, pitch_variance: float = 0.0) -> void:
 	if stream == null:
 		return
 	
-	var sfx_player := AudioStreamPlayer.new()
+	var sfx_player = AudioStreamPlayer.new()
 	sfx_player.stream = stream
 	sfx_player.bus = "SFX"
 	if pitch_variance > 0.0:

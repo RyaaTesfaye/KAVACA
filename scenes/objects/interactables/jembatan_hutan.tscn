@@ -1,0 +1,101 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/interactables/jembatan_hutan.gd" id="1_jbscript"]
+[ext_resource type="Texture2D" uid="uid://7totmaw7t2so" path="res://assets/tilesets/Tiles/Bridge/Bridge_Wood_1.png" id="2_bwood"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tengah"]
+atlas = ExtResource("2_bwood")
+region = Rect2(16, 0, 16, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_halang"]
+size = Vector2(34, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pagar"]
+size = Vector2(44, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_periksa"]
+radius = 34.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_jbt"]
+font_size = 9
+font_color = Color(1, 0.92, 0.65, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
+
+[node name="JembatanHutan" type="StaticBody2D"]
+z_index = -1
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_jbscript")
+
+[node name="VisualUtuh" type="Node2D" parent="."]
+visible = false
+
+[node name="PapanKiri" type="Sprite2D" parent="VisualUtuh"]
+position = Vector2(-8, 0)
+texture = SubResource("AtlasTexture_tengah")
+
+[node name="PapanKanan" type="Sprite2D" parent="VisualUtuh"]
+position = Vector2(8, 0)
+texture = SubResource("AtlasTexture_tengah")
+
+[node name="SpriteCustomUtuh" type="Sprite2D" parent="VisualUtuh"]
+visible = false
+
+[node name="VisualRusak" type="Node2D" parent="."]
+
+[node name="PalangPlaceholder" type="Node2D" parent="VisualRusak"]
+
+[node name="KayuPatah1" type="Polygon2D" parent="VisualRusak/PalangPlaceholder"]
+color = Color(0.45, 0.27, 0.15, 1)
+polygon = PackedVector2Array(-16, -18, -5, -15, -9, -9, -16, -10)
+
+[node name="KayuPatah2" type="Polygon2D" parent="VisualRusak/PalangPlaceholder"]
+color = Color(0.42, 0.25, 0.14, 1)
+polygon = PackedVector2Array(-16, 6, -4, 9, -8, 16, -16, 15)
+
+[node name="KayuPatah3" type="Polygon2D" parent="VisualRusak/PalangPlaceholder"]
+color = Color(0.45, 0.27, 0.15, 1)
+polygon = PackedVector2Array(16, -14, 6, -11, 9, -4, 16, -5)
+
+[node name="PalangMerah1" type="Polygon2D" parent="VisualRusak/PalangPlaceholder"]
+position = Vector2(-14, 0)
+color = Color(0.72, 0.25, 0.18, 0.95)
+polygon = PackedVector2Array(-3, -16, 2, -16, 3, 16, -2, 16)
+
+[node name="SpriteCustomRusak" type="Sprite2D" parent="VisualRusak"]
+visible = false
+
+[node name="ColPenghalang" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_halang")
+
+[node name="ColPagarAtas" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_pagar")
+
+[node name="ColPagarBawah" type="CollisionShape2D" parent="."]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_pagar")
+
+[node name="AreaPeriksa" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPeriksa"]
+position = Vector2(-14, 0)
+shape = SubResource("CircleShape2D_periksa")
+
+[node name="LabelPeriksa" type="Label" parent="."]
+visible = false
+z_index = 20
+z_as_relative = false
+offset_left = -68.0
+offset_top = -42.0
+offset_right = 40.0
+offset_bottom = -26.0
+text = "[E] Jembatan Runtuh"
+label_settings = SubResource("LabelSettings_jbt")
+horizontal_alignment = 1
+
+[node name="TitikDialog" type="Marker2D" parent="."]
+position = Vector2(-12, -24)

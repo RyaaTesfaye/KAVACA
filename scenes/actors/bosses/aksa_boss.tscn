@@ -1,0 +1,193 @@
+[gd_scene load_steps=20 format=3 uid="uid://dgnnpgpxqes3w"]
+
+[ext_resource type="Script" uid="uid://pjrg2bjcvx5x" path="res://scenes/actors/bosses/aksa_boss.gd" id="1_aboss"]
+[ext_resource type="Texture2D" uid="uid://dp72fybc0kk3l" path="res://assets/sprites/enemies/Enemies/Slime/Slime_Big/Slime_Big_Green.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://ciahxjs6n7um8" path="res://components/combat/hurtbox.gd" id="3_hurt"]
+[ext_resource type="Script" uid="uid://c47350rl5ktoi" path="res://components/combat/hitbox.gd" id="4_hit"]
+[ext_resource type="Script" uid="uid://lqokrotn77fd" path="res://components/state_machine/state_machine.gd" id="5_fsm"]
+[ext_resource type="Script" uid="uid://cds0r8ygoud4g" path="res://scenes/actors/bosses/aksa_idle.gd" id="6_sidle"]
+[ext_resource type="Script" uid="uid://copuiur3ohdak" path="res://scenes/actors/bosses/aksa_move.gd" id="7_smove"]
+[ext_resource type="Script" uid="uid://b7sv7tw8hr1kh" path="res://scenes/actors/bosses/aksa_shoot.gd" id="8_sshoot"]
+[ext_resource type="Script" uid="uid://dudymurtvkfc" path="res://scenes/actors/bosses/aksa_slam.gd" id="9_sslam"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fisik"]
+radius = 12.0
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_collapse"]
+resource_name = "collapse"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19, 20, 21, 22, 23]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_move"]
+resource_name = "move"
+length = 1.6
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_dmg"]
+resource_name = "take_damage"
+length = 0.4
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [24, 25]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aksa"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"collapse": SubResource("Animation_collapse"),
+&"idle": SubResource("Animation_idle"),
+&"move": SubResource("Animation_move"),
+&"take_damage": SubResource("Animation_dmg")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_deteksi"]
+radius = 400.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurt"]
+radius = 16.0
+height = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 14.0
+
+[node name="AksaBoss" type="CharacterBody2D" groups=["enemy"]]
+y_sort_enabled = true
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_aboss")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0.75, 0.65, 1, 1)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("2_tex")
+offset = Vector2(0, -8)
+hframes = 8
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_fisik")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_aksa")
+}
+
+[node name="AreaDeteksi" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteksi"]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_deteksi")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("3_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -15)
+shape = SubResource("CapsuleShape2D_hurt")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4_hit")
+damage = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_hit")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5_fsm")
+
+[node name="aksa_idle" type="Node" parent="StateMachine"]
+script = ExtResource("6_sidle")
+
+[node name="aksa_move" type="Node" parent="StateMachine"]
+script = ExtResource("7_smove")
+
+[node name="aksa_shoot" type="Node" parent="StateMachine"]
+script = ExtResource("8_sshoot")
+
+[node name="aksa_slam" type="Node" parent="StateMachine"]
+script = ExtResource("9_sslam")
+
+[node name="navagent" type="NavigationAgent2D" parent="."]
+
+[node name="TimerRute" type="Timer" parent="."]
+
+[connection signal="body_entered" from="AreaDeteksi" to="." method="_on_area_deteksi_body_entered"]
+[connection signal="body_exited" from="AreaDeteksi" to="." method="_on_area_deteksi_body_exited"]
+[connection signal="kena_hit" from="Hurtbox" to="." method="_on_hurtbox_kena_hit"]
+[connection signal="timeout" from="TimerRute" to="." method="_on_timer_rute_timeout"]

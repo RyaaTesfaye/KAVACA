@@ -1,0 +1,363 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/autoloads/dialog_manager.gd" id="1_dm"]
+[ext_resource type="Theme" path="res://resources/ui/kavaca_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://cfg6curt7h4ej" path="res://assets/fonts/alagard.ttf" id="3_alagard"]
+[ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="4_pixeloid"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="5_pixeloid_bold"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14, 0.11, 0.09, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.68, 0.34, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_nama"]
+font = ExtResource("5_pixeloid_bold")
+font_size = 18
+font_color = Color(0.96, 0.82, 0.44, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_teks"]
+font = ExtResource("4_pixeloid")
+font_size = 18
+font_color = Color(0.96, 0.95, 0.92, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.85)
+
+[sub_resource type="LabelSettings" id="LabelSettings_panah"]
+font = ExtResource("5_pixeloid_bold")
+font_size = 18
+font_color = Color(0.96, 0.82, 0.44, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gumam"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.11, 0.09, 0.08, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.68, 0.34, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_gumam_nama"]
+font = ExtResource("5_pixeloid_bold")
+font_size = 18
+font_color = Color(0.96, 0.82, 0.44, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gumam_teks"]
+font = ExtResource("4_pixeloid")
+font_size = 18
+font_color = Color(0.97, 0.96, 0.93, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.88)
+
+[sub_resource type="LabelSettings" id="LabelSettings_skip"]
+font = ExtResource("4_pixeloid")
+font_size = 18
+font_color = Color(0.92, 0.88, 0.72, 0.88)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fade"]
+font = ExtResource("3_alagard")
+font_size = 32
+font_color = Color(0.96, 0.88, 0.62, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fade_sub"]
+font = ExtResource("4_pixeloid")
+font_size = 18
+font_color = Color(0.88, 0.86, 0.8, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fade_hint"]
+font = ExtResource("4_pixeloid")
+font_size = 18
+font_color = Color(0.92, 0.82, 0.52, 0.9)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.92)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kode_area"]
+font = ExtResource("5_pixeloid_bold")
+font_size = 18
+font_color = Color(0.96, 0.82, 0.44, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.95)
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul_area"]
+font = ExtResource("3_alagard")
+font_size = 48
+font_color = Color(0.98, 0.96, 0.92, 1)
+outline_size = 6
+outline_color = Color(0.03, 0.04, 0.06, 0.98)
+
+[sub_resource type="LabelSettings" id="LabelSettings_boss_nama"]
+font = ExtResource("3_alagard")
+font_size = 48
+font_color = Color(0.98, 0.88, 0.58, 1)
+outline_size = 7
+outline_color = Color(0.05, 0.02, 0.04, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_boss_sub"]
+font = ExtResource("4_pixeloid")
+font_size = 18
+font_color = Color(0.86, 0.84, 0.92, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.95)
+
+[node name="DialogManager" type="CanvasLayer"]
+process_mode = 3
+layer = 15
+script = ExtResource("1_dm")
+
+[node name="WadahBubble" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="EkorLuar" type="Polygon2D" parent="WadahBubble"]
+color = Color(0.84, 0.68, 0.34, 1)
+polygon = PackedVector2Array(-9, 0, 9, 0, 0, 11)
+
+[node name="EkorDalam" type="Polygon2D" parent="WadahBubble"]
+color = Color(0.14, 0.11, 0.09, 0.96)
+polygon = PackedVector2Array(-6, -2, 6, -2, 0, 7)
+
+[node name="PanelBubble" type="PanelContainer" parent="WadahBubble"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="VBoxBubble" type="VBoxContainer" parent="WadahBubble/PanelBubble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="LabelNama" type="Label" parent="WadahBubble/PanelBubble/VBoxBubble"]
+layout_mode = 2
+text = "Baskara"
+label_settings = SubResource("LabelSettings_nama")
+
+[node name="HBoxBawah" type="HBoxContainer" parent="WadahBubble/PanelBubble/VBoxBubble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="LabelTeks" type="Label" parent="WadahBubble/PanelBubble/VBoxBubble/HBoxBawah"]
+layout_mode = 2
+text = "Teks dialog."
+label_settings = SubResource("LabelSettings_teks")
+
+[node name="LabelPanah" type="Label" parent="WadahBubble/PanelBubble/VBoxBubble/HBoxBawah"]
+layout_mode = 2
+size_flags_vertical = 8
+text = "v"
+label_settings = SubResource("LabelSettings_panah")
+
+[node name="WadahGumam" type="PanelContainer" parent="."]
+visible = false
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_gumam")
+
+[node name="VBoxGumam" type="VBoxContainer" parent="WadahGumam"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="LabelGumamNama" type="Label" parent="WadahGumam/VBoxGumam"]
+layout_mode = 2
+text = "Baskara"
+label_settings = SubResource("LabelSettings_gumam_nama")
+
+[node name="LabelGumamTeks" type="Label" parent="WadahGumam/VBoxGumam"]
+layout_mode = 2
+text = "Gumam."
+label_settings = SubResource("LabelSettings_gumam_teks")
+
+[node name="BannerArea" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 48.0
+offset_bottom = 148.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="LabelKodeArea" type="Label" parent="BannerArea"]
+layout_mode = 2
+text = "BABAK I"
+label_settings = SubResource("LabelSettings_kode_area")
+horizontal_alignment = 1
+
+[node name="GarisArea" type="ColorRect" parent="BannerArea"]
+custom_minimum_size = Vector2(280, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0.92, 0.76, 0.38, 0.95)
+
+[node name="LabelJudulArea" type="Label" parent="BannerArea"]
+layout_mode = 2
+text = "RIMBA AKSA"
+label_settings = SubResource("LabelSettings_judul_area")
+horizontal_alignment = 1
+
+[node name="BannerBoss" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -62.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.03, 0.06, 0.86)
+
+[node name="GarisAtas" type="ColorRect" parent="BannerBoss"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.88, 0.34, 0.42, 0.95)
+
+[node name="GarisBawah" type="ColorRect" parent="BannerBoss"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.88, 0.34, 0.42, 0.95)
+
+[node name="VBoxBoss" type="VBoxContainer" parent="BannerBoss"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -48.0
+offset_right = 360.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="LabelBossNama" type="Label" parent="BannerBoss/VBoxBoss"]
+layout_mode = 2
+text = "AKSA, THE WATCHER"
+label_settings = SubResource("LabelSettings_boss_nama")
+horizontal_alignment = 1
+
+[node name="LabelBossSub" type="Label" parent="BannerBoss/VBoxBoss"]
+layout_mode = 2
+text = "Penjaga Rimba Kuno"
+label_settings = SubResource("LabelSettings_boss_sub")
+horizontal_alignment = 1
+
+[node name="LabelSkip" type="Label" parent="."]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -38.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "[Tab] Skip Cutscene"
+label_settings = SubResource("LabelSettings_skip")
+horizontal_alignment = 2
+
+[node name="LayarFade" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 1)
+
+[node name="VBoxFade" type="VBoxContainer" parent="LayarFade"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -72.0
+offset_right = 420.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LabelFade" type="Label" parent="LayarFade/VBoxFade"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_fade")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelFadeSub" type="Label" parent="LayarFade/VBoxFade"]
+visible = false
+layout_mode = 2
+label_settings = SubResource("LabelSettings_fade_sub")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelFadeHint" type="Label" parent="LayarFade"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+text = "[Spasi / Klik] Lanjutkan"
+label_settings = SubResource("LabelSettings_fade_hint")
+horizontal_alignment = 1

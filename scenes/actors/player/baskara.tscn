@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://dfn7ceb5tuaqv"]
+[gd_scene load_steps=40 format=3 uid="uid://dfn7ceb5tuaqv"]
 
 [ext_resource type="Texture2D" uid="uid://bj43wmblkvgfm" path="res://assets/sprites/characters/Player.png" id="1_63gmd"]
 [ext_resource type="Script" uid="uid://djhbc37wawq8y" path="res://scripts/controllers/player_controllers.gd" id="1_evu54"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://c1mlbm0wwxc8" path="res://components/state_machine/move.gd" id="5_hnx7c"]
 [ext_resource type="Script" uid="uid://dvggqog7215oc" path="res://components/state_machine/dash.gd" id="6_0vfx5"]
 [ext_resource type="Script" uid="uid://dtndeqdy3g7o2" path="res://components/state_machine/attack.gd" id="7_66m18"]
+[ext_resource type="Script" uid="uid://b10fg8libiymw" path="res://components/state_machine/dead.gd" id="10_g81kx"]
 [ext_resource type="PackedScene" uid="uid://b6ovtmkonv71k" path="res://scenes/ui/hud/hud.tscn" id="10_oigyk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_evu54"]
@@ -818,6 +819,10 @@ collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_evu54")
+kecepatan_dash = 2.0
+durasi_dash = 0.47
+dash_cooldown = 0.2
+stamina_regen_delay = 0.9
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_63gmd")
@@ -845,7 +850,11 @@ wait_time = 0.5
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(2.75, 2.75)
+zoom = Vector2(3, 3)
+process_callback = 0
+
+[node name="TitikDialog" type="Marker2D" parent="."]
+position = Vector2(0, -24)
 
 [node name="Hitbox" type="Area2D" parent="."]
 light_mask = 0
@@ -893,7 +902,12 @@ script = ExtResource("6_0vfx5")
 script = ExtResource("7_66m18")
 metadata/_custom_type_script = "uid://cotofxjlioyiw"
 
+[node name="dead" type="Node" parent="StateMachine"]
+script = ExtResource("10_g81kx")
+metadata/_custom_type_script = "uid://cotofxjlioyiw"
+
 [node name="hud" parent="." instance=ExtResource("10_oigyk")]
+visible = false
 
 [connection signal="timeout" from="TimerKebal" to="." method="_on_timer_kebal_timeout"]
 [connection signal="kena_hit" from="Hurtbox" to="." method="_on_hurtbox_kena_hit"]

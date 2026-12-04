@@ -1,12 +1,10 @@
-[gd_scene load_steps=79 format=3 uid="uid://dhefpdy6fof0d"]
+[gd_scene load_steps=70 format=4 uid="uid://dhefpdy6fof0d"]
 
 [ext_resource type="Texture2D" uid="uid://b2royg8ni0m8h" path="res://assets/tilesets/Tiles/Grass/Grass_Tiles_2.png" id="1_lwatd"]
 [ext_resource type="Texture2D" uid="uid://cr0ba17yxp58l" path="res://assets/tilesets/Tiles/Grass/Grass_2_Middle.png" id="2_qhonr"]
 [ext_resource type="Texture2D" uid="uid://cdk2l1iflvlag" path="res://assets/tilesets/Tiles/Cliff/Stone_Cliff_2_Tile.png" id="3_yuv7p"]
-[ext_resource type="Texture2D" uid="uid://ciydhuxpghtdf" path="res://assets/tilesets/Tiles/Waterfall/Waterfall_2.png" id="4_kik4f"]
-[ext_resource type="Texture2D" uid="uid://vjk61jt5g3kw" path="res://assets/tilesets/Tiles/Water/Water_Middle_Anim_1.png" id="5_0hny2"]
+[ext_resource type="TileSet" uid="uid://rnnxp3tbfywi" path="res://resources/tilesets/tileset_area_bos.tres" id="6_7dkge"]
 [ext_resource type="Texture2D" uid="uid://cpcnypdgfdjbp" path="res://assets/tilesets/Tiles/Water/Water_Middle_Anim_2.png" id="6_mrvrr"]
-[ext_resource type="Texture2D" uid="uid://bv83r5jfvspf5" path="res://assets/tilesets/Tiles/Water/Water_Tile_2_Anim.png" id="7_auc7u"]
 [ext_resource type="Texture2D" uid="uid://b642ylp48872f" path="res://assets/tilesets/Trees/Medium_Spruce_Tree.png" id="8_xpfwf"]
 [ext_resource type="Texture2D" uid="uid://k0vg41ta1qjr" path="res://assets/tilesets/Trees/Big_Spruce_tree.png" id="9_x6uka"]
 [ext_resource type="Texture2D" uid="uid://c7dgw2gwaepkp" path="res://assets/tilesets/Outdoor decoration/Camp_Decor.png" id="10_7pncb"]
@@ -19,1495 +17,29 @@
 [ext_resource type="Texture2D" uid="uid://duws4t28i7dip" path="res://assets/sprites/environment/Buildings/Buildings/Tent/Tent_Big.png" id="17_u5baw"]
 [ext_resource type="Texture2D" uid="uid://cjb44ihvngcpu" path="res://assets/tilesets/Outdoor decoration/barrels.png" id="18_2407o"]
 [ext_resource type="Texture2D" uid="uid://bkqxfch0ttmwr" path="res://assets/tilesets/Outdoor decoration/Benches.png" id="19_g6hy3"]
+[ext_resource type="PackedScene" uid="uid://dfn7ceb5tuaqv" path="res://scenes/actors/player/baskara.tscn" id="20_kik4f"]
+[ext_resource type="Script" uid="uid://b250sjisvvbnc" path="res://scripts/utils/level_bgm.gd" id="21_0hny2"]
+[ext_resource type="AudioStream" uid="uid://dphn4w86fir27" path="res://assets/audio/bgm/Boss/Aksa, The Watcher.mp3" id="22_mrvrr"]
+[ext_resource type="PackedScene" uid="uid://dla71xjxxneuf" path="res://scenes/objects/interactables/shrine.tscn" id="23_shrine"]
+[ext_resource type="PackedScene" uid="uid://dgnnpgpxqes3w" path="res://scenes/actors/bosses/aksa_boss.tscn" id="24_aksa"]
+[ext_resource type="PackedScene" uid="uid://cbowt05trs3d1" path="res://scenes/objects/interactables/portal_boss.tscn" id="25_portal"]
+[ext_resource type="Texture2D" uid="uid://bsfevu2vpahme" path="res://assets/sprites/environment/Ruins/obor_altaron.png" id="26_obor"]
+[ext_resource type="Texture2D" uid="uid://bolcbxaphgle" path="res://assets/tilesets/Outdoor decoration/Big_Torch_Anim.png" id="27_l0u8o"]
+[ext_resource type="Texture2D" uid="uid://d2jgtt61l66o6" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/walls/floor_pillar.png" id="27_pilar"]
+[ext_resource type="Texture2D" uid="uid://cw6p2f4gxie0i" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/props/brazier.png" id="28_brazier"]
+[ext_resource type="Texture2D" uid="uid://dmi72vlqultwa" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/furniture/altar.png" id="29_altar"]
+[ext_resource type="Script" uid="uid://lghk8nk0wl7p" path="res://scripts/utils/cuaca_ambient.gd" id="30_l0u8o"]
+[ext_resource type="Texture2D" uid="uid://c5k0ml28bta6b" path="res://assets/tilesets/Pixel_Dungeon_Tileset_v1.0/PNG/native/props/rubble.png" id="30_rubble"]
+[ext_resource type="Script" uid="uid://i8au2s0l66w5" path="res://scripts/utils/animasi_strip.gd" id="31_astrip"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m5kys"]
-texture = ExtResource("1_lwatd")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-9:0/0 = 0
-10:0/0 = 0
-11:0/0 = 0
-12:0/0 = 0
-13:0/0 = 0
-0:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-10:1/0 = 0
-11:1/0 = 0
-13:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-9:2/0 = 0
-10:2/0 = 0
-11:2/0 = 0
-12:2/0 = 0
-13:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-9:3/0 = 0
-10:3/0 = 0
-11:3/0 = 0
-12:3/0 = 0
-13:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-3:4/0 = 0
-4:4/0 = 0
-8:4/0 = 0
-9:4/0 = 0
-10:4/0 = 0
-11:4/0 = 0
-12:4/0 = 0
-13:4/0 = 0
-0:5/0 = 0
-1:5/0 = 0
-2:5/0 = 0
-3:5/0 = 0
-4:5/0 = 0
-5:5/0 = 0
-6:5/0 = 0
-7:5/0 = 0
-8:5/0 = 0
-9:5/0 = 0
-10:5/0 = 0
-11:5/0 = 0
-12:5/0 = 0
-13:5/0 = 0
-0:6/0 = 0
-1:6/0 = 0
-2:6/0 = 0
-3:6/0 = 0
-5:6/0 = 0
-6:6/0 = 0
-7:6/0 = 0
-8:6/0 = 0
-9:6/0 = 0
-10:6/0 = 0
-11:6/0 = 0
-12:6/0 = 0
-13:6/0 = 0
-14:6/0 = 0
-15:6/0 = 0
-0:7/0 = 0
-1:7/0 = 0
-2:7/0 = 0
-3:7/0 = 0
-4:7/0 = 0
-5:7/0 = 0
-6:7/0 = 0
-7:7/0 = 0
-8:7/0 = 0
-9:7/0 = 0
-10:7/0 = 0
-11:7/0 = 0
-12:7/0 = 0
-13:7/0 = 0
-14:7/0 = 0
-15:7/0 = 0
-0:8/0 = 0
-1:8/0 = 0
-3:8/0 = 0
-4:8/0 = 0
-6:8/0 = 0
-7:8/0 = 0
-8:8/0 = 0
-9:8/0 = 0
-10:8/0 = 0
-11:8/0 = 0
-12:8/0 = 0
-13:8/0 = 0
-14:8/0 = 0
-15:8/0 = 0
-0:9/0 = 0
-1:9/0 = 0
-3:9/0 = 0
-4:9/0 = 0
-5:9/0 = 0
-6:9/0 = 0
-7:9/0 = 0
-8:9/0 = 0
-9:9/0 = 0
-10:9/0 = 0
-11:9/0 = 0
-12:9/0 = 0
-13:9/0 = 0
-14:9/0 = 0
-15:9/0 = 0
+[sub_resource type="CircleShape2D" id="CircleShape2D_pilar"]
+radius = 16.0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ergor"]
-texture = ExtResource("2_qhonr")
-0:0/0 = 0
+[sub_resource type="CircleShape2D" id="CircleShape2D_obor_arena"]
+radius = 6.0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5yn5i"]
-texture = ExtResource("3_yuv7p")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_326ca"]
-texture = ExtResource("4_kik4f")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-9:0/0 = 0
-10:0/0 = 0
-11:0/0 = 0
-12:0/0 = 0
-13:0/0 = 0
-14:0/0 = 0
-15:0/0 = 0
-16:0/0 = 0
-17:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-9:1/0 = 0
-10:1/0 = 0
-11:1/0 = 0
-12:1/0 = 0
-13:1/0 = 0
-14:1/0 = 0
-15:1/0 = 0
-16:1/0 = 0
-17:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-9:2/0 = 0
-10:2/0 = 0
-11:2/0 = 0
-12:2/0 = 0
-13:2/0 = 0
-14:2/0 = 0
-15:2/0 = 0
-16:2/0 = 0
-17:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-9:3/0 = 0
-10:3/0 = 0
-11:3/0 = 0
-12:3/0 = 0
-13:3/0 = 0
-14:3/0 = 0
-15:3/0 = 0
-16:3/0 = 0
-17:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-2:4/0 = 0
-3:4/0 = 0
-4:4/0 = 0
-5:4/0 = 0
-6:4/0 = 0
-7:4/0 = 0
-8:4/0 = 0
-9:4/0 = 0
-10:4/0 = 0
-11:4/0 = 0
-12:4/0 = 0
-13:4/0 = 0
-14:4/0 = 0
-15:4/0 = 0
-16:4/0 = 0
-17:4/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2kj7k"]
-texture = ExtResource("5_0hny2")
-0:0/animation_columns = 8
-0:0/animation_frame_0/duration = 1.0
-0:0/animation_frame_1/duration = 1.0
-0:0/animation_frame_2/duration = 1.0
-0:0/animation_frame_3/duration = 1.0
-0:0/animation_frame_4/duration = 1.0
-0:0/animation_frame_5/duration = 1.0
-0:0/animation_frame_6/duration = 1.0
-0:0/animation_frame_7/duration = 1.0
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2s5cu"]
-texture = ExtResource("6_mrvrr")
-0:0/animation_columns = 14
-0:0/animation_frame_0/duration = 1.2
-0:0/animation_frame_1/duration = 1.2
-0:0/animation_frame_2/duration = 1.2
-0:0/animation_frame_3/duration = 1.2
-0:0/animation_frame_4/duration = 1.2
-0:0/animation_frame_5/duration = 1.2
-0:0/animation_frame_6/duration = 1.2
-0:0/animation_frame_7/duration = 1.2
-0:0/animation_frame_8/duration = 1.2
-0:0/animation_frame_9/duration = 1.2
-0:0/animation_frame_10/duration = 1.2
-0:0/animation_frame_11/duration = 1.2
-0:0/animation_frame_12/duration = 1.2
-0:0/animation_frame_13/duration = 1.2
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vkkkg"]
-texture = ExtResource("7_auc7u")
-0:0/animation_separation = Vector2i(2, 0)
-0:0/animation_frame_0/duration = 1.0
-0:0/animation_frame_1/duration = 1.0
-0:0/animation_frame_2/duration = 1.2
-0:0/animation_frame_3/duration = 1.2
-0:0/animation_frame_4/duration = 1.2
-0:0/animation_frame_5/duration = 1.2
-0:0/animation_frame_6/duration = 1.2
-0:0/animation_frame_7/duration = 1.2
-0:0/0 = 0
-1:0/animation_separation = Vector2i(2, 0)
-1:0/animation_frame_0/duration = 1.0
-1:0/animation_frame_1/duration = 1.0
-1:0/animation_frame_2/duration = 1.2
-1:0/animation_frame_3/duration = 1.2
-1:0/animation_frame_4/duration = 1.2
-1:0/animation_frame_5/duration = 1.2
-1:0/animation_frame_6/duration = 1.2
-1:0/animation_frame_7/duration = 1.2
-1:0/0 = 0
-2:0/animation_separation = Vector2i(2, 0)
-2:0/animation_frame_0/duration = 1.0
-2:0/animation_frame_1/duration = 1.0
-2:0/animation_frame_2/duration = 1.2
-2:0/animation_frame_3/duration = 1.2
-2:0/animation_frame_4/duration = 1.2
-2:0/animation_frame_5/duration = 1.2
-2:0/animation_frame_6/duration = 1.2
-2:0/animation_frame_7/duration = 1.2
-2:0/0 = 0
-2:1/animation_separation = Vector2i(2, 0)
-2:1/animation_frame_0/duration = 1.0
-2:1/animation_frame_1/duration = 1.0
-2:1/animation_frame_2/duration = 1.2
-2:1/animation_frame_3/duration = 1.2
-2:1/animation_frame_4/duration = 1.2
-2:1/animation_frame_5/duration = 1.2
-2:1/animation_frame_6/duration = 1.2
-2:1/animation_frame_7/duration = 1.2
-2:1/0 = 0
-2:2/animation_separation = Vector2i(2, 0)
-2:2/animation_frame_0/duration = 1.0
-2:2/animation_frame_1/duration = 1.0
-2:2/animation_frame_2/duration = 1.2
-2:2/animation_frame_3/duration = 1.2
-2:2/animation_frame_4/duration = 1.2
-2:2/animation_frame_5/duration = 1.2
-2:2/animation_frame_6/duration = 1.2
-2:2/animation_frame_7/duration = 1.2
-2:2/0 = 0
-1:2/animation_separation = Vector2i(2, 0)
-1:2/animation_frame_0/duration = 1.0
-1:2/animation_frame_1/duration = 1.0
-1:2/animation_frame_2/duration = 1.2
-1:2/animation_frame_3/duration = 1.2
-1:2/animation_frame_4/duration = 1.2
-1:2/animation_frame_5/duration = 1.2
-1:2/animation_frame_6/duration = 1.2
-1:2/animation_frame_7/duration = 1.2
-1:2/0 = 0
-0:2/animation_separation = Vector2i(2, 0)
-0:2/animation_frame_0/duration = 1.0
-0:2/animation_frame_1/duration = 1.0
-0:2/animation_frame_2/duration = 1.2
-0:2/animation_frame_3/duration = 1.2
-0:2/animation_frame_4/duration = 1.2
-0:2/animation_frame_5/duration = 1.2
-0:2/animation_frame_6/duration = 1.2
-0:2/animation_frame_7/duration = 1.2
-0:2/0 = 0
-0:1/animation_separation = Vector2i(2, 0)
-0:1/animation_frame_0/duration = 1.0
-0:1/animation_frame_1/duration = 1.0
-0:1/animation_frame_2/duration = 1.2
-0:1/animation_frame_3/duration = 1.2
-0:1/animation_frame_4/duration = 1.2
-0:1/animation_frame_5/duration = 1.2
-0:1/animation_frame_6/duration = 1.2
-0:1/animation_frame_7/duration = 1.2
-0:1/0 = 0
-1:1/animation_separation = Vector2i(2, 0)
-1:1/animation_frame_0/duration = 1.0
-1:1/animation_frame_1/duration = 1.0
-1:1/animation_frame_2/duration = 1.2
-1:1/animation_frame_3/duration = 1.2
-1:1/animation_frame_4/duration = 1.2
-1:1/animation_frame_5/duration = 1.2
-1:1/animation_frame_6/duration = 1.2
-1:1/animation_frame_7/duration = 1.2
-1:1/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-1:4/0 = 0
-0:4/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_gmniu"]
-sources/0 = SubResource("TileSetAtlasSource_m5kys")
-sources/1 = SubResource("TileSetAtlasSource_ergor")
-sources/2 = SubResource("TileSetAtlasSource_5yn5i")
-sources/4 = SubResource("TileSetAtlasSource_326ca")
-sources/5 = SubResource("TileSetAtlasSource_2kj7k")
-sources/6 = SubResource("TileSetAtlasSource_2s5cu")
-sources/7 = SubResource("TileSetAtlasSource_vkkkg")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_widx2"]
-texture = ExtResource("8_xpfwf")
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vpl6v"]
-texture = ExtResource("9_x6uka")
-5:0/0 = 0
-6:0/0 = 0
-9:0/0 = 0
-10:0/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-9:1/0 = 0
-10:1/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-9:2/0 = 0
-10:2/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-9:3/0 = 0
-10:3/0 = 0
-1:4/0 = 0
-2:4/0 = 0
-5:4/0 = 0
-6:4/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pyvpk"]
-texture = ExtResource("10_7pncb")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l7kgh"]
-texture = ExtResource("11_7dkge")
-0:0/0 = 0
-1:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iisj8"]
-texture = ExtResource("12_l0u8o")
-0:0/animation_separation = Vector2i(2, 0)
-0:0/animation_frame_0/duration = 1.3
-0:0/animation_frame_1/duration = 1.3
-0:0/animation_frame_2/duration = 1.3
-0:0/animation_frame_3/duration = 1.3
-0:0/animation_frame_4/duration = 1.3
-0:0/animation_frame_5/duration = 1.0
-0:0/0 = 0
-1:0/animation_separation = Vector2i(2, 0)
-1:0/animation_frame_0/duration = 1.3
-1:0/animation_frame_1/duration = 1.3
-1:0/animation_frame_2/duration = 1.3
-1:0/animation_frame_3/duration = 1.3
-1:0/animation_frame_4/duration = 1.3
-1:0/animation_frame_5/duration = 1.0
-1:0/0 = 0
-2:0/animation_separation = Vector2i(2, 0)
-2:0/animation_frame_0/duration = 1.3
-2:0/animation_frame_1/duration = 1.3
-2:0/animation_frame_2/duration = 1.3
-2:0/animation_frame_3/duration = 1.3
-2:0/animation_frame_4/duration = 1.3
-2:0/animation_frame_5/duration = 1.0
-2:0/0 = 0
-2:1/animation_separation = Vector2i(2, 0)
-2:1/animation_frame_0/duration = 1.3
-2:1/animation_frame_1/duration = 1.3
-2:1/animation_frame_2/duration = 1.3
-2:1/animation_frame_3/duration = 1.3
-2:1/animation_frame_4/duration = 1.3
-2:1/animation_frame_5/duration = 1.0
-2:1/0 = 0
-1:1/animation_separation = Vector2i(2, 0)
-1:1/animation_frame_0/duration = 1.3
-1:1/animation_frame_1/duration = 1.3
-1:1/animation_frame_2/duration = 1.3
-1:1/animation_frame_3/duration = 1.3
-1:1/animation_frame_4/duration = 1.3
-1:1/animation_frame_5/duration = 1.0
-1:1/0 = 0
-0:1/animation_separation = Vector2i(2, 0)
-0:1/animation_frame_0/duration = 1.3
-0:1/animation_frame_1/duration = 1.3
-0:1/animation_frame_2/duration = 1.3
-0:1/animation_frame_3/duration = 1.3
-0:1/animation_frame_4/duration = 1.3
-0:1/animation_frame_5/duration = 1.0
-0:1/0 = 0
-0:2/animation_separation = Vector2i(2, 0)
-0:2/animation_frame_0/duration = 1.3
-0:2/animation_frame_1/duration = 1.3
-0:2/animation_frame_2/duration = 1.3
-0:2/animation_frame_3/duration = 1.3
-0:2/animation_frame_4/duration = 1.3
-0:2/animation_frame_5/duration = 1.0
-0:2/0 = 0
-1:2/animation_separation = Vector2i(2, 0)
-1:2/animation_frame_0/duration = 1.3
-1:2/animation_frame_1/duration = 1.3
-1:2/animation_frame_2/duration = 1.3
-1:2/animation_frame_3/duration = 1.3
-1:2/animation_frame_4/duration = 1.3
-1:2/animation_frame_5/duration = 1.0
-1:2/0 = 0
-2:2/animation_separation = Vector2i(2, 0)
-2:2/animation_frame_0/duration = 1.3
-2:2/animation_frame_1/duration = 1.3
-2:2/animation_frame_2/duration = 1.3
-2:2/animation_frame_3/duration = 1.3
-2:2/animation_frame_4/duration = 1.3
-2:2/animation_frame_5/duration = 1.0
-2:2/0 = 0
-2:3/animation_separation = Vector2i(2, 0)
-2:3/animation_frame_0/duration = 1.3
-2:3/animation_frame_1/duration = 1.3
-2:3/animation_frame_2/duration = 1.3
-2:3/animation_frame_3/duration = 1.3
-2:3/animation_frame_4/duration = 1.3
-2:3/animation_frame_5/duration = 1.0
-2:3/0 = 0
-1:3/animation_separation = Vector2i(2, 0)
-1:3/animation_frame_0/duration = 1.3
-1:3/animation_frame_1/duration = 1.3
-1:3/animation_frame_2/duration = 1.3
-1:3/animation_frame_3/duration = 1.3
-1:3/animation_frame_4/duration = 1.3
-1:3/animation_frame_5/duration = 1.0
-1:3/0 = 0
-0:3/animation_separation = Vector2i(2, 0)
-0:3/animation_frame_0/duration = 1.3
-0:3/animation_frame_1/duration = 1.3
-0:3/animation_frame_2/duration = 1.3
-0:3/animation_frame_3/duration = 1.3
-0:3/animation_frame_4/duration = 1.3
-0:3/animation_frame_5/duration = 1.0
-0:3/0 = 0
-0:4/animation_separation = Vector2i(2, 0)
-0:4/animation_frame_0/duration = 1.3
-0:4/animation_frame_1/duration = 1.3
-0:4/animation_frame_2/duration = 1.3
-0:4/animation_frame_3/duration = 1.3
-0:4/animation_frame_4/duration = 1.3
-0:4/animation_frame_5/duration = 1.0
-0:4/0 = 0
-1:4/animation_separation = Vector2i(2, 0)
-1:4/animation_frame_0/duration = 1.3
-1:4/animation_frame_1/duration = 1.3
-1:4/animation_frame_2/duration = 1.3
-1:4/animation_frame_3/duration = 1.3
-1:4/animation_frame_4/duration = 1.3
-1:4/animation_frame_5/duration = 1.0
-1:4/0 = 0
-2:4/animation_separation = Vector2i(2, 0)
-2:4/animation_frame_0/duration = 1.3
-2:4/animation_frame_1/duration = 1.3
-2:4/animation_frame_2/duration = 1.3
-2:4/animation_frame_3/duration = 1.3
-2:4/animation_frame_4/duration = 1.3
-2:4/animation_frame_5/duration = 1.0
-2:4/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_68e7y"]
-texture = ExtResource("6_mrvrr")
-0:0/animation_columns = 14
-0:0/animation_frame_0/duration = 1.0
-0:0/animation_frame_1/duration = 1.0
-0:0/animation_frame_2/duration = 1.0
-0:0/animation_frame_3/duration = 1.0
-0:0/animation_frame_4/duration = 1.0
-0:0/animation_frame_5/duration = 1.0
-0:0/animation_frame_6/duration = 1.0
-0:0/animation_frame_7/duration = 1.0
-0:0/animation_frame_8/duration = 1.0
-0:0/animation_frame_9/duration = 1.0
-0:0/animation_frame_10/duration = 1.0
-0:0/animation_frame_11/duration = 1.0
-0:0/animation_frame_12/duration = 1.0
-0:0/animation_frame_13/duration = 1.0
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_87e7b"]
-texture = ExtResource("13_istbs")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kbexn"]
-texture = ExtResource("14_8kp4n")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b45kb"]
-texture = ExtResource("1_lwatd")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.51802, 8, -0.179859, 8, 0.359716, 4.49647, 2.1583, 2.33816, 6.29506, 0.719435, 8, 0.719435, 8, -2.69788, 4.67633, -1.25901, 0.539576, -0.719435, -1.43887, 2.15831, -3.23746, 5.2159)
-9:0/0 = 0
-9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1.07915, 8, -0.899294, 8, 1.43887, -8, 1.07915)
-10:0/0 = 0
-10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.59717, -4.67633, -1.25901, -1.07915, -0.179857, 1.25901, 1.97845, 2.69788, 4.31661, 2.69788, 8, -0.179859, 8, -0.719435, 3.77703, -2.87774, 1.97845, -8, 0.539577)
-11:0/0 = 0
-12:0/0 = 0
-13:0/0 = 0
-0:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.77703, -8, -3.0576, 8, 1.61873, 8, 1.79859, -8)
-10:1/0 = 0
-10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.61873, -8, -1.79859, 8, 2.33816, 8, 3.41732, -8)
-11:1/0 = 0
-13:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.23746, -8, -3.59717, 6.47491, -0.359718, 6.47491, -0.539576, -0.359716)
-8:2/0/physics_layer_0/polygon_1/points = PackedVector2Array(8, -2.33816, 6.47491, 1.07915, 3.59717, 0.539577, 0.539576, -1.07915, 0.179859, -3.0576, -0.899294, -6.47491, 2.1583, -2.87774, 5.2159, -1.61873)
-9:2/0 = 0
-9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1.61873, -1.97845, -2.51802, 1.79859, -1.61873, 5.03605, -2.87774, 8, -2.33816, 8, -0.719435, 2.87774, 0.359718, -3.41732, 1.97845, -8, 0.179859)
-10:2/0 = 0
-10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.77703, -8, 3.0576, 8, 0, 8, 1.43887, -8)
-10:2/0/physics_layer_0/polygon_1/points = PackedVector2Array(-8, -3.59717, -5.2159, -1.61873, -2.87774, -2.87774, -1.61873, -4.31661, -0.719435, -8, 0.539576, -8, 0.539576, -1.25901, -2.1583, -0.359716, -4.85619, 1.97845, -8, 0.719435)
-11:2/0 = 0
-12:2/0 = 0
-13:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.41732, -8, -3.41732, 8, 8, 8, 8, -8)
-9:3/0 = 0
-10:3/0 = 0
-10:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 4.49647, -8, 4.13675, 8, -8, 8)
-11:3/0 = 0
-12:3/0 = 0
-13:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-3:4/0 = 0
-4:4/0 = 0
-8:4/0 = 0
-8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.77703, -8, -3.77703, 1.79859, 3.0576, 8, 8, 8, 8, -8)
-9:4/0 = 0
-9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-10:4/0 = 0
-10:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 4.67633, -8, 4.85619, 2.15831, 0.179859, 5.93534, -8, 8)
-11:4/0 = 0
-12:4/0 = 0
-13:4/0 = 0
-0:5/0 = 0
-1:5/0 = 0
-2:5/0 = 0
-3:5/0 = 0
-4:5/0 = 0
-5:5/0 = 0
-6:5/0 = 0
-7:5/0 = 0
-8:5/0 = 0
-9:5/0 = 0
-10:5/0 = 0
-11:5/0 = 0
-12:5/0 = 0
-13:5/0 = 0
-0:6/0 = 0
-1:6/0 = 0
-2:6/0 = 0
-3:6/0 = 0
-5:6/0 = 0
-6:6/0 = 0
-7:6/0 = 0
-8:6/0 = 0
-8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.59717, -5.2159, -3.0576, -5.2159, -0.539576, -6.1152, 1.61873, -6.47491, 8, -6.65477, 8, -8, 8)
-9:6/0 = 0
-10:6/0 = 0
-10:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -3.23746, 5.75548, -3.23746, 5.75548, 0.179859, 8, 0.359718, 8, 8)
-11:6/0 = 0
-12:6/0 = 0
-13:6/0 = 0
-14:6/0 = 0
-15:6/0 = 0
-0:7/0 = 0
-1:7/0 = 0
-2:7/0 = 0
-3:7/0 = 0
-4:7/0 = 0
-5:7/0 = 0
-6:7/0 = 0
-7:7/0 = 0
-8:7/0 = 0
-8:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, -3.23746, -8, 0.179859, -8, 2.51802, -8, 8)
-9:7/0 = 0
-10:7/0 = 0
-10:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, 8, -8)
-11:7/0 = 0
-12:7/0 = 0
-13:7/0 = 0
-14:7/0 = 0
-15:7/0 = 0
-0:8/0 = 0
-1:8/0 = 0
-3:8/0 = 0
-4:8/0 = 0
-6:8/0 = 0
-7:8/0 = 0
-8:8/0 = 0
-8:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, -3.77703, -8, 0.719435, -8, 3.77703, -8, 8)
-9:8/0 = 0
-10:8/0 = 0
-10:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -3.41732, 8, 1.61873, 8, 8)
-11:8/0 = 0
-12:8/0 = 0
-13:8/0 = 0
-14:8/0 = 0
-15:8/0 = 0
-0:9/0 = 0
-1:9/0 = 0
-3:9/0 = 0
-4:9/0 = 0
-5:9/0 = 0
-6:9/0 = 0
-7:9/0 = 0
-8:9/0 = 0
-9:9/0 = 0
-10:9/0 = 0
-11:9/0 = 0
-12:9/0 = 0
-13:9/0 = 0
-14:9/0 = 0
-15:9/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yp266"]
-texture = ExtResource("3_yuv7p")
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-8:1/0 = 0
-9:1/0 = 0
-10:1/0 = 0
-12:1/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-8:2/0 = 0
-9:2/0 = 0
-10:2/0 = 0
-12:2/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-8:3/0 = 0
-9:3/0 = 0
-10:3/0 = 0
-12:3/0 = 0
-1:4/0 = 0
-2:4/0 = 0
-3:4/0 = 0
-8:4/0 = 0
-9:4/0 = 0
-10:4/0 = 0
-12:4/0 = 0
-1:5/0 = 0
-2:5/0 = 0
-3:5/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l4d35"]
-texture = ExtResource("2_qhonr")
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x3t4p"]
-texture = ExtResource("15_le2te")
-0:0/0 = 0
-0:0/0/y_sort_origin = 8
-1:0/0 = 0
-1:0/0/y_sort_origin = 8
-2:0/0 = 0
-2:0/0/y_sort_origin = 8
-3:0/0 = 0
-3:0/0/y_sort_origin = 8
-4:0/0 = 0
-4:0/0/y_sort_origin = 8
-5:0/0 = 0
-5:0/0/y_sort_origin = 8
-0:1/0 = 0
-0:1/0/y_sort_origin = 8
-1:1/0 = 0
-1:1/0/y_sort_origin = 8
-2:1/0 = 0
-2:1/0/y_sort_origin = 8
-3:1/0 = 0
-3:1/0/y_sort_origin = 8
-4:1/0 = 0
-4:1/0/y_sort_origin = 8
-5:1/0 = 0
-5:1/0/y_sort_origin = 8
-6:1/0 = 0
-6:1/0/y_sort_origin = 8
-7:1/0 = 0
-7:1/0/y_sort_origin = 8
-8:1/0 = 0
-8:1/0/y_sort_origin = 8
-0:2/0 = 0
-0:2/0/y_sort_origin = 8
-1:2/0 = 0
-1:2/0/y_sort_origin = 8
-2:2/0 = 0
-2:2/0/y_sort_origin = 8
-3:2/0 = 0
-3:2/0/y_sort_origin = 8
-4:2/0 = 0
-4:2/0/y_sort_origin = 8
-5:2/0 = 0
-5:2/0/y_sort_origin = 8
-6:2/0 = 0
-6:2/0/y_sort_origin = 8
-7:2/0 = 0
-7:2/0/y_sort_origin = 8
-8:2/0 = 0
-8:2/0/y_sort_origin = 8
-0:3/0 = 0
-0:3/0/y_sort_origin = 8
-1:3/0 = 0
-1:3/0/y_sort_origin = 8
-2:3/0 = 0
-2:3/0/y_sort_origin = 8
-3:3/0 = 0
-3:3/0/y_sort_origin = 8
-4:3/0 = 0
-4:3/0/y_sort_origin = 8
-5:3/0 = 0
-5:3/0/y_sort_origin = 8
-6:3/0 = 0
-6:3/0/y_sort_origin = 8
-7:3/0 = 0
-7:3/0/y_sort_origin = 8
-8:3/0 = 0
-8:3/0/y_sort_origin = 8
-0:4/0 = 0
-0:4/0/y_sort_origin = 8
-1:4/0 = 0
-1:4/0/y_sort_origin = 8
-2:4/0 = 0
-2:4/0/y_sort_origin = 8
-3:4/0 = 0
-3:4/0/y_sort_origin = 8
-4:4/0 = 0
-4:4/0/y_sort_origin = 8
-5:4/0 = 0
-5:4/0/y_sort_origin = 8
-6:4/0 = 0
-6:4/0/y_sort_origin = 8
-7:4/0 = 0
-7:4/0/y_sort_origin = 8
-8:4/0 = 0
-8:4/0/y_sort_origin = 8
-0:5/0 = 0
-0:5/0/y_sort_origin = 8
-1:5/0 = 0
-1:5/0/y_sort_origin = 8
-2:5/0 = 0
-2:5/0/y_sort_origin = 8
-3:5/0 = 0
-3:5/0/y_sort_origin = 8
-4:5/0 = 0
-4:5/0/y_sort_origin = 8
-5:5/0 = 0
-5:5/0/y_sort_origin = 8
-6:5/0 = 0
-6:5/0/y_sort_origin = 8
-7:5/0 = 0
-7:5/0/y_sort_origin = 8
-8:5/0 = 0
-8:5/0/y_sort_origin = 8
-0:6/0 = 0
-0:6/0/y_sort_origin = 8
-1:6/0 = 0
-1:6/0/y_sort_origin = 8
-2:6/0 = 0
-2:6/0/y_sort_origin = 8
-3:6/0 = 0
-3:6/0/y_sort_origin = 8
-4:6/0 = 0
-4:6/0/y_sort_origin = 8
-5:6/0 = 0
-5:6/0/y_sort_origin = 8
-6:6/0 = 0
-6:6/0/y_sort_origin = 8
-7:6/0 = 0
-7:6/0/y_sort_origin = 8
-8:6/0 = 0
-8:6/0/y_sort_origin = 8
-0:7/0 = 0
-0:7/0/y_sort_origin = 8
-1:7/0 = 0
-1:7/0/y_sort_origin = 8
-2:7/0 = 0
-2:7/0/y_sort_origin = 8
-3:7/0 = 0
-3:7/0/y_sort_origin = 8
-4:7/0 = 0
-4:7/0/y_sort_origin = 8
-5:7/0 = 0
-5:7/0/y_sort_origin = 8
-6:7/0 = 0
-6:7/0/y_sort_origin = 8
-7:7/0 = 0
-7:7/0/y_sort_origin = 8
-8:7/0 = 0
-8:7/0/y_sort_origin = 8
-0:8/0 = 0
-0:8/0/y_sort_origin = 8
-1:8/0 = 0
-1:8/0/y_sort_origin = 8
-2:8/0 = 0
-2:8/0/y_sort_origin = 8
-3:8/0 = 0
-3:8/0/y_sort_origin = 8
-4:8/0 = 0
-4:8/0/y_sort_origin = 8
-5:8/0 = 0
-5:8/0/y_sort_origin = 8
-6:8/0 = 0
-6:8/0/y_sort_origin = 8
-7:8/0 = 0
-7:8/0/y_sort_origin = 8
-8:8/0 = 0
-8:8/0/y_sort_origin = 8
-0:9/0 = 0
-0:9/0/y_sort_origin = 8
-1:9/0 = 0
-1:9/0/y_sort_origin = 8
-2:9/0 = 0
-2:9/0/y_sort_origin = 8
-3:9/0 = 0
-3:9/0/y_sort_origin = 8
-4:9/0 = 0
-4:9/0/y_sort_origin = 8
-5:9/0 = 0
-5:9/0/y_sort_origin = 8
-6:9/0 = 0
-6:9/0/y_sort_origin = 8
-7:9/0 = 0
-7:9/0/y_sort_origin = 8
-8:9/0 = 0
-8:9/0/y_sort_origin = 8
-0:10/0 = 0
-0:10/0/y_sort_origin = 8
-1:10/0 = 0
-1:10/0/y_sort_origin = 8
-2:10/0 = 0
-2:10/0/y_sort_origin = 8
-3:10/0 = 0
-3:10/0/y_sort_origin = 8
-4:10/0 = 0
-4:10/0/y_sort_origin = 8
-5:10/0 = 0
-5:10/0/y_sort_origin = 8
-8:10/0 = 0
-8:10/0/y_sort_origin = 8
-0:11/0 = 0
-0:11/0/y_sort_origin = 8
-1:11/0 = 0
-1:11/0/y_sort_origin = 8
-2:11/0 = 0
-2:11/0/y_sort_origin = 8
-3:11/0 = 0
-3:11/0/y_sort_origin = 8
-4:11/0 = 0
-4:11/0/y_sort_origin = 8
-4:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 1.43887, 5.39576, 1.07915, 2.87774, 6.29506, 8, 8)
-5:11/0 = 0
-5:11/0/y_sort_origin = 8
-5:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 1.43887, -0.359718, 1.79859, 0, 8, -8, 8)
-6:11/0 = 0
-6:11/0/y_sort_origin = 8
-6:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -3.77703, 2.33816, -2.1583, -0.899294, 1.79859, -1.79859, 5.39576, -3.59717, 8, 8, 8)
-7:11/0 = 0
-7:11/0/y_sort_origin = 8
-7:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.95689, -5.39576, -2.69788, -1.61873, -2.33816, 0.539576, 0.719435, 1.79859, 3.0576, 5.39576, 8, -8, 8)
-8:11/0 = 0
-8:11/0/y_sort_origin = 8
-0:12/0 = 0
-0:12/0/y_sort_origin = 8
-1:12/0 = 0
-1:12/0/y_sort_origin = 8
-2:12/0 = 0
-2:12/0/y_sort_origin = 8
-3:12/0 = 0
-3:12/0/y_sort_origin = 8
-4:12/0 = 0
-4:12/0/y_sort_origin = 8
-4:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.61873, -8, -1.79859, -1.79859, -1.79859, 1.97845, 8, 3.23746, 8, -8)
-5:12/0 = 0
-5:12/0/y_sort_origin = 8
-5:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.07915, -8, 0.539576, -1.07915, -3.23746, 1.97845, -8, 3.0576, -8, -8)
-6:12/0 = 0
-6:12/0/y_sort_origin = 8
-6:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.49647, -8, -5.93534, -5.39576, -8, -0.539576, -3.59717, 1.61873, 3.59717, 1.79859, 8, 3.77703, 8, -8)
-7:12/0 = 0
-7:12/0/y_sort_origin = 8
-7:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(6.29506, -8, 4.85619, -4.49647, 2.69788, -1.43887, 0.359716, 0.719435, -8, 1.43887, -8, -8)
-8:12/0 = 0
-8:12/0/y_sort_origin = 8
-0:13/0 = 0
-0:13/0/y_sort_origin = 8
-1:13/0 = 0
-1:13/0/y_sort_origin = 8
-2:13/0 = 0
-2:13/0/y_sort_origin = 8
-3:13/0 = 0
-3:13/0/y_sort_origin = 8
-4:13/0 = 0
-4:13/0/y_sort_origin = 8
-4:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.899294, 8, 1.61873, 5.2159, 8, 3.23746, 8, 8)
-5:13/0 = 0
-5:13/0/y_sort_origin = 8
-5:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 2.69788, -2.87774, 4.67633, -0.179859, 8, -8, 8)
-6:13/0 = 0
-6:13/0/y_sort_origin = 8
-7:13/0 = 0
-7:13/0/y_sort_origin = 8
-8:13/0 = 0
-8:13/0/y_sort_origin = 8
-0:14/0 = 0
-0:14/0/y_sort_origin = 8
-1:14/0 = 0
-1:14/0/y_sort_origin = 8
-2:14/0 = 0
-2:14/0/y_sort_origin = 8
-3:14/0 = 0
-3:14/0/y_sort_origin = 8
-4:14/0 = 0
-4:14/0/y_sort_origin = 8
-4:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.899294, -8, 0, -3.77703, -1.97845, 2.33816, 0.179859, 4.31661, 4.31661, 5.57562, 8, 4.49647, 8, -0.179857, 4.49647, -8)
-5:14/0 = 0
-5:14/0/y_sort_origin = 8
-5:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.51802, -8, 5.39576, -4.13675, 5.93534, 0.179859, 4.13675, 3.23746, -2.33816, 5.2159, -6.1152, 3.59718, -8, 4.31661, -8, -8)
-6:14/0 = 0
-6:14/0/y_sort_origin = 8
-7:14/0 = 0
-7:14/0/y_sort_origin = 8
-0:15/0 = 0
-0:15/0/y_sort_origin = 8
-1:15/0 = 0
-1:15/0/y_sort_origin = 8
-2:15/0 = 0
-2:15/0/y_sort_origin = 8
-3:15/0 = 0
-3:15/0/y_sort_origin = 8
-4:15/0 = 0
-4:15/0/y_sort_origin = 8
-5:15/0 = 0
-5:15/0/y_sort_origin = 8
-6:15/0 = 0
-6:15/0/y_sort_origin = 8
-7:15/0 = 0
-7:15/0/y_sort_origin = 8
-8:15/0 = 0
-8:15/0/y_sort_origin = 8
-0:16/0 = 0
-0:16/0/y_sort_origin = 8
-0:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -5.2159, 5.03605, -3.59717, 5.2159, 0, 2.51802, 2.33816, 2.1583, 5.39576, -0.359718, 8, 8, 8)
-1:16/0 = 0
-1:16/0/y_sort_origin = 8
-1:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.39576, -5.39576, -2.87774, -3.95689, 0.719435, -2.1583, 2.69788, -1.25901, 5.2159, 1.79859, 8, -8, 8)
-2:16/0 = 0
-2:16/0/y_sort_origin = 8
-2:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 1.79859, 4.13675, -0.179857, 3.23746, 1.61873, 2.1583, 5.03605, -0.539576, 8, 8, 8)
-3:16/0 = 0
-3:16/0/y_sort_origin = 8
-3:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.1583, 8, -1.07915, 5.2159, -1.07915, 1.97845, -4.31661, -0.179857, -6.1152, 0.359718, -8, 1.07915, -8, 8)
-4:16/0 = 0
-4:16/0/y_sort_origin = 8
-5:16/0 = 0
-5:16/0/y_sort_origin = 8
-6:16/0 = 0
-6:16/0/y_sort_origin = 8
-7:16/0 = 0
-7:16/0/y_sort_origin = 8
-8:16/0 = 0
-8:16/0/y_sort_origin = 8
-0:17/0 = 0
-0:17/0/y_sort_origin = 8
-0:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.719435, -8, -1.07915, 8, 2.33816, 8, 2.33816, -8)
-1:17/0 = 0
-1:17/0/y_sort_origin = 8
-1:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.97845, -8, 1.07915, 8, -0.719435, 8, -1.07915, -8)
-2:17/0 = 0
-2:17/0/y_sort_origin = 8
-2:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.719435, -8, -0.539576, 8, 2.69788, 8, 2.69788, -8)
-3:17/0 = 0
-3:17/0/y_sort_origin = 8
-3:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.97845, -8, 1.79859, 8, -0.899294, 8, -0.899294, -8)
-4:17/0 = 0
-4:17/0/y_sort_origin = 8
-4:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.899294, 8, 1.97845, 4.85619, 5.2159, 8)
-5:17/0 = 0
-5:17/0/y_sort_origin = 8
-6:17/0 = 0
-6:17/0/y_sort_origin = 8
-7:17/0 = 0
-7:17/0/y_sort_origin = 8
-8:17/0 = 0
-8:17/0/y_sort_origin = 8
-0:18/0 = 0
-0:18/0/y_sort_origin = 8
-0:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.719435, -8, -0.539576, 1.61873, 1.07915, 3.0576, 3.41732, 2.69788, 5.03605, 1.79859, 8, 4.31661, 8, -8)
-1:18/0 = 0
-1:18/0/y_sort_origin = 8
-1:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.79859, -8, 0.719435, 2.15831, -2.51802, 3.59718, -4.13675, 1.07915, -5.93534, 3.23746, -8, 3.23746, -8, -8)
-2:18/0 = 0
-2:18/0/y_sort_origin = 8
-2:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.719435, -8, 0, 2.87774, 2.1583, 2.69788, 4.49647, 1.79859, 8, 3.0576, 8, -8)
-3:18/0 = 0
-3:18/0/y_sort_origin = 8
-3:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.79859, -8, 2.1583, 0, 1.25901, 2.51802, -0.719435, 3.77703, -4.13675, 1.79859, -5.2159, 3.23746, -8, 3.59718, -8, -8)
-4:18/0 = 0
-4:18/0/y_sort_origin = 8
-4:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.359718, -8, -0.719435, 8, 5.2159, 8, 5.57562, -8)
-5:18/0 = 0
-5:18/0/y_sort_origin = 8
-6:18/0 = 0
-6:18/0/y_sort_origin = 8
-7:18/0 = 0
-7:18/0/y_sort_origin = 8
-8:18/0 = 0
-8:18/0/y_sort_origin = 8
-0:19/0 = 0
-0:19/0/y_sort_origin = 8
-0:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.07915, 8, 0.899294, 5.39576, 1.79859, 8, 2.33816, 2.51802, 3.95689, 0.179859, 8, 0.179859, 8, 8)
-1:19/0 = 0
-1:19/0/y_sort_origin = 8
-1:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 1.25901, -3.95689, 8, -1.43887, 4.85619, 1.25901, 8, -8, 8)
-2:19/0 = 0
-2:19/0/y_sort_origin = 8
-2:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.07915, 6.47491, 1.79859, 4.49647, 3.59717, 5.03605, 5.03605, 8, 8, 5.2159, 8, 8, -1.25901, 8)
-3:19/0 = 0
-3:19/0/y_sort_origin = 8
-3:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0.179859, -4.13675, -0.359716, -1.61873, 1.97845, -1.07915, 4.85619, 1.79859, 8, -8, 8)
-4:19/0 = 0
-4:19/0/y_sort_origin = 8
-4:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.359718, -8, -0.179859, 1.97845, 1.07915, 3.59718, 3.41732, 3.23746, 4.85619, 1.79859, 5.39576, -8)
-5:19/0 = 0
-5:19/0/y_sort_origin = 8
-6:19/0 = 0
-6:19/0/y_sort_origin = 8
-7:19/0 = 0
-7:19/0/y_sort_origin = 8
-8:19/0 = 0
-8:19/0/y_sort_origin = 8
-0:20/0 = 0
-0:20/0/y_sort_origin = 8
-0:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.179859, -8, -0.539576, 8, 2.51802, 8, 2.87774, -8)
-1:20/0 = 0
-1:20/0/y_sort_origin = 8
-1:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.79859, -8, 1.07915, 8, -2.69788, 8, -2.33816, -8)
-2:20/0 = 0
-2:20/0/y_sort_origin = 8
-2:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.539576, -8, -0.539576, 8, 3.59717, 8, 3.0576, -8)
-3:20/0 = 0
-3:20/0/y_sort_origin = 8
-3:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.33816, -8, 1.61873, 8, -1.61873, 8, -1.25901, -8)
-4:20/0 = 0
-4:20/0/y_sort_origin = 8
-5:20/0 = 0
-5:20/0/y_sort_origin = 8
-6:20/0 = 0
-6:20/0/y_sort_origin = 8
-7:20/0 = 0
-7:20/0/y_sort_origin = 8
-8:20/0 = 0
-8:20/0/y_sort_origin = 8
-0:21/0 = 0
-0:21/0/y_sort_origin = 8
-0:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.79859, -8, -1.43887, 1.79859, 1.07915, 2.51802, 3.0576, 3.41732, 4.67633, 1.25901, 5.93534, 2.15831, 8, 3.77703, 8, -8)
-1:21/0 = 0
-1:21/0/y_sort_origin = 8
-1:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.25901, -8, 1.43887, 1.07915, -0.719435, 3.0576, -4.31661, 3.59718, -8, 3.77703, -8, -8)
-2:21/0 = 0
-2:21/0/y_sort_origin = 8
-2:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.179859, -8, -0.359718, 1.07915, 1.61873, 3.0576, 3.59717, 3.0576, 4.85619, 1.97845, 8, 3.23746, 8, -8)
-3:21/0 = 0
-3:21/0/y_sort_origin = 8
-4:21/0 = 0
-4:21/0/y_sort_origin = 8
-5:21/0 = 0
-5:21/0/y_sort_origin = 8
-6:21/0 = 0
-6:21/0/y_sort_origin = 8
-7:21/0 = 0
-7:21/0/y_sort_origin = 8
-8:21/0 = 0
-8:21/0/y_sort_origin = 8
-0:22/0 = 0
-0:22/0/y_sort_origin = 8
-0:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.359718, 8, 1.61873, 5.03605, 3.77703, 4.85619, 5.39576, 8, 8, 5.57562, 8, 8)
-1:22/0 = 0
-1:22/0/y_sort_origin = 8
-1:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 5.03605, -4.67633, 8, -2.1583, 4.85619, -0.359718, 5.57562, 1.43887, 8, -8, 8)
-2:22/0 = 0
-2:22/0/y_sort_origin = 8
-2:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.25901, 8, 2.1583, 4.49647, 4.67633, 8, 8, 4.85619, 8, 8)
-3:22/0 = 0
-3:22/0/y_sort_origin = 8
-3:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 4.31661, -3.41732, 8, -8, 8)
-4:22/0 = 0
-4:22/0/y_sort_origin = 8
-5:22/0 = 0
-5:22/0/y_sort_origin = 8
-6:22/0 = 0
-6:22/0/y_sort_origin = 8
-7:22/0 = 0
-7:22/0/y_sort_origin = 8
-8:22/0 = 0
-8:22/0/y_sort_origin = 8
-0:23/0 = 0
-0:23/0/y_sort_origin = 8
-0:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.179859, -8, -0.179859, 8, 2.69788, 8, 3.41732, -8)
-1:23/0 = 0
-1:23/0/y_sort_origin = 8
-1:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.61873, -8, 2.33816, 8, -1.25901, 8, -2.1583, -8)
-2:23/0 = 0
-2:23/0/y_sort_origin = 8
-2:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.719435, -8, -0.539576, 8, 2.87774, 8, 1.79859, -8)
-3:23/0 = 0
-3:23/0/y_sort_origin = 8
-3:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.31661, -8, -4.67633, 8, -8, 8, -8, -8)
-4:23/0 = 0
-4:23/0/y_sort_origin = 8
-5:23/0 = 0
-5:23/0/y_sort_origin = 8
-6:23/0 = 0
-6:23/0/y_sort_origin = 8
-7:23/0 = 0
-7:23/0/y_sort_origin = 8
-8:23/0 = 0
-8:23/0/y_sort_origin = 8
-0:24/0 = 0
-0:24/0/y_sort_origin = 8
-0:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, -0.359718, 1.61873, 0.719435, 3.41732, 3.41732, 2.87774, 5.39576, 2.15831, 8, 4.49647, 8, -8)
-1:24/0 = 0
-1:24/0/y_sort_origin = 8
-1:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.25901, -8, 1.61873, 1.97845, 0.359716, 3.23746, -2.87774, 2.87774, -4.13675, 1.61873, -5.57562, 3.41732, -8, 3.23746, -8, -8)
-2:24/0 = 0
-2:24/0/y_sort_origin = 8
-2:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.539576, -8, 0, 1.61873, 3.0576, 3.41732, 4.31661, 1.43887, 8, 3.77703, 8, -8)
-3:24/0 = 0
-3:24/0/y_sort_origin = 8
-4:24/0 = 0
-4:24/0/y_sort_origin = 8
-5:24/0 = 0
-5:24/0/y_sort_origin = 8
-6:24/0 = 0
-6:24/0/y_sort_origin = 8
-7:24/0 = 0
-7:24/0/y_sort_origin = 8
-8:24/0 = 0
-8:24/0/y_sort_origin = 8
-4:25/0 = 0
-4:25/0/y_sort_origin = 8
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gpvl6"]
-texture = ExtResource("16_t008s")
-1:0/0 = 0
-1:0/0/y_sort_origin = 8
-0:1/0 = 0
-0:1/0/y_sort_origin = 8
-1:1/0 = 0
-1:1/0/y_sort_origin = 8
-2:1/0 = 0
-2:1/0/y_sort_origin = 8
-0:2/0 = 0
-0:2/0/y_sort_origin = 8
-0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.39576, 8, -4.67633, 5.2159, -1.97845, 4.31661, -1.61873, 8)
-1:2/0 = 0
-1:2/0/y_sort_origin = 8
-2:2/0 = 0
-2:2/0/y_sort_origin = 8
-2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(4.49647, 8, 4.13675, 4.85619, 1.97845, 4.67633, 0.899294, 8)
-0:3/0 = 0
-0:3/0/y_sort_origin = 8
-0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.67633, -8, -3.95689, -4.85618, -2.51802, -5.2159, -2.69788, 8, 1.79859, 8, 1.97845, -8)
-1:3/0 = 0
-1:3/0/y_sort_origin = 8
-2:3/0 = 0
-2:3/0/y_sort_origin = 8
-2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(5.2159, -8, 2.87774, -5.93534, 2.33816, 8, -2.1583, 8, -3.23746, -8)
-0:4/0 = 0
-0:4/0/y_sort_origin = 8
-0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.51802, -8, -2.69788, 1.79859, -4.13675, 3.23746, -4.67633, 6.29506, -3.77703, 8, -0.719435, 8, -0.719435, 4.49647, 4.67633, -8)
-1:4/0 = 0
-1:4/0/y_sort_origin = 8
-1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, 3.77703, -8, 3.77703)
-2:4/0 = 0
-2:4/0/y_sort_origin = 8
-2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(2.51802, -8, 2.87774, 2.33816, 4.13675, 2.69788, 4.31661, 8, -8, 8)
-0:5/0 = 0
-0:5/0/y_sort_origin = 8
-1:5/0 = 0
-1:5/0/y_sort_origin = 8
-2:5/0 = 0
-2:5/0/y_sort_origin = 8
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ckufk"]
-texture = ExtResource("17_u5baw")
-2:0/0 = 0
-2:0/0/y_sort_origin = 8
-1:1/0 = 0
-1:1/0/y_sort_origin = 8
-2:1/0 = 0
-2:1/0/y_sort_origin = 8
-3:1/0 = 0
-3:1/0/y_sort_origin = 8
-0:2/0 = 0
-0:2/0/y_sort_origin = 8
-1:2/0 = 0
-1:2/0/y_sort_origin = 8
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -0.899294, -8, 0.359718, -5.75548, 5.75548, -8, 8)
-2:2/0 = 0
-2:2/0/y_sort_origin = 8
-3:2/0 = 0
-3:2/0/y_sort_origin = 8
-3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 0.179859, 8, 8, 5.57562, 4.31661)
-4:2/0 = 0
-4:2/0/y_sort_origin = 8
-0:3/0 = 0
-0:3/0/y_sort_origin = 8
-1:3/0 = 0
-1:3/0/y_sort_origin = 8
-1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, -3.41732, 8, -3.23746, -8)
-2:3/0 = 0
-2:3/0/y_sort_origin = 8
-3:3/0 = 0
-3:3/0/y_sort_origin = 8
-3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(5.57562, -8, 6.1152, 8, 8, 8, 8, -8)
-4:3/0 = 0
-4:3/0/y_sort_origin = 8
-0:4/0 = 0
-0:4/0/y_sort_origin = 8
-0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 1.25901, 5.93534, 2.33816, 6.1152, 8, 8, 8)
-1:4/0 = 0
-1:4/0/y_sort_origin = 8
-1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, 3.0576, -8, 2.33816)
-1:4/0/physics_layer_0/polygon_1/points = PackedVector2Array(-8, -8, -8, 1.25901, -6.1152, 1.07915, -6.47491, -8)
-2:4/0 = 0
-2:4/0/y_sort_origin = 8
-2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, 3.59718, -8, 4.31661)
-3:4/0 = 0
-3:4/0/y_sort_origin = 8
-3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, 3.77703, -8, 3.77703)
-3:4/0/physics_layer_0/polygon_1/points = PackedVector2Array(5.57562, -8, 5.75548, 3.77703, 8, 3.77703, 8, -8)
-4:4/0 = 0
-4:4/0/y_sort_origin = 8
-0:5/0 = 0
-0:5/0/y_sort_origin = 8
-1:5/0 = 0
-1:5/0/y_sort_origin = 8
-2:5/0 = 0
-2:5/0/y_sort_origin = 8
-3:5/0 = 0
-3:5/0/y_sort_origin = 8
-4:5/0 = 0
-4:5/0/y_sort_origin = 8
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4pa60"]
-texture = ExtResource("18_2407o")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lkvuq"]
-texture = ExtResource("19_g6hy3")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_qv57l"]
-physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 6
-sources/0 = SubResource("TileSetAtlasSource_widx2")
-sources/1 = SubResource("TileSetAtlasSource_vpl6v")
-sources/2 = SubResource("TileSetAtlasSource_b45kb")
-sources/3 = SubResource("TileSetAtlasSource_yp266")
-sources/4 = SubResource("TileSetAtlasSource_l4d35")
-sources/5 = SubResource("TileSetAtlasSource_x3t4p")
-sources/6 = SubResource("TileSetAtlasSource_gpvl6")
-sources/7 = SubResource("TileSetAtlasSource_ckufk")
-sources/8 = SubResource("TileSetAtlasSource_4pa60")
-sources/9 = SubResource("TileSetAtlasSource_lkvuq")
-sources/10 = SubResource("TileSetAtlasSource_pyvpk")
-sources/11 = SubResource("TileSetAtlasSource_l7kgh")
-sources/16 = SubResource("TileSetAtlasSource_iisj8")
-sources/17 = SubResource("TileSetAtlasSource_68e7y")
-sources/18 = SubResource("TileSetAtlasSource_87e7b")
-sources/19 = SubResource("TileSetAtlasSource_kbexn")
+[sub_resource type="CircleShape2D" id="CircleShape2D_brazier"]
+radius = 8.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_82po3"]
 texture = ExtResource("8_xpfwf")
@@ -3737,25 +2269,310 @@ sources/17 = SubResource("TileSetAtlasSource_jrn5b")
 sources/18 = SubResource("TileSetAtlasSource_ih3r4")
 sources/19 = SubResource("TileSetAtlasSource_ca417")
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_arena"]
+vertices = PackedVector2Array(250, -99.4688, 250, 99.4688, 126.242, 208, -126.242, 208, -250, 99.4688, -250, -99.4688, -126.242, -208, 126.242, -208)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-130, -218, 130, -218, 260, -104, 260, 104, 130, 218, -130, 218, -260, 104, -260, -104)])
+parsed_geometry_type = 1
+parsed_collision_mask = 1
+
 [node name="area_bos" type="Node2D"]
+y_sort_enabled = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.95, 0.95, 0.98, 1)
+
+[node name="DekorasiArena" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="PropDekorasi" type="Node2D" parent="DekorasiArena"]
+y_sort_enabled = true
+
+[node name="OborUtaraKiri" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+position = Vector2(-70, -178.77)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("26_obor")
+offset = Vector2(0, -28.5)
+
+[node name="OborUtaraKanan" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+position = Vector2(70.905, -179.815)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("26_obor")
+offset = Vector2(0, -28.5)
+
+[node name="OborSelatanKiri" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+position = Vector2(-76, 206.23)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("26_obor")
+offset = Vector2(0, -28.5)
+
+[node name="OborSelatanKanan" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+position = Vector2(76, 206.23)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("26_obor")
+offset = Vector2(0, -28.5)
+
+[node name="AltarPusatArena" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+z_index = -1
+z_as_relative = false
+position = Vector2(0, -36)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("29_altar")
+
+[node name="BrazierBaratLaut" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+position = Vector2(-206, -112.8)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("28_brazier")
+offset = Vector2(0, -8)
+
+[node name="BrazierTimurLaut" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+position = Vector2(206, -112.8)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("28_brazier")
+offset = Vector2(0, -8)
+
+[node name="BrazierBaratDaya" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+position = Vector2(-206, 135.2)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("28_brazier")
+offset = Vector2(0, -8)
+
+[node name="BrazierTenggara" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+position = Vector2(206, 135.2)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("28_brazier")
+offset = Vector2(0, -8)
+
+[node name="PuingReruntuhan1" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+z_index = -1
+z_as_relative = false
+position = Vector2(-232, -18)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("30_rubble")
+
+[node name="PuingReruntuhan2" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+z_index = -1
+z_as_relative = false
+position = Vector2(236, 26)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("30_rubble")
+
+[node name="PuingReruntuhan3" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+z_index = -1
+z_as_relative = false
+position = Vector2(-186, 166)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("30_rubble")
+
+[node name="PuingReruntuhan4" type="Sprite2D" parent="DekorasiArena/PropDekorasi"]
+z_index = -1
+z_as_relative = false
+position = Vector2(190, -162)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("30_rubble")
+
+[node name="PilarCover" type="Node2D" parent="DekorasiArena"]
+y_sort_enabled = true
+
+[node name="PilarBaratLaut" type="StaticBody2D" parent="DekorasiArena/PilarCover"]
+position = Vector2(-138, -95)
+collision_mask = 0
+
+[node name="Bayangan" type="Polygon2D" parent="DekorasiArena/PilarCover/PilarBaratLaut"]
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-18, 6, 18, 6, 14, 15, -14, 15)
+
+[node name="SpritePilar" type="Sprite2D" parent="DekorasiArena/PilarCover/PilarBaratLaut"]
+position = Vector2(0, -18)
+scale = Vector2(2.1, 2.6)
+texture = ExtResource("27_pilar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DekorasiArena/PilarCover/PilarBaratLaut"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_pilar")
+
+[node name="PilarTimurLaut" type="StaticBody2D" parent="DekorasiArena/PilarCover"]
+position = Vector2(138, -95)
+collision_mask = 0
+
+[node name="Bayangan" type="Polygon2D" parent="DekorasiArena/PilarCover/PilarTimurLaut"]
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-18, 6, 18, 6, 14, 15, -14, 15)
+
+[node name="SpritePilar" type="Sprite2D" parent="DekorasiArena/PilarCover/PilarTimurLaut"]
+position = Vector2(0, -18)
+scale = Vector2(2.1, 2.6)
+texture = ExtResource("27_pilar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DekorasiArena/PilarCover/PilarTimurLaut"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_pilar")
+
+[node name="PilarBaratDaya" type="StaticBody2D" parent="DekorasiArena/PilarCover"]
+position = Vector2(-138, 95)
+collision_mask = 0
+
+[node name="Bayangan" type="Polygon2D" parent="DekorasiArena/PilarCover/PilarBaratDaya"]
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-18, 6, 18, 6, 14, 15, -14, 15)
+
+[node name="SpritePilar" type="Sprite2D" parent="DekorasiArena/PilarCover/PilarBaratDaya"]
+position = Vector2(0, -18)
+scale = Vector2(2.1, 2.6)
+texture = ExtResource("27_pilar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DekorasiArena/PilarCover/PilarBaratDaya"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_pilar")
+
+[node name="PilarTenggara" type="StaticBody2D" parent="DekorasiArena/PilarCover"]
+position = Vector2(138, 95)
+collision_mask = 0
+
+[node name="Bayangan" type="Polygon2D" parent="DekorasiArena/PilarCover/PilarTenggara"]
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-18, 6, 18, 6, 14, 15, -14, 15)
+
+[node name="SpritePilar" type="Sprite2D" parent="DekorasiArena/PilarCover/PilarTenggara"]
+position = Vector2(0, -18)
+scale = Vector2(2.1, 2.6)
+texture = ExtResource("27_pilar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DekorasiArena/PilarCover/PilarTenggara"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_pilar")
+
+[node name="ColliderPropArena" type="StaticBody2D" parent="DekorasiArena"]
+
+[node name="ColOborKol1" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(-48, 302)
+shape = SubResource("CircleShape2D_obor_arena")
+
+[node name="ColOborKol2" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(48, 302)
+shape = SubResource("CircleShape2D_obor_arena")
+
+[node name="ColOborKol3" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(-116, -216)
+shape = SubResource("CircleShape2D_obor_arena")
+
+[node name="ColOborKol4" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(116, -216)
+shape = SubResource("CircleShape2D_obor_arena")
+
+[node name="ColBrazierBL" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(-206, -118)
+shape = SubResource("CircleShape2D_brazier")
+
+[node name="ColBrazierTL" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(206, -118)
+shape = SubResource("CircleShape2D_brazier")
+
+[node name="ColBrazierBD" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(-206, 130)
+shape = SubResource("CircleShape2D_brazier")
+
+[node name="ColBrazierTG" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(206, 130)
+shape = SubResource("CircleShape2D_brazier")
+
+[node name="ColOborUK" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(-70, -184)
+shape = SubResource("CircleShape2D_obor_arena")
+
+[node name="ColOborUKn" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(70.905, -185)
+shape = SubResource("CircleShape2D_obor_arena")
+
+[node name="ColOborSK" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(-76, 200)
+shape = SubResource("CircleShape2D_obor_arena")
+
+[node name="ColOborSKn" type="CollisionShape2D" parent="DekorasiArena/ColliderPropArena"]
+position = Vector2(76, 200)
+shape = SubResource("CircleShape2D_obor_arena")
 
 [node name="layerTanah" type="TileMapLayer" parent="." groups=["navigation_polygon_source_geometry_group"]]
 z_index = -2
-tile_set = SubResource("TileSet_gmniu")
+tile_map_data = PackedByteArray("AAD3/w0ABAAAAAAAAAD4/w0ABAAAAAAAAAD5/w0AAwAAAAAAAAD6/w0AAwAAAAAAAAD7/w0AAwAAAAAAAAD8/w0AAwAAAAAAAAD8/w4AAwAAAAAAAAD8/w8AAwAAAAAAAAD8/xAAAwAAAAAAAAD8/xEAAwAAAAAAAAD7/xEAAwAAAAAAAAD7/xAABAAAAAAAAAD7/w8AAwAAAAAAAAD7/w4ABAAAAAAAAAD7/xIABAAAAAAAAAD8/xIAAwAAAAAAAAD6/xIAAAAAAAAAAAD6/xEAAAAAAAAAAAD6/xAAAAAAAAAAAAD6/w8AAAAAAAAAAAD6/w4AAwAAAAAAAAD5/w4AAwAAAAAAAAD4/w4ABAAAAAAAAAD3/w4AAwAAAAAAAAD8/wwAAwAAAAAAAAD7/wwAAwAAAAAAAAD6/wwAAwAAAAAAAAD5/wwAAwAAAAAAAAD4/wwAAwAAAAAAAAD3/wwAAwAAAAAAAAD2/wwAAwAAAAAAAAD2/w0AAwAAAAAAAAD1/wwAAwAAAAAAAAD1/wsAAwAAAAAAAAD0/wsAAwAAAAAAAAD0/woABAAAAAAAAADz/woAAwAAAAAAAADz/wkAAwAAAAAAAADy/wkAAwAAAAAAAADy/wgAAwAAAAAAAADx/wgAAwAAAAAAAADx/wcAAwAAAAAAAAD1/w0AAAAAAAAAAAD0/wwAAQAAAAAAAADz/wsAAAAAAAAAAADy/woAAQAAAAAAAADx/wkAAAAAAAAAAADw/wgAAQAAAAAAAADw/wcAAwAAAAAAAADv/wcAAQAAAAAAAADu/wcAAQAAAAAAAADu/wYAAAAAAAAAAADv/wYAAwAAAAAAAADw/wYAAwAAAAAAAADx/wYAAwAAAAAAAADw/wUAAwAAAAAAAADw/wQAAwAAAAAAAADx/wUAAwAAAAAAAADx/wQABAAAAAAAAADx/wMAAwAAAAAAAADx/wIAAwAAAAAAAADx/wEAAwAAAAAAAADx/wAAAwAAAAAAAADx////AwAAAAAAAADx//7/AwAAAAAAAADx//3/AwAAAAAAAADx//z/AwAAAAAAAADx//v/AwAAAAAAAADx//r/AwAAAAAAAADx//n/AwAAAAAAAADx//j/BAAAAAAAAADx//f/AAAAAAAAAADx//b/AAAAAAAAAAD3//H/AQAAAAAAAAD4//H/AQAAAAAAAAD5//H/AAAAAAAAAAD6//H/AAAAAAAAAAD7//H/AAAAAAAAAAD8//H/AAAAAAAAAAD9//H/AQAAAAAAAAD+//H/AQAAAAAAAAD///H/AAAAAAAAAAAAAPH/AAAAAAAAAAABAPH/AAAAAAAAAAACAPH/AQAAAAAAAAADAPH/AQAAAAAAAAAEAPH/AAAAAAAAAAAFAPH/AAAAAAAAAAAGAPH/AAAAAAAAAAAHAPH/AAAAAAAAAAAIAPH/AAAAAAAAAAAJAPL/AwAAAAAAAAAKAPP/AwAAAAAAAAALAPT/AwAAAAAAAAAMAPX/AwAAAAAAAAANAPX/AAAAAAAAAAAOAPb/AAAAAAAAAAAPAPf/AAAAAAAAAAAQAPj/AAAAAAAAAAARAPn/AQAAAAAAAAAIAPL/BAAAAAAAAAAJAPP/AwAAAAAAAAAKAPT/AwAAAAAAAAALAPX/AwAAAAAAAAAMAPb/AwAAAAAAAAANAPb/AwAAAAAAAAAOAPf/AwAAAAAAAAAPAPj/AwAAAAAAAAAQAPn/AwAAAAAAAAARAPr/AwAAAAAAAAAHAPT/AwAAAAAAAAAIAPX/AwAAAAAAAAAJAPb/AwAAAAAAAAAKAPf/AwAAAAAAAAALAPj/AwAAAAAAAAAMAPn/AwAAAAAAAAANAPr/AwAAAAAAAAAOAPv/AwAAAAAAAAAOAPz/AwAAAAAAAAAOAP3/AwAAAAAAAAAOAP7/AwAAAAAAAAAOAP//AwAAAAAAAAAOAAAAAwAAAAAAAAAOAAEAAwAAAAAAAAAOAAIAAwAAAAAAAAAOAAMAAwAAAAAAAAAOAAQAAwAAAAAAAAAOAAUABAAAAAAAAAANAAYAAwAAAAAAAAAMAAcABAAAAAAAAAALAAgAAwAAAAAAAAAKAAkAAwAAAAAAAAAJAAoAAwAAAAAAAAAIAAsAAwAAAAAAAAAHAAwAAwAAAAAAAAAGAA0AAwAAAAAAAAAGAAwABAAAAAAAAAAFAAwAAwAAAAAAAAAEAAwABAAAAAAAAAADAAwAAwAAAAAAAAADAA0AAwAAAAAAAAADAA4AAwAAAAAAAAADAA8AAwAAAAAAAAADABAAAwAAAAAAAAADABEABAAAAAAAAAADABIAAwAAAAAAAAACABIAAwAAAAAAAAABABIABwAAAAAAAAAAABIABwAAAAAAAAD//xIABwAAAAAAAAD+/xIABwAAAAAAAAD9/xIAAwAAAAAAAAAEABIAAwAAAAAAAAAFABIAAAAAAAAAAAAFABEAAQAAAAAAAAAFABAAAAAAAAAAAAAFAA8AAQAAAAAAAAAFAA4AAwAAAAAAAAAGAA4AAwAAAAAAAAAHAA4AAwAAAAAAAAAIAA4AAwAAAAAAAAAJAA0AAwAAAAAAAAAKAAwAAwAAAAAAAAALAAsAAwAAAAAAAAAMAAoAAwAAAAAAAAANAAoABAAAAAAAAAAOAAkAAwAAAAAAAAAPAAgAAwAAAAAAAAAQAAcAAwAAAAAAAAARAAYAAwAAAAAAAAARAAQAAwAAAAAAAAARAAMAAwAAAAAAAAARAAIAAwAAAAAAAAARAAEAAwAAAAAAAAARAAAAAwAAAAAAAAARAP//AwAAAAAAAAARAP7/AwAAAAAAAAARAP3/BAAAAAAAAAARAPz/AwAAAAAAAAARAPv/AwAAAAAAAAD2//H/AAAAAAAAAAD1//L/AAAAAAAAAAD0//P/AQAAAAAAAADz//T/AAAAAAAAAADy//X/AAAAAAAAAADw//f/AAAAAAAAAADv//j/AAAAAAAAAADu//n/AAAAAAAAAADu//r/AAAAAAAAAADu//v/AAAAAAAAAADu//z/AQAAAAAAAADu//3/AQAAAAAAAADu//7/AQAAAAAAAADu////AAAAAAAAAADu/wAAAAAAAAAAAADu/wEAAAAAAAAAAADu/wIAAAAAAAAAAADu/wMAAAAAAAAAAADu/wQAAAAAAAAAAADu/wUAAAAAAAAAAADy//r/AwAAAAAAAADz//n/AwAAAAAAAAD0//j/AwAAAAAAAAD1//f/AwAAAAAAAAD2//b/AwAAAAAAAAD3//X/AwAAAAAAAAD4//T/BAAAAAAAAAD5//P/AwAAAAAAAAD6//P/AwAAAAAAAAD7//P/AwAAAAAAAAD8//P/BQAAAAAAAAD9//P/BQAAAAAAAAD+//P/BQAAAAAAAAD///P/BgAAAAAAAAAAAPP/BgAAAAAAAAABAPP/BgAAAAAAAAACAPP/BQAAAAAAAAADAPP/BQAAAAAAAAAEAPP/AwAAAAAAAAAFAPP/BAAAAAAAAAAGAPP/BAAAAAAAAAAHAPP/AwAAAAAAAAD1//T/AwAAAAAAAAD1//P/AQAAAAAAAAD2//P/AwAAAAAAAAD2//L/AQAAAAAAAAD3//L/AwAAAAAAAAD3//P/AwAAAAAAAAD3//T/AwAAAAAAAAD2//T/AwAAAAAAAAD2//X/AwAAAAAAAAD1//X/AwAAAAAAAAD0//X/AwAAAAAAAAD0//T/AAAAAAAAAADz//X/AQAAAAAAAADz//b/BAAAAAAAAADy//b/AAAAAAAAAADy//f/BAAAAAAAAADy//j/AwAAAAAAAADy//n/AwAAAAAAAADz//j/AwAAAAAAAADz//f/AwAAAAAAAAD0//f/AwAAAAAAAAD0//b/BAAAAAAAAAD1//b/AwAAAAAAAAD4//P/BAAAAAAAAAD4//L/AwAAAAAAAAD5//L/AwAAAAAAAAD6//L/AwAAAAAAAAD7//L/AwAAAAAAAAD8//L/BQAAAAAAAAD9//L/BQAAAAAAAAD+//L/BQAAAAAAAAD///L/BQAAAAAAAAAAAPL/BQAAAAAAAAABAPL/BQAAAAAAAAACAPL/BQAAAAAAAAADAPL/BQAAAAAAAAAEAPL/AwAAAAAAAAAFAPL/BAAAAAAAAAAGAPL/AwAAAAAAAAAHAPL/AwAAAAAAAAAKAPX/AwAAAAAAAAAJAPX/BAAAAAAAAAAJAPT/AwAAAAAAAAAIAPT/AwAAAAAAAAAIAPP/BAAAAAAAAAAKAPb/AwAAAAAAAAALAPb/BAAAAAAAAAALAPf/AwAAAAAAAAAMAPf/AwAAAAAAAAAMAPj/BAAAAAAAAAANAPj/AwAAAAAAAAANAPf/AwAAAAAAAAANAPn/AwAAAAAAAAAOAPn/AwAAAAAAAAAOAPj/AwAAAAAAAAAOAPr/AwAAAAAAAAAPAPr/BAAAAAAAAAAPAPn/AwAAAAAAAAAPAPv/AwAAAAAAAAAPAPz/AwAAAAAAAAAPAP3/AwAAAAAAAAAPAP7/AwAAAAAAAAAPAP//AwAAAAAAAAAPAAAAAwAAAAAAAAAPAAEAAwAAAAAAAAAPAAIAAwAAAAAAAAAPAAMAAwAAAAAAAAAPAAQAAwAAAAAAAAAPAAUAAwAAAAAAAAAPAAYABAAAAAAAAAAOAAYAAwAAAAAAAAAOAAcAAwAAAAAAAAANAAcABAAAAAAAAAANAAgABAAAAAAAAAAMAAgAAwAAAAAAAAAMAAkAAwAAAAAAAAALAAkAAwAAAAAAAAALAAoAAwAAAAAAAAAKAAoAAwAAAAAAAAAKAAsAAwAAAAAAAAAJAAsAAwAAAAAAAAAJAAwAAwAAAAAAAAAIAAwAAwAAAAAAAAAIAA0AAwAAAAAAAAAHAA0AAwAAAAAAAAANAAkAAwAAAAAAAAAOAAgAAwAAAAAAAAAPAAcAAwAAAAAAAAAQAAYAAwAAAAAAAAAQAAUAAwAAAAAAAAAQAAQAAwAAAAAAAAAQAAMAAwAAAAAAAAAQAAIAAwAAAAAAAAAQAAEAAwAAAAAAAAAQAAAAAwAAAAAAAAAQAP//AwAAAAAAAAAQAP7/AwAAAAAAAAAQAP3/AwAAAAAAAAAQAPz/AwAAAAAAAAAQAPv/AwAAAAAAAAAQAPr/AwAAAAAAAAARAAUAAwAAAAAAAAAEAA4AAwAAAAAAAAAEAA0AAwAAAAAAAAAFAA0AAwAAAAAAAAAEAA8AAwAAAAAAAAAEABAAAwAAAAAAAAAEABEAAwAAAAAAAADw//7/AwAAAAAAAADw//3/AwAAAAAAAADw//z/AwAAAAAAAADw//v/AwAAAAAAAADw//r/AwAAAAAAAADw//n/AwAAAAAAAADw//j/AAAAAAAAAADv//n/AAAAAAAAAADv//r/AwAAAAAAAADv//v/AwAAAAAAAADv//z/AwAAAAAAAADv//3/AwAAAAAAAADv//7/AwAAAAAAAADv////AwAAAAAAAADv/wAABAAAAAAAAADv/wEABAAAAAAAAADv/wIABAAAAAAAAADv/wMAAwAAAAAAAADv/wQAAwAAAAAAAADv/wUAAwAAAAAAAADw/wMAAwAAAAAAAADw/wIAAwAAAAAAAADw/wEAAwAAAAAAAADw/wAAAwAAAAAAAADw////AwAAAAAAAADy/wUAAwAAAAAAAADz/wYAAwAAAAAAAAD0/wcAAwAAAAAAAAD1/wgAAwAAAAAAAAD2/wkAAwAAAAAAAAD3/woAAwAAAAAAAAD4/wsAAwAAAAAAAAAHAAsAAgAAAAAAAAAIAAoAAgAAAAAAAAAJAAkABAAAAAAAAAAKAAgAAgAAAAAAAAALAAcABAAAAAAAAAAMAAYAAgAAAAAAAAANAAUAAgAAAAAAAAD2/woAAwAAAAAAAAD1/wkAAwAAAAAAAAD0/wkAAwAAAAAAAAD0/wgAAwAAAAAAAADz/wgAAwAAAAAAAADz/wcAAwAAAAAAAADy/wcAAwAAAAAAAADy/wYAAwAAAAAAAAD1/woAAwAAAAAAAAD3/wsAAwAAAAAAAAD2/wsAAwAAAAAAAAAFAAQABAAAAAAAAAAFAAMAAgAAAAAAAAAGAAIABAAAAAAAAAAFAAIAAgAAAAAAAAAGAAEAAgAAAAAAAAAGAAAAAgAAAAAAAAAGAP//BQAAAAAAAAAGAP7/BQAAAAAAAAAFAP3/AgAAAAAAAAAFAPz/BQAAAAAAAAAEAPv/AgAAAAAAAAADAPr/AgAAAAAAAAACAPr/AgAAAAAAAAABAPn/AgAAAAAAAAAAAPn/AgAAAAAAAAD///n/AgAAAAAAAAD+//n/BQAAAAAAAAD9//r/AgAAAAAAAAD8//r/BQAAAAAAAAD7//r/AgAAAAAAAAD7//v/BQAAAAAAAAD6//z/AgAAAAAAAAD6//3/BQAAAAAAAAD5//7/BAAAAAAAAAD5////AgAAAAAAAAD5/wAAAgAAAAAAAAD5/wEAAgAAAAAAAAD6/wIABAAAAAAAAAD6/wMAAgAAAAAAAAD6/wQAAgAAAAAAAAD7/wUAAgAAAAAAAAD8/wUAAgAAAAAAAAD9/wUAAgAAAAAAAAD7/wQAAgAAAAAAAAD+/wYAAgAAAAAAAAD//wYAAgAAAAAAAAAAAAYABAAAAAAAAAABAAYAAgAAAAAAAAACAAUAAgAAAAAAAAADAAUAAgAAAAAAAAAEAAUAAgAAAAAAAAD9/wsAAgAAAAAAAAD+/wsABwAAAAAAAAD//wsABwAAAAAAAAAAAAsABwAAAAAAAAABAAsABwAAAAAAAAACAAsAAgAAAAAAAAAAAAkABwAAAAAAAAAAAAgAAgAAAAAAAAAAAAcAAgAAAAAAAAD//wcAAgAAAAAAAAD+/wcAAgAAAAAAAAD9/wcAAgAAAAAAAAD9/wYAAgAAAAAAAAD8/wYAAgAAAAAAAAD7/wYAAgAAAAAAAAD6/wYAAgAAAAAAAAD6/wUAAgAAAAAAAAD5/wUAAgAAAAAAAAD5/wQAAgAAAAAAAAD5/wMABAAAAAAAAAD5/wIAAgAAAAAAAAD4/wIAAgAAAAAAAAD4/wEAAgAAAAAAAAD4/wAAAgAAAAAAAAD4////AgAAAAAAAAD4//7/AgAAAAAAAAD4//3/AgAAAAAAAAD4//z/AgAAAAAAAAD4//v/AgAAAAAAAAD4//r/AgAAAAAAAAD4//n/AgAAAAAAAAD4//j/AgAAAAAAAAD4//f/AgAAAAAAAAD4//b/AgAAAAAAAAD4//X/BAAAAAAAAAD5//X/AgAAAAAAAAD5//T/AwAAAAAAAAD6//T/AwAAAAAAAAD6//X/AgAAAAAAAAD6//b/AgAAAAAAAAD5//b/BAAAAAAAAAD5//f/AgAAAAAAAAD5//j/BAAAAAAAAAD5//n/AgAAAAAAAAD5//r/AgAAAAAAAAD5//v/BAAAAAAAAAD5//z/AgAAAAAAAAD5//3/AgAAAAAAAAD6//v/AgAAAAAAAAD6//r/AgAAAAAAAAD6//n/AgAAAAAAAAD6//j/AgAAAAAAAAD6//f/AgAAAAAAAAD7//f/AgAAAAAAAAD7//b/AgAAAAAAAAD7//X/BAAAAAAAAAD7//T/AwAAAAAAAAD8//T/BQAAAAAAAAD8//X/AgAAAAAAAAD8//b/AgAAAAAAAAD8//f/AgAAAAAAAAD8//j/BAAAAAAAAAD7//j/AgAAAAAAAAD7//n/AgAAAAAAAAD8//n/AgAAAAAAAAD9//n/BQAAAAAAAAD9//j/BAAAAAAAAAD9//f/AgAAAAAAAAD9//b/BAAAAAAAAAD9//X/AgAAAAAAAAD9//T/BQAAAAAAAAD+//T/BQAAAAAAAAD+//X/AgAAAAAAAAD+//b/BAAAAAAAAAD+//f/AgAAAAAAAAD+//j/AgAAAAAAAAD///j/BQAAAAAAAAD///f/AgAAAAAAAAD///b/AgAAAAAAAAD///X/BAAAAAAAAAD///T/BQAAAAAAAAAAAPT/BQAAAAAAAAAAAPX/AgAAAAAAAAAAAPb/AgAAAAAAAAAAAPf/AgAAAAAAAAAAAPj/BQAAAAAAAAABAPj/BQAAAAAAAAABAPf/AgAAAAAAAAABAPb/AgAAAAAAAAABAPX/AgAAAAAAAAABAPT/BQAAAAAAAAACAPT/BQAAAAAAAAACAPX/AgAAAAAAAAACAPb/AgAAAAAAAAACAPf/AgAAAAAAAAACAPj/AgAAAAAAAAACAPn/BQAAAAAAAAADAPn/BQAAAAAAAAADAPj/BAAAAAAAAAADAPf/AgAAAAAAAAADAPb/AgAAAAAAAAADAPX/AgAAAAAAAAADAPT/BQAAAAAAAAAEAPT/AwAAAAAAAAAEAPX/AgAAAAAAAAAEAPb/AgAAAAAAAAAEAPf/BAAAAAAAAAAEAPj/AgAAAAAAAAAEAPn/AgAAAAAAAAAEAPr/BQAAAAAAAAAFAPr/AgAAAAAAAAAFAPn/BAAAAAAAAAAFAPj/AgAAAAAAAAAFAPf/AgAAAAAAAAAFAPb/AgAAAAAAAAAFAPX/AgAAAAAAAAAFAPT/AwAAAAAAAAAGAPT/BAAAAAAAAAAGAPX/AgAAAAAAAAAGAPb/BAAAAAAAAAAGAPf/AgAAAAAAAAAGAPj/AgAAAAAAAAAGAPn/AgAAAAAAAAAGAPr/AgAAAAAAAAAGAPv/AgAAAAAAAAAFAPv/BQAAAAAAAAAGAPz/AgAAAAAAAAAGAP3/BQAAAAAAAAAHAP3/AgAAAAAAAAAHAPz/AgAAAAAAAAAHAPv/AgAAAAAAAAAHAPr/AgAAAAAAAAAHAPn/AgAAAAAAAAAHAPj/AgAAAAAAAAAHAPf/AgAAAAAAAAAHAPb/AgAAAAAAAAAHAPX/AgAAAAAAAAAIAPb/AgAAAAAAAAAIAPf/AgAAAAAAAAAIAPj/AgAAAAAAAAAIAPn/AgAAAAAAAAAIAPr/AgAAAAAAAAAIAPv/AgAAAAAAAAAIAPz/BAAAAAAAAAAIAP3/AgAAAAAAAAAIAP7/BAAAAAAAAAAHAP7/AgAAAAAAAAAHAP//AgAAAAAAAAAHAAAAAgAAAAAAAAAHAAEABAAAAAAAAAAHAAIAAgAAAAAAAAAHAAMAAgAAAAAAAAAGAAMAAgAAAAAAAAAGAAQAAgAAAAAAAAAGAAUAAgAAAAAAAAAFAAUAAgAAAAAAAAAFAAYAAgAAAAAAAAAEAAYAAgAAAAAAAAADAAYABAAAAAAAAAACAAYABAAAAAAAAAACAAcABAAAAAAAAAABAAcAAgAAAAAAAAABAAgAAgAAAAAAAAABAAkABwAAAAAAAAABAAoABwAAAAAAAAAAAAoABwAAAAAAAAD//woABwAAAAAAAAD//wkABwAAAAAAAAD//wgAAgAAAAAAAAD+/wgAAgAAAAAAAAD9/wgAAgAAAAAAAAD8/wgAAgAAAAAAAAD8/wcAAgAAAAAAAAD7/wcAAgAAAAAAAAD6/wcAAgAAAAAAAAD5/wcAAgAAAAAAAAD5/wYAAgAAAAAAAAD4/wYAAgAAAAAAAAD4/wUAAgAAAAAAAAD4/wQAAgAAAAAAAAD4/wMAAgAAAAAAAAD3/wMAAgAAAAAAAAD3/wIABAAAAAAAAAD3/wEAAgAAAAAAAAD3/wAAAgAAAAAAAAD3////AgAAAAAAAAD3//7/BAAAAAAAAAD3//3/AgAAAAAAAAD3//z/BAAAAAAAAAD3//v/AgAAAAAAAAD3//r/AgAAAAAAAAD3//n/AgAAAAAAAAD3//j/AgAAAAAAAAD3//f/AgAAAAAAAAD3//b/AwAAAAAAAAD2//f/BAAAAAAAAAD2//j/BAAAAAAAAAD1//j/AwAAAAAAAAD1//n/AgAAAAAAAAD0//n/AwAAAAAAAAD0//r/AgAAAAAAAADz//r/AwAAAAAAAADz//v/AgAAAAAAAADy//v/AwAAAAAAAADy//z/AwAAAAAAAADy//3/AwAAAAAAAADy//7/AwAAAAAAAADy////AwAAAAAAAADy/wAAAwAAAAAAAADy/wEAAwAAAAAAAADy/wIAAwAAAAAAAADy/wMAAwAAAAAAAADy/wQAAwAAAAAAAADz/wQAAgAAAAAAAADz/wMAAgAAAAAAAADz/wIAAgAAAAAAAADz/wEAAgAAAAAAAADz/wAAAgAAAAAAAADz////BAAAAAAAAADz//7/AgAAAAAAAADz//3/AgAAAAAAAADz//z/AgAAAAAAAAD0//z/BAAAAAAAAAD0//v/AgAAAAAAAAD1//v/AgAAAAAAAAD1//r/AgAAAAAAAAD2//r/AgAAAAAAAAD2//n/AgAAAAAAAAD2//v/AgAAAAAAAAD2//z/AgAAAAAAAAD1//z/AgAAAAAAAAD1//3/AgAAAAAAAAD0//3/AgAAAAAAAAD0//7/AgAAAAAAAAD0////AgAAAAAAAAD0/wAAAgAAAAAAAAD0/wEAAgAAAAAAAAD0/wIAAgAAAAAAAAD0/wMABAAAAAAAAAD0/wQAAgAAAAAAAAD0/wUABAAAAAAAAADz/wUAAgAAAAAAAAD0/wYABAAAAAAAAAD1/wYAAgAAAAAAAAD1/wUAAgAAAAAAAAD1/wQAAgAAAAAAAAD1/wMAAgAAAAAAAAD1/wIAAgAAAAAAAAD1/wEAAgAAAAAAAAD1/wAAAgAAAAAAAAD1////AgAAAAAAAAD1//7/AgAAAAAAAAD2//7/AgAAAAAAAAD2//3/AgAAAAAAAAD2////AgAAAAAAAAD2/wAAAgAAAAAAAAD2/wEAAgAAAAAAAAD2/wIAAgAAAAAAAAD2/wMAAgAAAAAAAAD2/wQAAgAAAAAAAAD2/wUAAgAAAAAAAAD2/wYAAgAAAAAAAAD2/wcAAgAAAAAAAAD1/wcAAgAAAAAAAAD2/wgAAgAAAAAAAAD3/wgAAgAAAAAAAAD3/wcAAgAAAAAAAAD3/wYAAgAAAAAAAAD3/wUAAgAAAAAAAAD3/wQAAgAAAAAAAAD4/wcAAgAAAAAAAAD4/wgAAgAAAAAAAAD4/wkAAgAAAAAAAAD3/wkABAAAAAAAAAD4/woABAAAAAAAAAD5/woAAgAAAAAAAAD5/wkAAgAAAAAAAAD5/wgAAgAAAAAAAAD6/wgAAgAAAAAAAAD6/wkAAgAAAAAAAAD6/woAAgAAAAAAAAD6/wsAAgAAAAAAAAD5/wsAAgAAAAAAAAD7/wsAAgAAAAAAAAD7/woAAgAAAAAAAAD7/wkAAgAAAAAAAAD7/wgAAgAAAAAAAAD8/wkAAgAAAAAAAAD8/woAAgAAAAAAAAD8/wsAAgAAAAAAAAD9/woAAgAAAAAAAAD9/wkAAgAAAAAAAAD+/wkABwAAAAAAAAD+/woABwAAAAAAAAACAAoAAgAAAAAAAAACAAkAAgAAAAAAAAACAAgAAgAAAAAAAAADAAgAAgAAAAAAAAADAAcAAgAAAAAAAAAEAAcAAgAAAAAAAAAEAAgAAgAAAAAAAAAEAAkAAgAAAAAAAAADAAkABAAAAAAAAAADAAoAAgAAAAAAAAADAAsAAgAAAAAAAAAEAAsAAgAAAAAAAAAEAAoAAgAAAAAAAAAFAAoAAgAAAAAAAAAFAAkABAAAAAAAAAAFAAgAAgAAAAAAAAAFAAcAAgAAAAAAAAAGAAcAAgAAAAAAAAAGAAYAAgAAAAAAAAAHAAYABAAAAAAAAAAHAAUAAgAAAAAAAAAHAAQAAgAAAAAAAAAIAAQAAgAAAAAAAAAIAAMAAgAAAAAAAAAIAAIAAgAAAAAAAAAIAAEAAgAAAAAAAAAIAAAABAAAAAAAAAAIAP//AgAAAAAAAAAJAP//AgAAAAAAAAAJAP7/AgAAAAAAAAAJAP3/BAAAAAAAAAAJAPz/AgAAAAAAAAAJAPv/AgAAAAAAAAAJAPr/AgAAAAAAAAAJAPn/AgAAAAAAAAAJAPj/AgAAAAAAAAAJAPf/AgAAAAAAAAAKAPj/AgAAAAAAAAAKAPn/BAAAAAAAAAAKAPr/AgAAAAAAAAAKAPv/BAAAAAAAAAAKAPz/AgAAAAAAAAAKAP3/AgAAAAAAAAAKAP7/AgAAAAAAAAAKAP//AgAAAAAAAAAKAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAAJAAEAAgAAAAAAAAAJAAIAAgAAAAAAAAAJAAMAAgAAAAAAAAAJAAQAAgAAAAAAAAAJAAUAAgAAAAAAAAAIAAUAAgAAAAAAAAAIAAYAAgAAAAAAAAAIAAcAAgAAAAAAAAAHAAcAAgAAAAAAAAAHAAgAAgAAAAAAAAAGAAgAAgAAAAAAAAAGAAkAAgAAAAAAAAAGAAoAAgAAAAAAAAAGAAsAAgAAAAAAAAAFAAsAAgAAAAAAAAAHAAoAAgAAAAAAAAAHAAkAAgAAAAAAAAAIAAkAAgAAAAAAAAAIAAgAAgAAAAAAAAAJAAgABAAAAAAAAAAJAAcAAgAAAAAAAAAJAAYABAAAAAAAAAAKAAYAAgAAAAAAAAAKAAUAAgAAAAAAAAAKAAQAAgAAAAAAAAAKAAMAAgAAAAAAAAAKAAIABAAAAAAAAAAKAAEAAgAAAAAAAAALAAEAAgAAAAAAAAALAAAAAgAAAAAAAAALAP//AgAAAAAAAAALAP7/AgAAAAAAAAALAP3/AgAAAAAAAAALAPz/AgAAAAAAAAALAPv/BAAAAAAAAAALAPr/AgAAAAAAAAALAPn/AgAAAAAAAAAMAPr/AgAAAAAAAAAMAPv/AgAAAAAAAAAMAPz/AgAAAAAAAAAMAP3/AgAAAAAAAAAMAP7/AgAAAAAAAAAMAP//AgAAAAAAAAAMAAAAAgAAAAAAAAAMAAEAAgAAAAAAAAAMAAIAAgAAAAAAAAALAAIAAgAAAAAAAAALAAMAAgAAAAAAAAALAAQAAgAAAAAAAAALAAUAAgAAAAAAAAALAAYAAgAAAAAAAAAMAAUAAgAAAAAAAAAMAAQAAgAAAAAAAAAMAAMAAgAAAAAAAAANAAMAAgAAAAAAAAANAAIAAgAAAAAAAAANAAEAAgAAAAAAAAANAAAAAgAAAAAAAAANAP//AgAAAAAAAAANAP7/AgAAAAAAAAANAP3/AgAAAAAAAAANAPz/AgAAAAAAAAANAPv/AgAAAAAAAAANAAQAAgAAAAAAAAAKAAcAAgAAAAAAAAAAAP//BgAAAAAAAAAAAP7/BgAAAAAAAAAAAP3/BgAAAAAAAAAAAPz/BgAAAAAAAAAAAPv/BgAAAAAAAAAAAPr/AgAAAAAAAAD///r/AgAAAAAAAAD+//r/AgAAAAAAAAD+//v/AgAAAAAAAAD9//v/BAAAAAAAAAD8//v/AgAAAAAAAAD8//z/AgAAAAAAAAD7//z/BQAAAAAAAAD7//3/AgAAAAAAAAD7//7/AgAAAAAAAAD6//7/BQAAAAAAAAD6////BQAAAAAAAAD6/wAAAgAAAAAAAAD6/wEAAgAAAAAAAAD7/wEABQAAAAAAAAD7/wAABQAAAAAAAAD7////AgAAAAAAAAD8////BAAAAAAAAAD8//7/AgAAAAAAAAD8//3/AgAAAAAAAAD9//3/BgAAAAAAAAD9//z/AgAAAAAAAAD+//z/BgAAAAAAAAD+//3/BgAAAAAAAAD+//7/BgAAAAAAAAD9//7/BgAAAAAAAAD9////BgAAAAAAAAD9/wAAAgAAAAAAAAD8/wAAAgAAAAAAAAD8/wEAAgAAAAAAAAD8/wIABQAAAAAAAAD7/wIAAgAAAAAAAAD7/wMAAgAAAAAAAAD8/wMAAgAAAAAAAAD8/wQAAgAAAAAAAAD9/wQAAgAAAAAAAAD9/wMABQAAAAAAAAD9/wIAAgAAAAAAAAD9/wEAAgAAAAAAAAD+/wEAAgAAAAAAAAD+/wAABgAAAAAAAAD+////BgAAAAAAAAD/////BgAAAAAAAAD///7/BgAAAAAAAAD///3/BgAAAAAAAAD///z/BgAAAAAAAAD///v/BgAAAAAAAAD//wAABgAAAAAAAAD//wEABgAAAAAAAAD//wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD+/wMABQAAAAAAAAD+/wQAAgAAAAAAAAD+/wUAAgAAAAAAAAD//wUAAgAAAAAAAAD//wQABQAAAAAAAAD//wMAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAEABgAAAAAAAAAAAAAABgAAAAAAAAABAAAABgAAAAAAAAABAP//BgAAAAAAAAABAP7/BgAAAAAAAAABAP3/BgAAAAAAAAABAPz/BgAAAAAAAAABAPv/BgAAAAAAAAABAPr/AgAAAAAAAAACAPv/AgAAAAAAAAACAPz/BgAAAAAAAAACAP3/BgAAAAAAAAACAP7/BgAAAAAAAAACAP//BgAAAAAAAAACAAAABgAAAAAAAAACAAEAAgAAAAAAAAABAAEABgAAAAAAAAABAAIABAAAAAAAAAABAAMAAgAAAAAAAAABAAQABQAAAAAAAAAAAAQABQAAAAAAAAAAAAUAAgAAAAAAAAABAAUAAgAAAAAAAAACAAQAAgAAAAAAAAACAAMABQAAAAAAAAACAAIAAgAAAAAAAAADAAIAAgAAAAAAAAADAAEAAgAAAAAAAAADAAAAAgAAAAAAAAADAP//BgAAAAAAAAADAP7/BgAAAAAAAAADAP3/BgAAAAAAAAADAPz/AgAAAAAAAAADAPv/BAAAAAAAAAAEAPz/BAAAAAAAAAAEAP3/AgAAAAAAAAAEAP7/AgAAAAAAAAAEAP//AgAAAAAAAAAEAAAAAgAAAAAAAAAEAAEAAgAAAAAAAAAEAAIABQAAAAAAAAAEAAMAAgAAAAAAAAADAAMABQAAAAAAAAADAAQAAgAAAAAAAAAEAAQAAgAAAAAAAAAFAAEABQAAAAAAAAAFAAAABQAAAAAAAAAFAP//AgAAAAAAAAAFAP7/AgAAAAAAAAD//w8ABwAAAAAAAAD//w4ABwAAAAAAAAD//w0ABwAAAAAAAAD//wwABwAAAAAAAAD+/wwABwAAAAAAAAD9/wwABAAAAAAAAAD9/w0AAwAAAAAAAAD9/w4AAwAAAAAAAAD9/w8ABAAAAAAAAAD9/xAAAwAAAAAAAAD9/xEABAAAAAAAAAD+/xEABwAAAAAAAAD+/xAABwAAAAAAAAD+/w8ABwAAAAAAAAD+/w4ABwAAAAAAAAD+/w0ABwAAAAAAAAD//xAABwAAAAAAAAD//xEABwAAAAAAAAAAABEABwAAAAAAAAAAABAABwAAAAAAAAAAAA8ABwAAAAAAAAAAAA4ABwAAAAAAAAAAAA0ABwAAAAAAAAAAAAwABwAAAAAAAAABAAwABwAAAAAAAAABAA0ABwAAAAAAAAABAA4ABwAAAAAAAAABAA8ABwAAAAAAAAABABAABwAAAAAAAAABABEABwAAAAAAAAACABEAAwAAAAAAAAACABAAAwAAAAAAAAACAA8AAwAAAAAAAAACAA4ABAAAAAAAAAACAA0ABAAAAAAAAAACAAwAAwAAAAAAAADg/+f/AQAAAAAAAADg/+j/AAAAAAAAAADg/+n/AAAAAAAAAADg/+r/AAAAAAAAAADg/+v/AAAAAAAAAADg/+z/AAAAAAAAAADg/+3/AAAAAAAAAADg/+7/AAAAAAAAAADg/+//AQAAAAAAAADg//D/AAAAAAAAAADg//H/AQAAAAAAAADg//L/AAAAAAAAAADg//P/AAAAAAAAAADg//T/AAAAAAAAAADg//X/AAAAAAAAAADg//b/AAAAAAAAAADg//f/AAAAAAAAAADg//j/AQAAAAAAAADg//n/AAAAAAAAAADg//r/AAAAAAAAAADg//v/AAAAAAAAAADg//z/AAAAAAAAAADg//3/AAAAAAAAAADg//7/AAAAAAAAAADg////AAAAAAAAAADg/wAAAQAAAAAAAADg/wEAAAAAAAAAAADg/wIAAAAAAAAAAADg/wMAAQAAAAAAAADg/wQAAQAAAAAAAADg/wUAAAAAAAAAAADg/wYAAQAAAAAAAADg/wcAAAAAAAAAAADg/wgAAAAAAAAAAADg/wkAAAAAAAAAAADg/woAAQAAAAAAAADg/wsAAAAAAAAAAADg/wwAAAAAAAAAAADg/w0AAAAAAAAAAADg/w4AAAAAAAAAAADg/w8AAAAAAAAAAADg/xAAAQAAAAAAAADg/xEAAAAAAAAAAADg/xIAAAAAAAAAAADg/xMAAAAAAAAAAADg/xQAAAAAAAAAAADg/xUAAAAAAAAAAADg/xYAAQAAAAAAAADg/xcAAAAAAAAAAADg/xgAAQAAAAAAAADg/xkAAAAAAAAAAADg/xoAAAAAAAAAAADh/+f/AQAAAAAAAADh/+j/AQAAAAAAAADh/+n/AAAAAAAAAADh/+r/AAAAAAAAAADh/+v/AAAAAAAAAADh/+z/AAAAAAAAAADh/+3/AAAAAAAAAADh/+7/AAAAAAAAAADh/+//AQAAAAAAAADh//D/AAAAAAAAAADh//H/AAAAAAAAAADh//L/AAAAAAAAAADh//P/AAAAAAAAAADh//T/AQAAAAAAAADh//X/AAAAAAAAAADh//b/AQAAAAAAAADh//f/AAAAAAAAAADh//j/AQAAAAAAAADh//n/AAAAAAAAAADh//r/AAAAAAAAAADh//v/AAAAAAAAAADh//z/AAAAAAAAAADh//3/AQAAAAAAAADh//7/AAAAAAAAAADh////AAAAAAAAAADh/wAAAAAAAAAAAADh/wEAAQAAAAAAAADh/wIAAAAAAAAAAADh/wMAAAAAAAAAAADh/wQAAAAAAAAAAADh/wUAAAAAAAAAAADh/wYAAAAAAAAAAADh/wcAAQAAAAAAAADh/wgAAAAAAAAAAADh/wkAAAAAAAAAAADh/woAAAAAAAAAAADh/wsAAQAAAAAAAADh/wwAAAAAAAAAAADh/w0AAAAAAAAAAADh/w4AAQAAAAAAAADh/w8AAAAAAAAAAADh/xAAAQAAAAAAAADh/xEAAQAAAAAAAADh/xIAAQAAAAAAAADh/xMAAAAAAAAAAADh/xQAAAAAAAAAAADh/xUAAAAAAAAAAADh/xYAAAAAAAAAAADh/xcAAQAAAAAAAADh/xgAAAAAAAAAAADh/xkAAQAAAAAAAADh/xoAAQAAAAAAAADi/+f/AQAAAAAAAADi/+j/AAAAAAAAAADi/+n/AAAAAAAAAADi/+r/AQAAAAAAAADi/+v/AQAAAAAAAADi/+z/AAAAAAAAAADi/+3/AAAAAAAAAADi/+7/AAAAAAAAAADi/+//AAAAAAAAAADi//D/AAAAAAAAAADi//H/AAAAAAAAAADi//L/AAAAAAAAAADi//P/AAAAAAAAAADi//T/AQAAAAAAAADi//X/AAAAAAAAAADi//b/AAAAAAAAAADi//f/AQAAAAAAAADi//j/AAAAAAAAAADi//n/AAAAAAAAAADi//r/AQAAAAAAAADi//v/AAAAAAAAAADi//z/AAAAAAAAAADi//3/AAAAAAAAAADi//7/AQAAAAAAAADi////AAAAAAAAAADi/wAAAAAAAAAAAADi/wEAAAAAAAAAAADi/wIAAAAAAAAAAADi/wMAAAAAAAAAAADi/wQAAAAAAAAAAADi/wUAAQAAAAAAAADi/wYAAAAAAAAAAADi/wcAAQAAAAAAAADi/wgAAAAAAAAAAADi/wkAAAAAAAAAAADi/woAAQAAAAAAAADi/wsAAAAAAAAAAADi/wwAAAAAAAAAAADi/w0AAAAAAAAAAADi/w4AAAAAAAAAAADi/w8AAAAAAAAAAADi/xAAAAAAAAAAAADi/xEAAAAAAAAAAADi/xIAAQAAAAAAAADi/xMAAAAAAAAAAADi/xQAAAAAAAAAAADi/xUAAQAAAAAAAADi/xYAAAAAAAAAAADi/xcAAQAAAAAAAADi/xgAAAAAAAAAAADi/xkAAAAAAAAAAADi/xoAAAAAAAAAAADj/+f/AQAAAAAAAADj/+j/AAAAAAAAAADj/+n/AAAAAAAAAADj/+r/AAAAAAAAAADj/+v/AQAAAAAAAADj/+z/AQAAAAAAAADj/+3/AAAAAAAAAADj/+7/AAAAAAAAAADj/+//AAAAAAAAAADj//D/AQAAAAAAAADj//H/AAAAAAAAAADj//L/AAAAAAAAAADj//P/AAAAAAAAAADj//T/AQAAAAAAAADj//X/AQAAAAAAAADj//b/AAAAAAAAAADj//f/AAAAAAAAAADj//j/AQAAAAAAAADj//n/AAAAAAAAAADj//r/AAAAAAAAAADj//v/AAAAAAAAAADj//z/AQAAAAAAAADj//3/AAAAAAAAAADj//7/AQAAAAAAAADj////AQAAAAAAAADj/wAAAAAAAAAAAADj/wEAAAAAAAAAAADj/wIAAAAAAAAAAADj/wMAAAAAAAAAAADj/wQAAAAAAAAAAADj/wUAAAAAAAAAAADj/wYAAAAAAAAAAADj/wcAAQAAAAAAAADj/wgAAAAAAAAAAADj/wkAAQAAAAAAAADj/woAAAAAAAAAAADj/wsAAAAAAAAAAADj/wwAAAAAAAAAAADj/w0AAAAAAAAAAADj/w4AAAAAAAAAAADj/w8AAAAAAAAAAADj/xAAAQAAAAAAAADj/xEAAAAAAAAAAADj/xIAAQAAAAAAAADj/xMAAQAAAAAAAADj/xQAAAAAAAAAAADj/xUAAAAAAAAAAADj/xYAAAAAAAAAAADj/xcAAAAAAAAAAADj/xgAAAAAAAAAAADj/xkAAAAAAAAAAADj/xoAAQAAAAAAAADk/+f/AAAAAAAAAADk/+j/AAAAAAAAAADk/+n/AQAAAAAAAADk/+r/AAAAAAAAAADk/+v/AAAAAAAAAADk/+z/AAAAAAAAAADk/+3/AQAAAAAAAADk/+7/AAAAAAAAAADk/+//AAAAAAAAAADk//D/AQAAAAAAAADk//H/AAAAAAAAAADk//L/AQAAAAAAAADk//P/AAAAAAAAAADk//T/AQAAAAAAAADk//X/AAAAAAAAAADk//b/AAAAAAAAAADk//f/AAAAAAAAAADk//j/AAAAAAAAAADk//n/AQAAAAAAAADk//r/AQAAAAAAAADk//v/AAAAAAAAAADk//z/AAAAAAAAAADk//3/AAAAAAAAAADk//7/AAAAAAAAAADk////AQAAAAAAAADk/wAAAAAAAAAAAADk/wEAAAAAAAAAAADk/wIAAAAAAAAAAADk/wMAAAAAAAAAAADk/wQAAAAAAAAAAADk/wUAAAAAAAAAAADk/wYAAAAAAAAAAADk/wcAAAAAAAAAAADk/wgAAAAAAAAAAADk/wkAAAAAAAAAAADk/woAAAAAAAAAAADk/wsAAAAAAAAAAADk/wwAAAAAAAAAAADk/w0AAAAAAAAAAADk/w4AAAAAAAAAAADk/w8AAQAAAAAAAADk/xAAAAAAAAAAAADk/xEAAQAAAAAAAADk/xIAAAAAAAAAAADk/xMAAAAAAAAAAADk/xQAAAAAAAAAAADk/xUAAAAAAAAAAADk/xYAAQAAAAAAAADk/xcAAAAAAAAAAADk/xgAAAAAAAAAAADk/xkAAAAAAAAAAADk/xoAAAAAAAAAAADl/+f/AAAAAAAAAADl/+j/AAAAAAAAAADl/+n/AAAAAAAAAADl/+r/AQAAAAAAAADl/+v/AAAAAAAAAADl/+z/AAAAAAAAAADl/+3/AAAAAAAAAADl/+7/AQAAAAAAAADl/+//AQAAAAAAAADl//D/AQAAAAAAAADl//H/AAAAAAAAAADl//L/AAAAAAAAAADl//P/AQAAAAAAAADl//T/AAAAAAAAAADl//X/AAAAAAAAAADl//b/AQAAAAAAAADl//f/AAAAAAAAAADl//j/AAAAAAAAAADl//n/AAAAAAAAAADl//r/AAAAAAAAAADl//v/AAAAAAAAAADl//z/AAAAAAAAAADl//3/AAAAAAAAAADl//7/AQAAAAAAAADl////AAAAAAAAAADl/wAAAQAAAAAAAADl/wEAAAAAAAAAAADl/wIAAAAAAAAAAADl/wMAAAAAAAAAAADl/wQAAAAAAAAAAADl/wUAAAAAAAAAAADl/wYAAQAAAAAAAADl/wcAAAAAAAAAAADl/wgAAAAAAAAAAADl/wkAAAAAAAAAAADl/woAAQAAAAAAAADl/wsAAAAAAAAAAADl/wwAAAAAAAAAAADl/w0AAAAAAAAAAADl/w4AAAAAAAAAAADl/w8AAQAAAAAAAADl/xAAAAAAAAAAAADl/xEAAAAAAAAAAADl/xIAAQAAAAAAAADl/xMAAAAAAAAAAADl/xQAAQAAAAAAAADl/xUAAAAAAAAAAADl/xYAAAAAAAAAAADl/xcAAAAAAAAAAADl/xgAAQAAAAAAAADl/xkAAQAAAAAAAADl/xoAAAAAAAAAAADm/+f/AAAAAAAAAADm/+j/AQAAAAAAAADm/+n/AQAAAAAAAADm/+r/AAAAAAAAAADm/+v/AQAAAAAAAADm/+z/AQAAAAAAAADm/+3/AAAAAAAAAADm/+7/AAAAAAAAAADm/+//AAAAAAAAAADm//D/AAAAAAAAAADm//H/AAAAAAAAAADm//L/AAAAAAAAAADm//P/AQAAAAAAAADm//T/AQAAAAAAAADm//X/AAAAAAAAAADm//b/AAAAAAAAAADm//f/AAAAAAAAAADm//j/AAAAAAAAAADm//n/AAAAAAAAAADm//r/AAAAAAAAAADm//v/AQAAAAAAAADm//z/AQAAAAAAAADm//3/AAAAAAAAAADm//7/AAAAAAAAAADm////AAAAAAAAAADm/wAAAQAAAAAAAADm/wEAAAAAAAAAAADm/wIAAAAAAAAAAADm/wMAAAAAAAAAAADm/wQAAAAAAAAAAADm/wUAAAAAAAAAAADm/wYAAAAAAAAAAADm/wcAAAAAAAAAAADm/wgAAAAAAAAAAADm/wkAAQAAAAAAAADm/woAAAAAAAAAAADm/wsAAAAAAAAAAADm/wwAAAAAAAAAAADm/w0AAQAAAAAAAADm/w4AAQAAAAAAAADm/w8AAAAAAAAAAADm/xAAAAAAAAAAAADm/xEAAAAAAAAAAADm/xIAAAAAAAAAAADm/xMAAQAAAAAAAADm/xQAAAAAAAAAAADm/xUAAAAAAAAAAADm/xYAAAAAAAAAAADm/xcAAAAAAAAAAADm/xgAAQAAAAAAAADm/xkAAAAAAAAAAADm/xoAAAAAAAAAAADn/+f/AAAAAAAAAADn/+j/AAAAAAAAAADn/+n/AAAAAAAAAADn/+r/AAAAAAAAAADn/+v/AQAAAAAAAADn/+z/AAAAAAAAAADn/+3/AAAAAAAAAADn/+7/AAAAAAAAAADn/+//AQAAAAAAAADn//D/AQAAAAAAAADn//H/AAAAAAAAAADn//L/AAAAAAAAAADn//P/AAAAAAAAAADn//T/AQAAAAAAAADn//X/AQAAAAAAAADn//b/AAAAAAAAAADn//f/AAAAAAAAAADn//j/AAAAAAAAAADn//n/AQAAAAAAAADn//r/AAAAAAAAAADn//v/AQAAAAAAAADn//z/AAAAAAAAAADn//3/AAAAAAAAAADn//7/AAAAAAAAAADn////AAAAAAAAAADn/wAAAAAAAAAAAADn/wEAAAAAAAAAAADn/wIAAQAAAAAAAADn/wMAAQAAAAAAAADn/wQAAAAAAAAAAADn/wUAAAAAAAAAAADn/wYAAAAAAAAAAADn/wcAAAAAAAAAAADn/wgAAAAAAAAAAADn/wkAAAAAAAAAAADn/woAAAAAAAAAAADn/wsAAAAAAAAAAADn/wwAAAAAAAAAAADn/w0AAQAAAAAAAADn/w4AAAAAAAAAAADn/w8AAAAAAAAAAADn/xAAAAAAAAAAAADn/xEAAQAAAAAAAADn/xIAAAAAAAAAAADn/xMAAAAAAAAAAADn/xQAAAAAAAAAAADn/xUAAAAAAAAAAADn/xYAAQAAAAAAAADn/xcAAAAAAAAAAADn/xgAAAAAAAAAAADn/xkAAQAAAAAAAADn/xoAAQAAAAAAAADo/+f/AAAAAAAAAADo/+j/AAAAAAAAAADo/+n/AAAAAAAAAADo/+r/AAAAAAAAAADo/+v/AQAAAAAAAADo/+z/AQAAAAAAAADo/+3/AQAAAAAAAADo/+7/AQAAAAAAAADo/+//AAAAAAAAAADo//D/AAAAAAAAAADo//H/AQAAAAAAAADo//L/AAAAAAAAAADo//P/AAAAAAAAAADo//T/AAAAAAAAAADo//X/AQAAAAAAAADo//b/AAAAAAAAAADo//f/AQAAAAAAAADo//j/AAAAAAAAAADo//n/AQAAAAAAAADo//r/AAAAAAAAAADo//v/AAAAAAAAAADo//z/AAAAAAAAAADo//3/AAAAAAAAAADo//7/AAAAAAAAAADo////AAAAAAAAAADo/wAAAAAAAAAAAADo/wEAAQAAAAAAAADo/wIAAAAAAAAAAADo/wMAAAAAAAAAAADo/wQAAAAAAAAAAADo/wUAAAAAAAAAAADo/wYAAAAAAAAAAADo/wcAAAAAAAAAAADo/wgAAAAAAAAAAADo/wkAAAAAAAAAAADo/woAAAAAAAAAAADo/wsAAQAAAAAAAADo/wwAAAAAAAAAAADo/w0AAAAAAAAAAADo/w4AAQAAAAAAAADo/w8AAAAAAAAAAADo/xAAAAAAAAAAAADo/xEAAAAAAAAAAADo/xIAAAAAAAAAAADo/xMAAAAAAAAAAADo/xQAAQAAAAAAAADo/xUAAQAAAAAAAADo/xYAAAAAAAAAAADo/xcAAAAAAAAAAADo/xgAAAAAAAAAAADo/xkAAQAAAAAAAADo/xoAAAAAAAAAAADp/+f/AQAAAAAAAADp/+j/AQAAAAAAAADp/+n/AQAAAAAAAADp/+r/AAAAAAAAAADp/+v/AAAAAAAAAADp/+z/AAAAAAAAAADp/+3/AAAAAAAAAADp/+7/AAAAAAAAAADp/+//AAAAAAAAAADp//D/AQAAAAAAAADp//H/AAAAAAAAAADp//L/AAAAAAAAAADp//P/AAAAAAAAAADp//T/AAAAAAAAAADp//X/AAAAAAAAAADp//b/AAAAAAAAAADp//f/AAAAAAAAAADp//j/AAAAAAAAAADp//n/AAAAAAAAAADp//r/AAAAAAAAAADp//v/AQAAAAAAAADp//z/AAAAAAAAAADp//3/AQAAAAAAAADp//7/AAAAAAAAAADp////AQAAAAAAAADp/wAAAAAAAAAAAADp/wEAAAAAAAAAAADp/wIAAAAAAAAAAADp/wMAAAAAAAAAAADp/wQAAAAAAAAAAADp/wUAAAAAAAAAAADp/wYAAAAAAAAAAADp/wcAAAAAAAAAAADp/wgAAAAAAAAAAADp/wkAAAAAAAAAAADp/woAAAAAAAAAAADp/wsAAAAAAAAAAADp/wwAAAAAAAAAAADp/w0AAAAAAAAAAADp/w4AAAAAAAAAAADp/w8AAAAAAAAAAADp/xAAAAAAAAAAAADp/xEAAAAAAAAAAADp/xIAAAAAAAAAAADp/xMAAAAAAAAAAADp/xQAAAAAAAAAAADp/xUAAAAAAAAAAADp/xYAAAAAAAAAAADp/xcAAAAAAAAAAADp/xgAAAAAAAAAAADp/xkAAAAAAAAAAADp/xoAAQAAAAAAAADq/+f/AAAAAAAAAADq/+j/AAAAAAAAAADq/+n/AAAAAAAAAADq/+r/AAAAAAAAAADq/+v/AQAAAAAAAADq/+z/AAAAAAAAAADq/+3/AAAAAAAAAADq/+7/AQAAAAAAAADq/+//AQAAAAAAAADq//D/AAAAAAAAAADq//H/AAAAAAAAAADq//L/AAAAAAAAAADq//P/AQAAAAAAAADq//T/AQAAAAAAAADq//X/AAAAAAAAAADq//b/AAAAAAAAAADq//f/AAAAAAAAAADq//j/AAAAAAAAAADq//n/AAAAAAAAAADq//r/AQAAAAAAAADq//v/AQAAAAAAAADq//z/AAAAAAAAAADq//3/AAAAAAAAAADq//7/AAAAAAAAAADq////AAAAAAAAAADq/wAAAAAAAAAAAADq/wEAAAAAAAAAAADq/wIAAAAAAAAAAADq/wMAAAAAAAAAAADq/wQAAQAAAAAAAADq/wUAAAAAAAAAAADq/wYAAAAAAAAAAADq/wcAAQAAAAAAAADq/wgAAAAAAAAAAADq/wkAAAAAAAAAAADq/woAAAAAAAAAAADq/wsAAQAAAAAAAADq/wwAAAAAAAAAAADq/w0AAAAAAAAAAADq/w4AAAAAAAAAAADq/w8AAAAAAAAAAADq/xAAAAAAAAAAAADq/xEAAQAAAAAAAADq/xIAAQAAAAAAAADq/xMAAAAAAAAAAADq/xQAAAAAAAAAAADq/xUAAAAAAAAAAADq/xYAAAAAAAAAAADq/xcAAAAAAAAAAADq/xgAAAAAAAAAAADq/xkAAQAAAAAAAADq/xoAAAAAAAAAAADr/+f/AAAAAAAAAADr/+j/AAAAAAAAAADr/+n/AQAAAAAAAADr/+r/AAAAAAAAAADr/+v/AQAAAAAAAADr/+z/AAAAAAAAAADr/+3/AQAAAAAAAADr/+7/AQAAAAAAAADr/+//AAAAAAAAAADr//D/AAAAAAAAAADr//H/AAAAAAAAAADr//L/AQAAAAAAAADr//P/AAAAAAAAAADr//T/AAAAAAAAAADr//X/AAAAAAAAAADr//b/AAAAAAAAAADr//f/AAAAAAAAAADr//j/AAAAAAAAAADr//n/AAAAAAAAAADr//r/AAAAAAAAAADr//v/AQAAAAAAAADr//z/AAAAAAAAAADr//3/AAAAAAAAAADr//7/AQAAAAAAAADr////AQAAAAAAAADr/wAAAAAAAAAAAADr/wEAAAAAAAAAAADr/wIAAAAAAAAAAADr/wMAAAAAAAAAAADr/wQAAAAAAAAAAADr/wUAAAAAAAAAAADr/wYAAAAAAAAAAADr/wcAAQAAAAAAAADr/wgAAAAAAAAAAADr/wkAAAAAAAAAAADr/woAAAAAAAAAAADr/wsAAQAAAAAAAADr/wwAAAAAAAAAAADr/w0AAAAAAAAAAADr/w4AAAAAAAAAAADr/w8AAQAAAAAAAADr/xAAAAAAAAAAAADr/xEAAAAAAAAAAADr/xIAAAAAAAAAAADr/xMAAAAAAAAAAADr/xQAAQAAAAAAAADr/xUAAAAAAAAAAADr/xYAAAAAAAAAAADr/xcAAQAAAAAAAADr/xgAAAAAAAAAAADr/xkAAAAAAAAAAADr/xoAAAAAAAAAAADs/+f/AQAAAAAAAADs/+j/AAAAAAAAAADs/+n/AAAAAAAAAADs/+r/AAAAAAAAAADs/+v/AQAAAAAAAADs/+z/AQAAAAAAAADs/+3/AAAAAAAAAADs/+7/AAAAAAAAAADs/+//AAAAAAAAAADs//D/AAAAAAAAAADs//H/AAAAAAAAAADs//L/AAAAAAAAAADs//P/AAAAAAAAAADs//T/AQAAAAAAAADs//X/AQAAAAAAAADs//b/AAAAAAAAAADs//f/AQAAAAAAAADs//j/AAAAAAAAAADs//n/AAAAAAAAAADs//r/AAAAAAAAAADs//v/AAAAAAAAAADs//z/AQAAAAAAAADs//3/AAAAAAAAAADs//7/AQAAAAAAAADs////AAAAAAAAAADs/wAAAAAAAAAAAADs/wEAAAAAAAAAAADs/wIAAAAAAAAAAADs/wMAAAAAAAAAAADs/wQAAAAAAAAAAADs/wUAAAAAAAAAAADs/wYAAAAAAAAAAADs/wcAAQAAAAAAAADs/wgAAAAAAAAAAADs/wkAAAAAAAAAAADs/woAAAAAAAAAAADs/wsAAAAAAAAAAADs/wwAAAAAAAAAAADs/w0AAQAAAAAAAADs/w4AAAAAAAAAAADs/w8AAAAAAAAAAADs/xAAAAAAAAAAAADs/xEAAAAAAAAAAADs/xIAAQAAAAAAAADs/xMAAAAAAAAAAADs/xQAAAAAAAAAAADs/xUAAQAAAAAAAADs/xYAAAAAAAAAAADs/xcAAQAAAAAAAADs/xgAAAAAAAAAAADs/xkAAQAAAAAAAADs/xoAAQAAAAAAAADt/+f/AAAAAAAAAADt/+j/AAAAAAAAAADt/+n/AAAAAAAAAADt/+r/AAAAAAAAAADt/+v/AAAAAAAAAADt/+z/AAAAAAAAAADt/+3/AQAAAAAAAADt/+7/AAAAAAAAAADt/+//AAAAAAAAAADt//D/AAAAAAAAAADt//H/AAAAAAAAAADt//L/AAAAAAAAAADt//P/AQAAAAAAAADt//T/AAAAAAAAAADt//X/AAAAAAAAAADt//b/AAAAAAAAAADt//f/AAAAAAAAAADt//j/AQAAAAAAAADt//n/AQAAAAAAAADt//r/AQAAAAAAAADt//v/AAAAAAAAAADt//z/AAAAAAAAAADt//3/AAAAAAAAAADt//7/AQAAAAAAAADt////AAAAAAAAAADt/wAAAAAAAAAAAADt/wEAAAAAAAAAAADt/wIAAAAAAAAAAADt/wMAAAAAAAAAAADt/wQAAQAAAAAAAADt/wUAAQAAAAAAAADt/wYAAAAAAAAAAADt/wcAAAAAAAAAAADt/wgAAAAAAAAAAADt/wkAAQAAAAAAAADt/woAAQAAAAAAAADt/wsAAAAAAAAAAADt/wwAAAAAAAAAAADt/w0AAAAAAAAAAADt/w4AAQAAAAAAAADt/w8AAAAAAAAAAADt/xAAAAAAAAAAAADt/xEAAQAAAAAAAADt/xIAAQAAAAAAAADt/xMAAAAAAAAAAADt/xQAAQAAAAAAAADt/xUAAAAAAAAAAADt/xYAAAAAAAAAAADt/xcAAQAAAAAAAADt/xgAAAAAAAAAAADt/xkAAAAAAAAAAADt/xoAAAAAAAAAAADu/+f/AAAAAAAAAADu/+j/AAAAAAAAAADu/+n/AQAAAAAAAADu/+r/AAAAAAAAAADu/+v/AQAAAAAAAADu/+z/AAAAAAAAAADu/+3/AAAAAAAAAADu/+7/AAAAAAAAAADu/+//AAAAAAAAAADu//D/AQAAAAAAAADu//H/AAAAAAAAAADu//L/AAAAAAAAAADu//P/AAAAAAAAAADu//T/AAAAAAAAAADu//X/AAAAAAAAAADu//b/AAAAAAAAAADu//f/AQAAAAAAAADu//j/AAAAAAAAAADu/wgAAAAAAAAAAADu/wkAAAAAAAAAAADu/woAAAAAAAAAAADu/wsAAAAAAAAAAADu/wwAAAAAAAAAAADu/w0AAQAAAAAAAADu/w4AAQAAAAAAAADu/w8AAQAAAAAAAADu/xAAAQAAAAAAAADu/xEAAAAAAAAAAADu/xIAAAAAAAAAAADu/xMAAQAAAAAAAADu/xQAAQAAAAAAAADu/xUAAAAAAAAAAADu/xYAAAAAAAAAAADu/xcAAAAAAAAAAADu/xgAAAAAAAAAAADu/xkAAAAAAAAAAADu/xoAAQAAAAAAAADv/+f/AAAAAAAAAADv/+j/AAAAAAAAAADv/+n/AAAAAAAAAADv/+r/AAAAAAAAAADv/+v/AQAAAAAAAADv/+z/AAAAAAAAAADv/+3/AAAAAAAAAADv/+7/AQAAAAAAAADv/+//AAAAAAAAAADv//D/AAAAAAAAAADv//H/AAAAAAAAAADv//L/AAAAAAAAAADv//P/AAAAAAAAAADv//T/AAAAAAAAAADv//X/AQAAAAAAAADv//b/AAAAAAAAAADv//f/AAAAAAAAAADv/wgAAQAAAAAAAADv/wkAAAAAAAAAAADv/woAAAAAAAAAAADv/wsAAAAAAAAAAADv/wwAAQAAAAAAAADv/w0AAAAAAAAAAADv/w4AAQAAAAAAAADv/w8AAAAAAAAAAADv/xAAAAAAAAAAAADv/xEAAQAAAAAAAADv/xIAAAAAAAAAAADv/xMAAAAAAAAAAADv/xQAAQAAAAAAAADv/xUAAAAAAAAAAADv/xYAAAAAAAAAAADv/xcAAAAAAAAAAADv/xgAAAAAAAAAAADv/xkAAAAAAAAAAADv/xoAAAAAAAAAAADw/+f/AAAAAAAAAADw/+j/AAAAAAAAAADw/+n/AAAAAAAAAADw/+r/AQAAAAAAAADw/+v/AQAAAAAAAADw/+z/AAAAAAAAAADw/+3/AAAAAAAAAADw/+7/AAAAAAAAAADw/+//AQAAAAAAAADw//D/AAAAAAAAAADw//H/AQAAAAAAAADw//L/AAAAAAAAAADw//P/AAAAAAAAAADw//T/AQAAAAAAAADw//X/AAAAAAAAAADw//b/AAAAAAAAAADw/wkAAAAAAAAAAADw/woAAAAAAAAAAADw/wsAAAAAAAAAAADw/wwAAAAAAAAAAADw/w0AAQAAAAAAAADw/w4AAAAAAAAAAADw/w8AAAAAAAAAAADw/xAAAAAAAAAAAADw/xEAAQAAAAAAAADw/xIAAAAAAAAAAADw/xMAAQAAAAAAAADw/xQAAAAAAAAAAADw/xUAAAAAAAAAAADw/xYAAAAAAAAAAADw/xcAAAAAAAAAAADw/xgAAQAAAAAAAADw/xkAAQAAAAAAAADw/xoAAAAAAAAAAADx/+f/AQAAAAAAAADx/+j/AAAAAAAAAADx/+n/AAAAAAAAAADx/+r/AAAAAAAAAADx/+v/AAAAAAAAAADx/+z/AQAAAAAAAADx/+3/AAAAAAAAAADx/+7/AQAAAAAAAADx/+//AAAAAAAAAADx//D/AAAAAAAAAADx//H/AAAAAAAAAADx//L/AAAAAAAAAADx//P/AAAAAAAAAADx//T/AQAAAAAAAADx//X/AAAAAAAAAADx/woAAAAAAAAAAADx/wsAAQAAAAAAAADx/wwAAQAAAAAAAADx/w0AAAAAAAAAAADx/w4AAQAAAAAAAADx/w8AAAAAAAAAAADx/xAAAAAAAAAAAADx/xEAAAAAAAAAAADx/xIAAAAAAAAAAADx/xMAAQAAAAAAAADx/xQAAAAAAAAAAADx/xUAAAAAAAAAAADx/xYAAAAAAAAAAADx/xcAAAAAAAAAAADx/xgAAAAAAAAAAADx/xkAAQAAAAAAAADx/xoAAAAAAAAAAADy/+f/AAAAAAAAAADy/+j/AAAAAAAAAADy/+n/AAAAAAAAAADy/+r/AQAAAAAAAADy/+v/AAAAAAAAAADy/+z/AQAAAAAAAADy/+3/AAAAAAAAAADy/+7/AQAAAAAAAADy/+//AAAAAAAAAADy//D/AQAAAAAAAADy//H/AAAAAAAAAADy//L/AAAAAAAAAADy//P/AAAAAAAAAADy//T/AAAAAAAAAADy/wsAAAAAAAAAAADy/wwAAAAAAAAAAADy/w0AAQAAAAAAAADy/w4AAAAAAAAAAADy/w8AAAAAAAAAAADy/xAAAAAAAAAAAADy/xEAAQAAAAAAAADy/xIAAQAAAAAAAADy/xMAAAAAAAAAAADy/xQAAQAAAAAAAADy/xUAAAAAAAAAAADy/xYAAAAAAAAAAADy/xcAAAAAAAAAAADy/xgAAAAAAAAAAADy/xkAAAAAAAAAAADy/xoAAAAAAAAAAADz/+f/AQAAAAAAAADz/+j/AQAAAAAAAADz/+n/AAAAAAAAAADz/+r/AQAAAAAAAADz/+v/AQAAAAAAAADz/+z/AAAAAAAAAADz/+3/AAAAAAAAAADz/+7/AAAAAAAAAADz/+//AAAAAAAAAADz//D/AQAAAAAAAADz//H/AAAAAAAAAADz//L/AAAAAAAAAADz//P/AQAAAAAAAADz/wwAAQAAAAAAAADz/w0AAQAAAAAAAADz/w4AAAAAAAAAAADz/w8AAAAAAAAAAADz/xAAAQAAAAAAAADz/xEAAQAAAAAAAADz/xIAAAAAAAAAAADz/xMAAAAAAAAAAADz/xQAAQAAAAAAAADz/xUAAAAAAAAAAADz/xYAAQAAAAAAAADz/xcAAAAAAAAAAADz/xgAAAAAAAAAAADz/xkAAAAAAAAAAADz/xoAAAAAAAAAAAD0/+f/AQAAAAAAAAD0/+j/AAAAAAAAAAD0/+n/AAAAAAAAAAD0/+r/AAAAAAAAAAD0/+v/AAAAAAAAAAD0/+z/AQAAAAAAAAD0/+3/AAAAAAAAAAD0/+7/AQAAAAAAAAD0/+//AAAAAAAAAAD0//D/AAAAAAAAAAD0//H/AAAAAAAAAAD0//L/AQAAAAAAAAD0/w0AAQAAAAAAAAD0/w4AAAAAAAAAAAD0/w8AAAAAAAAAAAD0/xAAAAAAAAAAAAD0/xEAAAAAAAAAAAD0/xIAAAAAAAAAAAD0/xMAAQAAAAAAAAD0/xQAAAAAAAAAAAD0/xUAAAAAAAAAAAD0/xYAAQAAAAAAAAD0/xcAAAAAAAAAAAD0/xgAAAAAAAAAAAD0/xkAAAAAAAAAAAD0/xoAAAAAAAAAAAD1/+f/AQAAAAAAAAD1/+j/AAAAAAAAAAD1/+n/AAAAAAAAAAD1/+r/AQAAAAAAAAD1/+v/AAAAAAAAAAD1/+z/AQAAAAAAAAD1/+3/AQAAAAAAAAD1/+7/AAAAAAAAAAD1/+//AAAAAAAAAAD1//D/AAAAAAAAAAD1//H/AAAAAAAAAAD1/w4AAAAAAAAAAAD1/w8AAQAAAAAAAAD1/xAAAAAAAAAAAAD1/xEAAAAAAAAAAAD1/xIAAAAAAAAAAAD1/xMAAAAAAAAAAAD1/xQAAQAAAAAAAAD1/xUAAAAAAAAAAAD1/xYAAAAAAAAAAAD1/xcAAAAAAAAAAAD1/xgAAAAAAAAAAAD1/xkAAAAAAAAAAAD1/xoAAAAAAAAAAAD2/+f/AAAAAAAAAAD2/+j/AAAAAAAAAAD2/+n/AQAAAAAAAAD2/+r/AAAAAAAAAAD2/+v/AQAAAAAAAAD2/+z/AQAAAAAAAAD2/+3/AAAAAAAAAAD2/+7/AAAAAAAAAAD2/+//AAAAAAAAAAD2//D/AAAAAAAAAAD2/w4AAAAAAAAAAAD2/w8AAAAAAAAAAAD2/xAAAAAAAAAAAAD2/xEAAAAAAAAAAAD2/xIAAQAAAAAAAAD2/xMAAAAAAAAAAAD2/xQAAAAAAAAAAAD2/xUAAAAAAAAAAAD2/xYAAAAAAAAAAAD2/xcAAAAAAAAAAAD2/xgAAQAAAAAAAAD2/xkAAAAAAAAAAAD2/xoAAAAAAAAAAAD3/+f/AAAAAAAAAAD3/+j/AQAAAAAAAAD3/+n/AAAAAAAAAAD3/+r/AAAAAAAAAAD3/+v/AQAAAAAAAAD3/+z/AAAAAAAAAAD3/+3/AAAAAAAAAAD3/+7/AQAAAAAAAAD3/+//AAAAAAAAAAD3//D/AAAAAAAAAAD3/w8AAAAAAAAAAAD3/xAAAAAAAAAAAAD3/xEAAAAAAAAAAAD3/xIAAAAAAAAAAAD3/xMAAAAAAAAAAAD3/xQAAQAAAAAAAAD3/xUAAAAAAAAAAAD3/xYAAAAAAAAAAAD3/xcAAAAAAAAAAAD3/xgAAAAAAAAAAAD3/xkAAAAAAAAAAAD3/xoAAQAAAAAAAAD4/+f/AAAAAAAAAAD4/+j/AAAAAAAAAAD4/+n/AAAAAAAAAAD4/+r/AAAAAAAAAAD4/+v/AAAAAAAAAAD4/+z/AAAAAAAAAAD4/+3/AAAAAAAAAAD4/+7/AAAAAAAAAAD4/+//AQAAAAAAAAD4//D/AAAAAAAAAAD4/w8AAAAAAAAAAAD4/xAAAAAAAAAAAAD4/xEAAAAAAAAAAAD4/xIAAAAAAAAAAAD4/xMAAAAAAAAAAAD4/xQAAAAAAAAAAAD4/xUAAQAAAAAAAAD4/xYAAAAAAAAAAAD4/xcAAAAAAAAAAAD4/xgAAAAAAAAAAAD4/xkAAAAAAAAAAAD4/xoAAAAAAAAAAAD5/+f/AAAAAAAAAAD5/+j/AAAAAAAAAAD5/+n/AAAAAAAAAAD5/+r/AAAAAAAAAAD5/+v/AAAAAAAAAAD5/+z/AQAAAAAAAAD5/+3/AAAAAAAAAAD5/+7/AAAAAAAAAAD5/+//AAAAAAAAAAD5//D/AAAAAAAAAAD5/w8AAAAAAAAAAAD5/xAAAAAAAAAAAAD5/xEAAAAAAAAAAAD5/xIAAAAAAAAAAAD5/xMAAAAAAAAAAAD5/xQAAAAAAAAAAAD5/xUAAQAAAAAAAAD5/xYAAAAAAAAAAAD5/xcAAQAAAAAAAAD5/xgAAQAAAAAAAAD5/xkAAAAAAAAAAAD5/xoAAQAAAAAAAAD6/+f/AQAAAAAAAAD6/+j/AAAAAAAAAAD6/+n/AAAAAAAAAAD6/+r/AAAAAAAAAAD6/+v/AAAAAAAAAAD6/+z/AAAAAAAAAAD6/+3/AAAAAAAAAAD6/+7/AAAAAAAAAAD6/+//AAAAAAAAAAD6//D/AAAAAAAAAAD6/xMAAAAAAAAAAAD6/xQAAAAAAAAAAAD6/xUAAAAAAAAAAAD6/xYAAQAAAAAAAAD6/xcAAAAAAAAAAAD6/xgAAAAAAAAAAAD6/xkAAQAAAAAAAAD6/xoAAAAAAAAAAAD7/+f/AAAAAAAAAAD7/+j/AAAAAAAAAAD7/+n/AAAAAAAAAAD7/+r/AAAAAAAAAAD7/+v/AQAAAAAAAAD7/+z/AAAAAAAAAAD7/+3/AQAAAAAAAAD7/+7/AAAAAAAAAAD7/+//AQAAAAAAAAD7//D/AQAAAAAAAAD7/xMAAAAAAAAAAAD7/xQAAQAAAAAAAAD7/xUAAAAAAAAAAAD7/xYAAQAAAAAAAAD7/xcAAAAAAAAAAAD7/xgAAQAAAAAAAAD7/xkAAAAAAAAAAAD7/xoAAAAAAAAAAAD8/+f/AQAAAAAAAAD8/+j/AQAAAAAAAAD8/+n/AQAAAAAAAAD8/+r/AQAAAAAAAAD8/+v/AAAAAAAAAAD8/+z/AAAAAAAAAAD8/+3/AAAAAAAAAAD8/+7/AAAAAAAAAAD8/+//AAAAAAAAAAD8//D/AAAAAAAAAAD8/xMAAQAAAAAAAAD8/xQAAAAAAAAAAAD8/xUAAAAAAAAAAAD8/xYAAAAAAAAAAAD8/xcAAQAAAAAAAAD8/xgAAAAAAAAAAAD8/xkAAAAAAAAAAAD8/xoAAAAAAAAAAAD9/+f/AQAAAAAAAAD9/+j/AQAAAAAAAAD9/+n/AAAAAAAAAAD9/+r/AAAAAAAAAAD9/+v/AQAAAAAAAAD9/+z/AQAAAAAAAAD9/+3/AAAAAAAAAAD9/+7/AAAAAAAAAAD9/+//AQAAAAAAAAD9//D/AAAAAAAAAAD9/xMAAAAAAAAAAAD9/xQAAAAAAAAAAAD9/xUAAAAAAAAAAAD9/xYAAQAAAAAAAAD9/xcAAAAAAAAAAAD9/xgAAQAAAAAAAAD9/xkAAQAAAAAAAAD9/xoAAQAAAAAAAAD+/+f/AQAAAAAAAAD+/+j/AAAAAAAAAAD+/+n/AAAAAAAAAAD+/+r/AAAAAAAAAAD+/+v/AAAAAAAAAAD+/+z/AAAAAAAAAAD+/+3/AAAAAAAAAAD+/+7/AAAAAAAAAAD+/+//AAAAAAAAAAD+//D/AAAAAAAAAAD+/xMAAAAAAAAAAAD+/xQAAAAAAAAAAAD+/xUAAAAAAAAAAAD+/xYAAAAAAAAAAAD+/xcAAAAAAAAAAAD+/xgAAQAAAAAAAAD+/xkAAAAAAAAAAAD+/xoAAAAAAAAAAAD//+f/AAAAAAAAAAD//+j/AQAAAAAAAAD//+n/AAAAAAAAAAD//+r/AAAAAAAAAAD//+v/AAAAAAAAAAD//+z/AAAAAAAAAAD//+3/AQAAAAAAAAD//+7/AAAAAAAAAAD//+//AAAAAAAAAAD///D/AQAAAAAAAAD//xMAAAAAAAAAAAD//xQAAAAAAAAAAAD//xUAAQAAAAAAAAD//xYAAAAAAAAAAAD//xcAAAAAAAAAAAD//xgAAAAAAAAAAAD//xkAAAAAAAAAAAD//xoAAAAAAAAAAAAAAOf/AAAAAAAAAAAAAOj/AQAAAAAAAAAAAOn/AAAAAAAAAAAAAOr/AAAAAAAAAAAAAOv/AAAAAAAAAAAAAOz/AAAAAAAAAAAAAO3/AAAAAAAAAAAAAO7/AAAAAAAAAAAAAO//AAAAAAAAAAAAAPD/AAAAAAAAAAAAABMAAQAAAAAAAAAAABQAAAAAAAAAAAAAABUAAQAAAAAAAAAAABYAAQAAAAAAAAAAABcAAQAAAAAAAAAAABgAAAAAAAAAAAAAABkAAQAAAAAAAAAAABoAAQAAAAAAAAABAOf/AAAAAAAAAAABAOj/AQAAAAAAAAABAOn/AQAAAAAAAAABAOr/AAAAAAAAAAABAOv/AAAAAAAAAAABAOz/AQAAAAAAAAABAO3/AQAAAAAAAAABAO7/AAAAAAAAAAABAO//AAAAAAAAAAABAPD/AAAAAAAAAAABABMAAQAAAAAAAAABABQAAAAAAAAAAAABABUAAAAAAAAAAAABABYAAAAAAAAAAAABABcAAAAAAAAAAAABABgAAAAAAAAAAAABABkAAQAAAAAAAAABABoAAQAAAAAAAAACAOf/AAAAAAAAAAACAOj/AAAAAAAAAAACAOn/AQAAAAAAAAACAOr/AQAAAAAAAAACAOv/AAAAAAAAAAACAOz/AAAAAAAAAAACAO3/AAAAAAAAAAACAO7/AAAAAAAAAAACAO//AQAAAAAAAAACAPD/AQAAAAAAAAACABMAAAAAAAAAAAACABQAAAAAAAAAAAACABUAAAAAAAAAAAACABYAAQAAAAAAAAACABcAAAAAAAAAAAACABgAAAAAAAAAAAACABkAAAAAAAAAAAACABoAAAAAAAAAAAADAOf/AAAAAAAAAAADAOj/AAAAAAAAAAADAOn/AQAAAAAAAAADAOr/AAAAAAAAAAADAOv/AQAAAAAAAAADAOz/AAAAAAAAAAADAO3/AAAAAAAAAAADAO7/AAAAAAAAAAADAO//AAAAAAAAAAADAPD/AAAAAAAAAAADABMAAQAAAAAAAAADABQAAQAAAAAAAAADABUAAAAAAAAAAAADABYAAAAAAAAAAAADABcAAAAAAAAAAAADABgAAAAAAAAAAAADABkAAAAAAAAAAAADABoAAAAAAAAAAAAEAOf/AQAAAAAAAAAEAOj/AAAAAAAAAAAEAOn/AAAAAAAAAAAEAOr/AQAAAAAAAAAEAOv/AAAAAAAAAAAEAOz/AQAAAAAAAAAEAO3/AAAAAAAAAAAEAO7/AAAAAAAAAAAEAO//AQAAAAAAAAAEAPD/AQAAAAAAAAAEABMAAQAAAAAAAAAEABQAAQAAAAAAAAAEABUAAAAAAAAAAAAEABYAAAAAAAAAAAAEABcAAAAAAAAAAAAEABgAAQAAAAAAAAAEABkAAAAAAAAAAAAEABoAAQAAAAAAAAAFAOf/AQAAAAAAAAAFAOj/AAAAAAAAAAAFAOn/AAAAAAAAAAAFAOr/AAAAAAAAAAAFAOv/AQAAAAAAAAAFAOz/AAAAAAAAAAAFAO3/AAAAAAAAAAAFAO7/AQAAAAAAAAAFAO//AAAAAAAAAAAFAPD/AAAAAAAAAAAFABMAAQAAAAAAAAAFABQAAAAAAAAAAAAFABUAAQAAAAAAAAAFABYAAQAAAAAAAAAFABcAAQAAAAAAAAAFABgAAAAAAAAAAAAFABkAAAAAAAAAAAAFABoAAAAAAAAAAAAGAOf/AAAAAAAAAAAGAOj/AAAAAAAAAAAGAOn/AQAAAAAAAAAGAOr/AAAAAAAAAAAGAOv/AAAAAAAAAAAGAOz/AAAAAAAAAAAGAO3/AAAAAAAAAAAGAO7/AQAAAAAAAAAGAO//AQAAAAAAAAAGAPD/AQAAAAAAAAAGAA8AAAAAAAAAAAAGABAAAQAAAAAAAAAGABEAAQAAAAAAAAAGABIAAAAAAAAAAAAGABMAAQAAAAAAAAAGABQAAAAAAAAAAAAGABUAAAAAAAAAAAAGABYAAQAAAAAAAAAGABcAAQAAAAAAAAAGABgAAAAAAAAAAAAGABkAAAAAAAAAAAAGABoAAQAAAAAAAAAHAOf/AQAAAAAAAAAHAOj/AAAAAAAAAAAHAOn/AQAAAAAAAAAHAOr/AQAAAAAAAAAHAOv/AAAAAAAAAAAHAOz/AQAAAAAAAAAHAO3/AAAAAAAAAAAHAO7/AQAAAAAAAAAHAO//AQAAAAAAAAAHAPD/AAAAAAAAAAAHAA8AAAAAAAAAAAAHABAAAAAAAAAAAAAHABEAAQAAAAAAAAAHABIAAAAAAAAAAAAHABMAAAAAAAAAAAAHABQAAQAAAAAAAAAHABUAAQAAAAAAAAAHABYAAAAAAAAAAAAHABcAAQAAAAAAAAAHABgAAAAAAAAAAAAHABkAAAAAAAAAAAAHABoAAAAAAAAAAAAIAOf/AQAAAAAAAAAIAOj/AAAAAAAAAAAIAOn/AAAAAAAAAAAIAOr/AQAAAAAAAAAIAOv/AAAAAAAAAAAIAOz/AQAAAAAAAAAIAO3/AAAAAAAAAAAIAO7/AQAAAAAAAAAIAO//AAAAAAAAAAAIAPD/AQAAAAAAAAAIAA8AAAAAAAAAAAAIABAAAAAAAAAAAAAIABEAAQAAAAAAAAAIABIAAAAAAAAAAAAIABMAAAAAAAAAAAAIABQAAAAAAAAAAAAIABUAAAAAAAAAAAAIABYAAAAAAAAAAAAIABcAAAAAAAAAAAAIABgAAQAAAAAAAAAIABkAAQAAAAAAAAAIABoAAAAAAAAAAAAJAOf/AAAAAAAAAAAJAOj/AQAAAAAAAAAJAOn/AQAAAAAAAAAJAOr/AAAAAAAAAAAJAOv/AAAAAAAAAAAJAOz/AQAAAAAAAAAJAO3/AAAAAAAAAAAJAO7/AAAAAAAAAAAJAO//AAAAAAAAAAAJAPD/AAAAAAAAAAAJAPH/AAAAAAAAAAAJAA4AAwAAAAAAAAAJAA8AAAAAAAAAAAAJABAAAAAAAAAAAAAJABEAAAAAAAAAAAAJABIAAAAAAAAAAAAJABMAAQAAAAAAAAAJABQAAAAAAAAAAAAJABUAAAAAAAAAAAAJABYAAAAAAAAAAAAJABcAAQAAAAAAAAAJABgAAQAAAAAAAAAJABkAAQAAAAAAAAAJABoAAAAAAAAAAAAKAOf/AAAAAAAAAAAKAOj/AAAAAAAAAAAKAOn/AQAAAAAAAAAKAOr/AAAAAAAAAAAKAOv/AAAAAAAAAAAKAOz/AQAAAAAAAAAKAO3/AAAAAAAAAAAKAO7/AAAAAAAAAAAKAO//AAAAAAAAAAAKAPD/AAAAAAAAAAAKAPH/AQAAAAAAAAAKAPL/AQAAAAAAAAAKAA0AAwAAAAAAAAAKAA4AAAAAAAAAAAAKAA8AAAAAAAAAAAAKABAAAQAAAAAAAAAKABEAAAAAAAAAAAAKABIAAAAAAAAAAAAKABMAAAAAAAAAAAAKABQAAAAAAAAAAAAKABUAAAAAAAAAAAAKABYAAQAAAAAAAAAKABcAAQAAAAAAAAAKABgAAAAAAAAAAAAKABkAAAAAAAAAAAAKABoAAAAAAAAAAAALAOf/AQAAAAAAAAALAOj/AAAAAAAAAAALAOn/AAAAAAAAAAALAOr/AAAAAAAAAAALAOv/AAAAAAAAAAALAOz/AAAAAAAAAAALAO3/AQAAAAAAAAALAO7/AAAAAAAAAAALAO//AQAAAAAAAAALAPD/AAAAAAAAAAALAPH/AAAAAAAAAAALAPL/AQAAAAAAAAALAPP/AAAAAAAAAAALAAwAAwAAAAAAAAALAA0AAAAAAAAAAAALAA4AAAAAAAAAAAALAA8AAQAAAAAAAAALABAAAAAAAAAAAAALABEAAAAAAAAAAAALABIAAAAAAAAAAAALABMAAAAAAAAAAAALABQAAQAAAAAAAAALABUAAQAAAAAAAAALABYAAAAAAAAAAAALABcAAAAAAAAAAAALABgAAAAAAAAAAAALABkAAQAAAAAAAAALABoAAQAAAAAAAAAMAOf/AAAAAAAAAAAMAOj/AQAAAAAAAAAMAOn/AAAAAAAAAAAMAOr/AQAAAAAAAAAMAOv/AQAAAAAAAAAMAOz/AQAAAAAAAAAMAO3/AAAAAAAAAAAMAO7/AAAAAAAAAAAMAO//AQAAAAAAAAAMAPD/AAAAAAAAAAAMAPH/AAAAAAAAAAAMAPL/AQAAAAAAAAAMAPP/AAAAAAAAAAAMAPT/AQAAAAAAAAAMAAsAAwAAAAAAAAAMAAwAAAAAAAAAAAAMAA0AAAAAAAAAAAAMAA4AAAAAAAAAAAAMAA8AAAAAAAAAAAAMABAAAAAAAAAAAAAMABEAAAAAAAAAAAAMABIAAQAAAAAAAAAMABMAAAAAAAAAAAAMABQAAQAAAAAAAAAMABUAAAAAAAAAAAAMABYAAAAAAAAAAAAMABcAAAAAAAAAAAAMABgAAQAAAAAAAAAMABkAAAAAAAAAAAAMABoAAQAAAAAAAAANAOf/AAAAAAAAAAANAOj/AAAAAAAAAAANAOn/AAAAAAAAAAANAOr/AQAAAAAAAAANAOv/AAAAAAAAAAANAOz/AAAAAAAAAAANAO3/AAAAAAAAAAANAO7/AAAAAAAAAAANAO//AQAAAAAAAAANAPD/AAAAAAAAAAANAPH/AAAAAAAAAAANAPL/AAAAAAAAAAANAPP/AAAAAAAAAAANAPT/AQAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAANAA4AAAAAAAAAAAANAA8AAAAAAAAAAAANABAAAAAAAAAAAAANABEAAAAAAAAAAAANABIAAQAAAAAAAAANABMAAAAAAAAAAAANABQAAAAAAAAAAAANABUAAAAAAAAAAAANABYAAAAAAAAAAAANABcAAAAAAAAAAAANABgAAAAAAAAAAAANABkAAAAAAAAAAAANABoAAQAAAAAAAAAOAOf/AQAAAAAAAAAOAOj/AAAAAAAAAAAOAOn/AQAAAAAAAAAOAOr/AQAAAAAAAAAOAOv/AAAAAAAAAAAOAOz/AAAAAAAAAAAOAO3/AAAAAAAAAAAOAO7/AAAAAAAAAAAOAO//AAAAAAAAAAAOAPD/AQAAAAAAAAAOAPH/AQAAAAAAAAAOAPL/AAAAAAAAAAAOAPP/AQAAAAAAAAAOAPT/AAAAAAAAAAAOAPX/AAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAOAA4AAAAAAAAAAAAOAA8AAAAAAAAAAAAOABAAAQAAAAAAAAAOABEAAQAAAAAAAAAOABIAAAAAAAAAAAAOABMAAQAAAAAAAAAOABQAAAAAAAAAAAAOABUAAAAAAAAAAAAOABYAAAAAAAAAAAAOABcAAAAAAAAAAAAOABgAAAAAAAAAAAAOABkAAAAAAAAAAAAOABoAAQAAAAAAAAAPAOf/AQAAAAAAAAAPAOj/AAAAAAAAAAAPAOn/AAAAAAAAAAAPAOr/AQAAAAAAAAAPAOv/AAAAAAAAAAAPAOz/AAAAAAAAAAAPAO3/AAAAAAAAAAAPAO7/AAAAAAAAAAAPAO//AQAAAAAAAAAPAPD/AQAAAAAAAAAPAPH/AAAAAAAAAAAPAPL/AQAAAAAAAAAPAPP/AAAAAAAAAAAPAPT/AAAAAAAAAAAPAPX/AAAAAAAAAAAPAPb/AQAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAQAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAPAA4AAQAAAAAAAAAPAA8AAQAAAAAAAAAPABAAAAAAAAAAAAAPABEAAAAAAAAAAAAPABIAAAAAAAAAAAAPABMAAQAAAAAAAAAPABQAAAAAAAAAAAAPABUAAQAAAAAAAAAPABYAAAAAAAAAAAAPABcAAAAAAAAAAAAPABgAAAAAAAAAAAAPABkAAQAAAAAAAAAPABoAAAAAAAAAAAAQAOf/AQAAAAAAAAAQAOj/AQAAAAAAAAAQAOn/AQAAAAAAAAAQAOr/AAAAAAAAAAAQAOv/AAAAAAAAAAAQAOz/AQAAAAAAAAAQAO3/AQAAAAAAAAAQAO7/AQAAAAAAAAAQAO//AAAAAAAAAAAQAPD/AQAAAAAAAAAQAPH/AAAAAAAAAAAQAPL/AAAAAAAAAAAQAPP/AAAAAAAAAAAQAPT/AAAAAAAAAAAQAPX/AAAAAAAAAAAQAPb/AQAAAAAAAAAQAPf/AAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAQAAAAAAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAAAAAAQAA4AAQAAAAAAAAAQAA8AAAAAAAAAAAAQABAAAQAAAAAAAAAQABEAAAAAAAAAAAAQABIAAAAAAAAAAAAQABMAAAAAAAAAAAAQABQAAAAAAAAAAAAQABUAAAAAAAAAAAAQABYAAAAAAAAAAAAQABcAAAAAAAAAAAAQABgAAQAAAAAAAAAQABkAAQAAAAAAAAAQABoAAAAAAAAAAAARAOf/AQAAAAAAAAARAOj/AQAAAAAAAAARAOn/AAAAAAAAAAARAOr/AQAAAAAAAAARAOv/AQAAAAAAAAARAOz/AAAAAAAAAAARAO3/AAAAAAAAAAARAO7/AAAAAAAAAAARAO//AAAAAAAAAAARAPD/AQAAAAAAAAARAPH/AQAAAAAAAAARAPL/AAAAAAAAAAARAPP/AAAAAAAAAAARAPT/AAAAAAAAAAARAPX/AAAAAAAAAAARAPb/AAAAAAAAAAARAPf/AQAAAAAAAAARAPj/AQAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAQAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAARAA0AAQAAAAAAAAARAA4AAAAAAAAAAAARAA8AAAAAAAAAAAARABAAAAAAAAAAAAARABEAAAAAAAAAAAARABIAAAAAAAAAAAARABMAAAAAAAAAAAARABQAAAAAAAAAAAARABUAAAAAAAAAAAARABYAAAAAAAAAAAARABcAAQAAAAAAAAARABgAAQAAAAAAAAARABkAAAAAAAAAAAARABoAAAAAAAAAAAASAOf/AAAAAAAAAAASAOj/AQAAAAAAAAASAOn/AQAAAAAAAAASAOr/AAAAAAAAAAASAOv/AQAAAAAAAAASAOz/AAAAAAAAAAASAO3/AQAAAAAAAAASAO7/AAAAAAAAAAASAO//AAAAAAAAAAASAPD/AAAAAAAAAAASAPH/AQAAAAAAAAASAPL/AAAAAAAAAAASAPP/AAAAAAAAAAASAPT/AQAAAAAAAAASAPX/AAAAAAAAAAASAPb/AAAAAAAAAAASAPf/AAAAAAAAAAASAPj/AQAAAAAAAAASAPn/AQAAAAAAAAASAPr/AAAAAAAAAAASAPv/AAAAAAAAAAASAPz/AQAAAAAAAAASAP3/AQAAAAAAAAASAP7/AQAAAAAAAAASAP//AAAAAAAAAAASAAAAAAAAAAAAAAASAAEAAAAAAAAAAAASAAIAAQAAAAAAAAASAAMAAQAAAAAAAAASAAQAAAAAAAAAAAASAAUAAAAAAAAAAAASAAYAAAAAAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAQAAAAAAAAASAAsAAAAAAAAAAAASAAwAAAAAAAAAAAASAA0AAQAAAAAAAAASAA4AAAAAAAAAAAASAA8AAQAAAAAAAAASABAAAQAAAAAAAAASABEAAAAAAAAAAAASABIAAAAAAAAAAAASABMAAAAAAAAAAAASABQAAQAAAAAAAAASABUAAAAAAAAAAAASABYAAAAAAAAAAAASABcAAQAAAAAAAAASABgAAAAAAAAAAAASABkAAAAAAAAAAAASABoAAQAAAAAAAAATAOf/AAAAAAAAAAATAOj/AAAAAAAAAAATAOn/AAAAAAAAAAATAOr/AQAAAAAAAAATAOv/AQAAAAAAAAATAOz/AAAAAAAAAAATAO3/AQAAAAAAAAATAO7/AQAAAAAAAAATAO//AQAAAAAAAAATAPD/AAAAAAAAAAATAPH/AQAAAAAAAAATAPL/AQAAAAAAAAATAPP/AAAAAAAAAAATAPT/AQAAAAAAAAATAPX/AAAAAAAAAAATAPb/AAAAAAAAAAATAPf/AQAAAAAAAAATAPj/AAAAAAAAAAATAPn/AAAAAAAAAAATAPr/AAAAAAAAAAATAPv/AQAAAAAAAAATAPz/AAAAAAAAAAATAP3/AAAAAAAAAAATAP7/AAAAAAAAAAATAP//AQAAAAAAAAATAAAAAAAAAAAAAAATAAEAAAAAAAAAAAATAAIAAQAAAAAAAAATAAMAAAAAAAAAAAATAAQAAAAAAAAAAAATAAUAAQAAAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAQAAAAAAAAATAAkAAAAAAAAAAAATAAoAAQAAAAAAAAATAAsAAAAAAAAAAAATAAwAAAAAAAAAAAATAA0AAQAAAAAAAAATAA4AAAAAAAAAAAATAA8AAQAAAAAAAAATABAAAAAAAAAAAAATABEAAAAAAAAAAAATABIAAQAAAAAAAAATABMAAQAAAAAAAAATABQAAAAAAAAAAAATABUAAQAAAAAAAAATABYAAAAAAAAAAAATABcAAAAAAAAAAAATABgAAQAAAAAAAAATABkAAAAAAAAAAAATABoAAAAAAAAAAAAUAOf/AAAAAAAAAAAUAOj/AAAAAAAAAAAUAOn/AAAAAAAAAAAUAOr/AAAAAAAAAAAUAOv/AQAAAAAAAAAUAOz/AAAAAAAAAAAUAO3/AAAAAAAAAAAUAO7/AQAAAAAAAAAUAO//AAAAAAAAAAAUAPD/AQAAAAAAAAAUAPH/AQAAAAAAAAAUAPL/AAAAAAAAAAAUAPP/AAAAAAAAAAAUAPT/AAAAAAAAAAAUAPX/AAAAAAAAAAAUAPb/AAAAAAAAAAAUAPf/AQAAAAAAAAAUAPj/AAAAAAAAAAAUAPn/AAAAAAAAAAAUAPr/AQAAAAAAAAAUAPv/AQAAAAAAAAAUAPz/AAAAAAAAAAAUAP3/AAAAAAAAAAAUAP7/AAAAAAAAAAAUAP//AAAAAAAAAAAUAAAAAAAAAAAAAAAUAAEAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAQAAAAAAAAAAAAUAAUAAAAAAAAAAAAUAAYAAAAAAAAAAAAUAAcAAAAAAAAAAAAUAAgAAAAAAAAAAAAUAAkAAAAAAAAAAAAUAAoAAAAAAAAAAAAUAAsAAAAAAAAAAAAUAAwAAQAAAAAAAAAUAA0AAQAAAAAAAAAUAA4AAAAAAAAAAAAUAA8AAAAAAAAAAAAUABAAAAAAAAAAAAAUABEAAAAAAAAAAAAUABIAAAAAAAAAAAAUABMAAAAAAAAAAAAUABQAAAAAAAAAAAAUABUAAQAAAAAAAAAUABYAAAAAAAAAAAAUABcAAAAAAAAAAAAUABgAAQAAAAAAAAAUABkAAAAAAAAAAAAUABoAAAAAAAAAAAAVAOf/AAAAAAAAAAAVAOj/AAAAAAAAAAAVAOn/AAAAAAAAAAAVAOr/AAAAAAAAAAAVAOv/AAAAAAAAAAAVAOz/AAAAAAAAAAAVAO3/AAAAAAAAAAAVAO7/AAAAAAAAAAAVAO//AAAAAAAAAAAVAPD/AAAAAAAAAAAVAPH/AAAAAAAAAAAVAPL/AQAAAAAAAAAVAPP/AAAAAAAAAAAVAPT/AAAAAAAAAAAVAPX/AAAAAAAAAAAVAPb/AAAAAAAAAAAVAPf/AAAAAAAAAAAVAPj/AAAAAAAAAAAVAPn/AAAAAAAAAAAVAPr/AAAAAAAAAAAVAPv/AAAAAAAAAAAVAPz/AQAAAAAAAAAVAP3/AAAAAAAAAAAVAP7/AQAAAAAAAAAVAP//AAAAAAAAAAAVAAAAAQAAAAAAAAAVAAEAAAAAAAAAAAAVAAIAAAAAAAAAAAAVAAMAAQAAAAAAAAAVAAQAAAAAAAAAAAAVAAUAAQAAAAAAAAAVAAYAAAAAAAAAAAAVAAcAAAAAAAAAAAAVAAgAAAAAAAAAAAAVAAkAAAAAAAAAAAAVAAoAAQAAAAAAAAAVAAsAAAAAAAAAAAAVAAwAAAAAAAAAAAAVAA0AAAAAAAAAAAAVAA4AAQAAAAAAAAAVAA8AAAAAAAAAAAAVABAAAQAAAAAAAAAVABEAAQAAAAAAAAAVABIAAQAAAAAAAAAVABMAAAAAAAAAAAAVABQAAAAAAAAAAAAVABUAAQAAAAAAAAAVABYAAAAAAAAAAAAVABcAAQAAAAAAAAAVABgAAQAAAAAAAAAVABkAAAAAAAAAAAAVABoAAAAAAAAAAAAWAOf/AAAAAAAAAAAWAOj/AAAAAAAAAAAWAOn/AQAAAAAAAAAWAOr/AQAAAAAAAAAWAOv/AAAAAAAAAAAWAOz/AAAAAAAAAAAWAO3/AAAAAAAAAAAWAO7/AAAAAAAAAAAWAO//AAAAAAAAAAAWAPD/AQAAAAAAAAAWAPH/AAAAAAAAAAAWAPL/AAAAAAAAAAAWAPP/AAAAAAAAAAAWAPT/AAAAAAAAAAAWAPX/AAAAAAAAAAAWAPb/AQAAAAAAAAAWAPf/AQAAAAAAAAAWAPj/AQAAAAAAAAAWAPn/AQAAAAAAAAAWAPr/AAAAAAAAAAAWAPv/AQAAAAAAAAAWAPz/AQAAAAAAAAAWAP3/AAAAAAAAAAAWAP7/AAAAAAAAAAAWAP//AAAAAAAAAAAWAAAAAAAAAAAAAAAWAAEAAQAAAAAAAAAWAAIAAAAAAAAAAAAWAAMAAAAAAAAAAAAWAAQAAQAAAAAAAAAWAAUAAQAAAAAAAAAWAAYAAAAAAAAAAAAWAAcAAQAAAAAAAAAWAAgAAAAAAAAAAAAWAAkAAAAAAAAAAAAWAAoAAQAAAAAAAAAWAAsAAQAAAAAAAAAWAAwAAQAAAAAAAAAWAA0AAAAAAAAAAAAWAA4AAAAAAAAAAAAWAA8AAAAAAAAAAAAWABAAAAAAAAAAAAAWABEAAAAAAAAAAAAWABIAAAAAAAAAAAAWABMAAAAAAAAAAAAWABQAAQAAAAAAAAAWABUAAAAAAAAAAAAWABYAAAAAAAAAAAAWABcAAAAAAAAAAAAWABgAAAAAAAAAAAAWABkAAQAAAAAAAAAWABoAAAAAAAAAAAAXAOf/AAAAAAAAAAAXAOj/AAAAAAAAAAAXAOn/AAAAAAAAAAAXAOr/AAAAAAAAAAAXAOv/AQAAAAAAAAAXAOz/AQAAAAAAAAAXAO3/AQAAAAAAAAAXAO7/AQAAAAAAAAAXAO//AAAAAAAAAAAXAPD/AAAAAAAAAAAXAPH/AAAAAAAAAAAXAPL/AAAAAAAAAAAXAPP/AQAAAAAAAAAXAPT/AAAAAAAAAAAXAPX/AAAAAAAAAAAXAPb/AAAAAAAAAAAXAPf/AQAAAAAAAAAXAPj/AQAAAAAAAAAXAPn/AQAAAAAAAAAXAPr/AAAAAAAAAAAXAPv/AAAAAAAAAAAXAPz/AQAAAAAAAAAXAP3/AAAAAAAAAAAXAP7/AAAAAAAAAAAXAP//AQAAAAAAAAAXAAAAAAAAAAAAAAAXAAEAAAAAAAAAAAAXAAIAAQAAAAAAAAAXAAMAAAAAAAAAAAAXAAQAAAAAAAAAAAAXAAUAAAAAAAAAAAAXAAYAAAAAAAAAAAAXAAcAAQAAAAAAAAAXAAgAAAAAAAAAAAAXAAkAAAAAAAAAAAAXAAoAAAAAAAAAAAAXAAsAAQAAAAAAAAAXAAwAAQAAAAAAAAAXAA0AAQAAAAAAAAAXAA4AAQAAAAAAAAAXAA8AAAAAAAAAAAAXABAAAAAAAAAAAAAXABEAAAAAAAAAAAAXABIAAAAAAAAAAAAXABMAAAAAAAAAAAAXABQAAAAAAAAAAAAXABUAAAAAAAAAAAAXABYAAAAAAAAAAAAXABcAAAAAAAAAAAAXABgAAAAAAAAAAAAXABkAAQAAAAAAAAAXABoAAQAAAAAAAAAYAOf/AAAAAAAAAAAYAOj/AAAAAAAAAAAYAOn/AQAAAAAAAAAYAOr/AAAAAAAAAAAYAOv/AAAAAAAAAAAYAOz/AQAAAAAAAAAYAO3/AAAAAAAAAAAYAO7/AAAAAAAAAAAYAO//AAAAAAAAAAAYAPD/AQAAAAAAAAAYAPH/AAAAAAAAAAAYAPL/AAAAAAAAAAAYAPP/AQAAAAAAAAAYAPT/AQAAAAAAAAAYAPX/AAAAAAAAAAAYAPb/AQAAAAAAAAAYAPf/AAAAAAAAAAAYAPj/AQAAAAAAAAAYAPn/AAAAAAAAAAAYAPr/AAAAAAAAAAAYAPv/AAAAAAAAAAAYAPz/AAAAAAAAAAAYAP3/AAAAAAAAAAAYAP7/AAAAAAAAAAAYAP//AAAAAAAAAAAYAAAAAQAAAAAAAAAYAAEAAQAAAAAAAAAYAAIAAAAAAAAAAAAYAAMAAAAAAAAAAAAYAAQAAQAAAAAAAAAYAAUAAQAAAAAAAAAYAAYAAAAAAAAAAAAYAAcAAAAAAAAAAAAYAAgAAQAAAAAAAAAYAAkAAAAAAAAAAAAYAAoAAQAAAAAAAAAYAAsAAAAAAAAAAAAYAAwAAAAAAAAAAAAYAA0AAQAAAAAAAAAYAA4AAQAAAAAAAAAYAA8AAAAAAAAAAAAYABAAAAAAAAAAAAAYABEAAAAAAAAAAAAYABIAAQAAAAAAAAAYABMAAAAAAAAAAAAYABQAAQAAAAAAAAAYABUAAAAAAAAAAAAYABYAAAAAAAAAAAAYABcAAQAAAAAAAAAYABgAAQAAAAAAAAAYABkAAAAAAAAAAAAYABoAAQAAAAAAAAAZAOf/AAAAAAAAAAAZAOj/AAAAAAAAAAAZAOn/AAAAAAAAAAAZAOr/AAAAAAAAAAAZAOv/AQAAAAAAAAAZAOz/AQAAAAAAAAAZAO3/AQAAAAAAAAAZAO7/AAAAAAAAAAAZAO//AAAAAAAAAAAZAPD/AAAAAAAAAAAZAPH/AQAAAAAAAAAZAPL/AAAAAAAAAAAZAPP/AAAAAAAAAAAZAPT/AAAAAAAAAAAZAPX/AAAAAAAAAAAZAPb/AAAAAAAAAAAZAPf/AQAAAAAAAAAZAPj/AAAAAAAAAAAZAPn/AAAAAAAAAAAZAPr/AAAAAAAAAAAZAPv/AAAAAAAAAAAZAPz/AQAAAAAAAAAZAP3/AAAAAAAAAAAZAP7/AQAAAAAAAAAZAP//AAAAAAAAAAAZAAAAAAAAAAAAAAAZAAEAAQAAAAAAAAAZAAIAAAAAAAAAAAAZAAMAAQAAAAAAAAAZAAQAAAAAAAAAAAAZAAUAAQAAAAAAAAAZAAYAAQAAAAAAAAAZAAcAAAAAAAAAAAAZAAgAAQAAAAAAAAAZAAkAAAAAAAAAAAAZAAoAAAAAAAAAAAAZAAsAAQAAAAAAAAAZAAwAAAAAAAAAAAAZAA0AAQAAAAAAAAAZAA4AAAAAAAAAAAAZAA8AAQAAAAAAAAAZABAAAQAAAAAAAAAZABEAAAAAAAAAAAAZABIAAQAAAAAAAAAZABMAAAAAAAAAAAAZABQAAQAAAAAAAAAZABUAAQAAAAAAAAAZABYAAAAAAAAAAAAZABcAAAAAAAAAAAAZABgAAAAAAAAAAAAZABkAAAAAAAAAAAAZABoAAAAAAAAAAAAaAOf/AAAAAAAAAAAaAOj/AAAAAAAAAAAaAOn/AAAAAAAAAAAaAOr/AQAAAAAAAAAaAOv/AAAAAAAAAAAaAOz/AAAAAAAAAAAaAO3/AAAAAAAAAAAaAO7/AQAAAAAAAAAaAO//AAAAAAAAAAAaAPD/AAAAAAAAAAAaAPH/AAAAAAAAAAAaAPL/AAAAAAAAAAAaAPP/AAAAAAAAAAAaAPT/AAAAAAAAAAAaAPX/AAAAAAAAAAAaAPb/AAAAAAAAAAAaAPf/AQAAAAAAAAAaAPj/AAAAAAAAAAAaAPn/AQAAAAAAAAAaAPr/AAAAAAAAAAAaAPv/AAAAAAAAAAAaAPz/AAAAAAAAAAAaAP3/AAAAAAAAAAAaAP7/AAAAAAAAAAAaAP//AAAAAAAAAAAaAAAAAAAAAAAAAAAaAAEAAAAAAAAAAAAaAAIAAAAAAAAAAAAaAAMAAAAAAAAAAAAaAAQAAAAAAAAAAAAaAAUAAAAAAAAAAAAaAAYAAQAAAAAAAAAaAAcAAAAAAAAAAAAaAAgAAAAAAAAAAAAaAAkAAAAAAAAAAAAaAAoAAQAAAAAAAAAaAAsAAAAAAAAAAAAaAAwAAQAAAAAAAAAaAA0AAQAAAAAAAAAaAA4AAQAAAAAAAAAaAA8AAAAAAAAAAAAaABAAAQAAAAAAAAAaABEAAAAAAAAAAAAaABIAAAAAAAAAAAAaABMAAAAAAAAAAAAaABQAAAAAAAAAAAAaABUAAAAAAAAAAAAaABYAAAAAAAAAAAAaABcAAQAAAAAAAAAaABgAAQAAAAAAAAAaABkAAQAAAAAAAAAaABoAAAAAAAAAAAAbAOf/AAAAAAAAAAAbAOj/AQAAAAAAAAAbAOn/AAAAAAAAAAAbAOr/AAAAAAAAAAAbAOv/AQAAAAAAAAAbAOz/AQAAAAAAAAAbAO3/AAAAAAAAAAAbAO7/AAAAAAAAAAAbAO//AAAAAAAAAAAbAPD/AQAAAAAAAAAbAPH/AAAAAAAAAAAbAPL/AAAAAAAAAAAbAPP/AQAAAAAAAAAbAPT/AAAAAAAAAAAbAPX/AQAAAAAAAAAbAPb/AAAAAAAAAAAbAPf/AAAAAAAAAAAbAPj/AAAAAAAAAAAbAPn/AAAAAAAAAAAbAPr/AAAAAAAAAAAbAPv/AAAAAAAAAAAbAPz/AAAAAAAAAAAbAP3/AQAAAAAAAAAbAP7/AAAAAAAAAAAbAP//AAAAAAAAAAAbAAAAAQAAAAAAAAAbAAEAAAAAAAAAAAAbAAIAAAAAAAAAAAAbAAMAAAAAAAAAAAAbAAQAAAAAAAAAAAAbAAUAAAAAAAAAAAAbAAYAAAAAAAAAAAAbAAcAAAAAAAAAAAAbAAgAAQAAAAAAAAAbAAkAAAAAAAAAAAAbAAoAAAAAAAAAAAAbAAsAAAAAAAAAAAAbAAwAAQAAAAAAAAAbAA0AAAAAAAAAAAAbAA4AAAAAAAAAAAAbAA8AAAAAAAAAAAAbABAAAQAAAAAAAAAbABEAAAAAAAAAAAAbABIAAAAAAAAAAAAbABMAAAAAAAAAAAAbABQAAAAAAAAAAAAbABUAAQAAAAAAAAAbABYAAAAAAAAAAAAbABcAAQAAAAAAAAAbABgAAAAAAAAAAAAbABkAAQAAAAAAAAAbABoAAAAAAAAAAAAcAOf/AAAAAAAAAAAcAOj/AQAAAAAAAAAcAOn/AAAAAAAAAAAcAOr/AAAAAAAAAAAcAOv/AAAAAAAAAAAcAOz/AAAAAAAAAAAcAO3/AAAAAAAAAAAcAO7/AAAAAAAAAAAcAO//AAAAAAAAAAAcAPD/AAAAAAAAAAAcAPH/AAAAAAAAAAAcAPL/AAAAAAAAAAAcAPP/AQAAAAAAAAAcAPT/AAAAAAAAAAAcAPX/AQAAAAAAAAAcAPb/AAAAAAAAAAAcAPf/AAAAAAAAAAAcAPj/AAAAAAAAAAAcAPn/AAAAAAAAAAAcAPr/AAAAAAAAAAAcAPv/AQAAAAAAAAAcAPz/AAAAAAAAAAAcAP3/AAAAAAAAAAAcAP7/AQAAAAAAAAAcAP//AAAAAAAAAAAcAAAAAAAAAAAAAAAcAAEAAAAAAAAAAAAcAAIAAAAAAAAAAAAcAAMAAAAAAAAAAAAcAAQAAAAAAAAAAAAcAAUAAAAAAAAAAAAcAAYAAAAAAAAAAAAcAAcAAAAAAAAAAAAcAAgAAQAAAAAAAAAcAAkAAAAAAAAAAAAcAAoAAQAAAAAAAAAcAAsAAQAAAAAAAAAcAAwAAAAAAAAAAAAcAA0AAQAAAAAAAAAcAA4AAQAAAAAAAAAcAA8AAAAAAAAAAAAcABAAAAAAAAAAAAAcABEAAAAAAAAAAAAcABIAAAAAAAAAAAAcABMAAQAAAAAAAAAcABQAAQAAAAAAAAAcABUAAQAAAAAAAAAcABYAAAAAAAAAAAAcABcAAAAAAAAAAAAcABgAAAAAAAAAAAAcABkAAQAAAAAAAAAcABoAAAAAAAAAAAAdAOf/AAAAAAAAAAAdAOj/AAAAAAAAAAAdAOn/AAAAAAAAAAAdAOr/AQAAAAAAAAAdAOv/AAAAAAAAAAAdAOz/AAAAAAAAAAAdAO3/AAAAAAAAAAAdAO7/AAAAAAAAAAAdAO//AAAAAAAAAAAdAPD/AAAAAAAAAAAdAPH/AAAAAAAAAAAdAPL/AAAAAAAAAAAdAPP/AQAAAAAAAAAdAPT/AAAAAAAAAAAdAPX/AAAAAAAAAAAdAPb/AAAAAAAAAAAdAPf/AQAAAAAAAAAdAPj/AAAAAAAAAAAdAPn/AAAAAAAAAAAdAPr/AAAAAAAAAAAdAPv/AAAAAAAAAAAdAPz/AQAAAAAAAAAdAP3/AAAAAAAAAAAdAP7/AAAAAAAAAAAdAP//AAAAAAAAAAAdAAAAAAAAAAAAAAAdAAEAAQAAAAAAAAAdAAIAAQAAAAAAAAAdAAMAAQAAAAAAAAAdAAQAAQAAAAAAAAAdAAUAAAAAAAAAAAAdAAYAAAAAAAAAAAAdAAcAAQAAAAAAAAAdAAgAAAAAAAAAAAAdAAkAAQAAAAAAAAAdAAoAAAAAAAAAAAAdAAsAAAAAAAAAAAAdAAwAAQAAAAAAAAAdAA0AAAAAAAAAAAAdAA4AAAAAAAAAAAAdAA8AAAAAAAAAAAAdABAAAQAAAAAAAAAdABEAAAAAAAAAAAAdABIAAAAAAAAAAAAdABMAAQAAAAAAAAAdABQAAAAAAAAAAAAdABUAAAAAAAAAAAAdABYAAAAAAAAAAAAdABcAAAAAAAAAAAAdABgAAQAAAAAAAAAdABkAAQAAAAAAAAAdABoAAAAAAAAAAAAeAOf/AQAAAAAAAAAeAOj/AAAAAAAAAAAeAOn/AAAAAAAAAAAeAOr/AAAAAAAAAAAeAOv/AAAAAAAAAAAeAOz/AQAAAAAAAAAeAO3/AAAAAAAAAAAeAO7/AAAAAAAAAAAeAO//AAAAAAAAAAAeAPD/AAAAAAAAAAAeAPH/AQAAAAAAAAAeAPL/AAAAAAAAAAAeAPP/AAAAAAAAAAAeAPT/AQAAAAAAAAAeAPX/AAAAAAAAAAAeAPb/AQAAAAAAAAAeAPf/AQAAAAAAAAAeAPj/AAAAAAAAAAAeAPn/AAAAAAAAAAAeAPr/AAAAAAAAAAAeAPv/AAAAAAAAAAAeAPz/AQAAAAAAAAAeAP3/AQAAAAAAAAAeAP7/AAAAAAAAAAAeAP//AAAAAAAAAAAeAAAAAAAAAAAAAAAeAAEAAAAAAAAAAAAeAAIAAAAAAAAAAAAeAAMAAAAAAAAAAAAeAAQAAAAAAAAAAAAeAAUAAAAAAAAAAAAeAAYAAAAAAAAAAAAeAAcAAQAAAAAAAAAeAAgAAQAAAAAAAAAeAAkAAAAAAAAAAAAeAAoAAQAAAAAAAAAeAAsAAAAAAAAAAAAeAAwAAQAAAAAAAAAeAA0AAAAAAAAAAAAeAA4AAAAAAAAAAAAeAA8AAAAAAAAAAAAeABAAAAAAAAAAAAAeABEAAQAAAAAAAAAeABIAAAAAAAAAAAAeABMAAAAAAAAAAAAeABQAAQAAAAAAAAAeABUAAAAAAAAAAAAeABYAAAAAAAAAAAAeABcAAAAAAAAAAAAeABgAAAAAAAAAAAAeABkAAAAAAAAAAAAeABoAAAAAAAAAAAAfAOf/AAAAAAAAAAAfAOj/AAAAAAAAAAAfAOn/AQAAAAAAAAAfAOr/AAAAAAAAAAAfAOv/AAAAAAAAAAAfAOz/AQAAAAAAAAAfAO3/AAAAAAAAAAAfAO7/AQAAAAAAAAAfAO//AQAAAAAAAAAfAPD/AAAAAAAAAAAfAPH/AQAAAAAAAAAfAPL/AAAAAAAAAAAfAPP/AAAAAAAAAAAfAPT/AQAAAAAAAAAfAPX/AAAAAAAAAAAfAPb/AQAAAAAAAAAfAPf/AAAAAAAAAAAfAPj/AAAAAAAAAAAfAPn/AAAAAAAAAAAfAPr/AAAAAAAAAAAfAPv/AQAAAAAAAAAfAPz/AQAAAAAAAAAfAP3/AQAAAAAAAAAfAP7/AAAAAAAAAAAfAP//AAAAAAAAAAAfAAAAAAAAAAAAAAAfAAEAAAAAAAAAAAAfAAIAAAAAAAAAAAAfAAMAAAAAAAAAAAAfAAQAAAAAAAAAAAAfAAUAAAAAAAAAAAAfAAYAAAAAAAAAAAAfAAcAAAAAAAAAAAAfAAgAAAAAAAAAAAAfAAkAAAAAAAAAAAAfAAoAAQAAAAAAAAAfAAsAAAAAAAAAAAAfAAwAAAAAAAAAAAAfAA0AAAAAAAAAAAAfAA4AAAAAAAAAAAAfAA8AAAAAAAAAAAAfABAAAQAAAAAAAAAfABEAAQAAAAAAAAAfABIAAAAAAAAAAAAfABMAAQAAAAAAAAAfABQAAAAAAAAAAAAfABUAAAAAAAAAAAAfABYAAAAAAAAAAAAfABcAAQAAAAAAAAAfABgAAAAAAAAAAAAfABkAAAAAAAAAAAAfABoAAAAAAAAAAAAgAOf/AQAAAAAAAAAgAOj/AQAAAAAAAAAgAOn/AAAAAAAAAAAgAOr/AAAAAAAAAAAgAOv/AAAAAAAAAAAgAOz/AQAAAAAAAAAgAO3/AAAAAAAAAAAgAO7/AAAAAAAAAAAgAO//AAAAAAAAAAAgAPD/AAAAAAAAAAAgAPH/AAAAAAAAAAAgAPL/AAAAAAAAAAAgAPP/AAAAAAAAAAAgAPT/AAAAAAAAAAAgAPX/AAAAAAAAAAAgAPb/AAAAAAAAAAAgAPf/AAAAAAAAAAAgAPj/AAAAAAAAAAAgAPn/AAAAAAAAAAAgAPr/AQAAAAAAAAAgAPv/AQAAAAAAAAAgAPz/AAAAAAAAAAAgAP3/AAAAAAAAAAAgAP7/AAAAAAAAAAAgAP//AQAAAAAAAAAgAAAAAQAAAAAAAAAgAAEAAAAAAAAAAAAgAAIAAQAAAAAAAAAgAAMAAAAAAAAAAAAgAAQAAAAAAAAAAAAgAAUAAAAAAAAAAAAgAAYAAQAAAAAAAAAgAAcAAQAAAAAAAAAgAAgAAQAAAAAAAAAgAAkAAAAAAAAAAAAgAAoAAAAAAAAAAAAgAAsAAAAAAAAAAAAgAAwAAAAAAAAAAAAgAA0AAAAAAAAAAAAgAA4AAAAAAAAAAAAgAA8AAQAAAAAAAAAgABAAAAAAAAAAAAAgABEAAAAAAAAAAAAgABIAAAAAAAAAAAAgABMAAAAAAAAAAAAgABQAAAAAAAAAAAAgABUAAAAAAAAAAAAgABYAAQAAAAAAAAAgABcAAAAAAAAAAAAgABgAAAAAAAAAAAAgABkAAAAAAAAAAAAgABoAAAAAAAAAAAA=")
+tile_set = ExtResource("6_7dkge")
 
 [node name="layerTebing" type="TileMapLayer" parent="." groups=["navigation_polygon_source_geometry_group"]]
-z_index = -1
 y_sort_enabled = true
-tile_set = SubResource("TileSet_qv57l")
+tile_map_data = PackedByteArray("AADt//j/CgAAAAAAAADt//n/CgAAAAAAAADt//r/CgAAAAAAAADt//v/CgAAAAAAAADt//z/CgAAAAAAAADt//3/CgAAAAAAAADt//7/CgAAAAAAAADt////CgAAAAAAAADt/wAACgAAAAAAAADt/wEACgAAAAAAAADt/wIACgAAAAAAAADt/wMACgAAAAAAAADt/wQACgAAAAAAAADt/wUACgAAAAAAAADt/wYACgAAAAAAAADt/wcACgAAAAAAAADt/wgACgAAAAAAAADu//f/CgAAAAAAAADu//j/CgAAAAAAAADu//n/CQAAAAAAAADu//r/CQAAAAAAAADu//v/CQAAAAAAAADu//z/CQAAAAAAAADu//3/CQAAAAAAAADu//7/CQAAAAAAAADu////CQAAAAAAAADu/wAACQAAAAAAAADu/wEACQAAAAAAAADu/wIACQAAAAAAAADu/wMACQAAAAAAAADu/wQACQAAAAAAAADu/wUACQAAAAAAAADu/wYACQAAAAAAAADu/wcACQAAAAAAAADu/wgACgAAAAAAAADu/wkACgAAAAAAAADv//b/CgAAAAAAAADv//f/CgAAAAAAAADv//j/CQAAAAAAAADv//n/CAAAAAAAAADv/wcACQAAAAAAAADv/wgACQAAAAAAAADv/wkACgAAAAAAAADv/woACgAAAAAAAADw//X/CgAAAAAAAADw//b/CgAAAAAAAADw//f/CQAAAAAAAADw//j/CAAAAAAAAADw/wgACQAAAAAAAADw/wkACQAAAAAAAADw/woACgAAAAAAAADw/wsACgAAAAAAAADx//T/CgAAAAAAAADx//X/CgAAAAAAAADx//b/CQAAAAAAAADx//f/CAAAAAAAAADx/wkACQAAAAAAAADx/woACQAAAAAAAADx/wsACgAAAAAAAADx/wwACgAAAAAAAADy//P/CgAAAAAAAADy//T/CgAAAAAAAADy//X/CQAAAAAAAADy//b/CAAAAAAAAADy/woACQAAAAAAAADy/wsACQAAAAAAAADy/wwACgAAAAAAAADy/w0ACgAAAAAAAADz//L/CgAAAAAAAADz//P/CgAAAAAAAADz//T/CQAAAAAAAADz//X/CAAAAAAAAADz/wsACQAAAAAAAADz/wwACQAAAAAAAADz/w0ACgAAAAAAAADz/w4ACgAAAAAAAAD0//H/CgAAAAAAAAD0//L/CgAAAAAAAAD0//P/CQAAAAAAAAD0//T/CAAAAAAAAAD0/wwACQAAAAAAAAD0/w0ACQAAAAAAAAD0/w4ACgAAAAAAAAD0/w8ACgAAAAAAAAD1//D/CgAAAAAAAAD1//H/CgAAAAAAAAD1//L/CQAAAAAAAAD1//P/CAAAAAAAAAD1/w0ACQAAAAAAAAD1/w4ACQAAAAAAAAD1/w8ACgAAAAAAAAD1/xAACgAAAAAAAAD2//D/CgAAAAAAAAD2//H/CQAAAAAAAAD2//L/CAAAAAAAAAD2/w4ACQAAAAAAAAD2/w8ACQAAAAAAAAD2/xAACgAAAAAAAAD3//D/CQAAAAAAAAD3//H/CAAAAAAAAAD3/w8ACQAAAAAAAAD3/xAACgAAAAAAAAD4//D/CQAAAAAAAAD4//H/CAAAAAAAAAD4/w8ACQAAAAAAAAD4/xAACgAAAAAAAAD5//D/CQAAAAAAAAD5//H/CAAAAAAAAAD5/w8ACQAAAAAAAAD5/xAACgAAAAAAAAD5/xEACgAAAAAAAAD5/xIACgAAAAAAAAD5/xMACgAAAAAAAAD5/xQACgAAAAAAAAD6//D/CQAAAAAAAAD6//H/CAAAAAAAAAD6/w8ACQAAAAAAAAD6/xAACQAAAAAAAAD6/xEACQAAAAAAAAD6/xIACQAAAAAAAAD6/xMACQAAAAAAAAD6/xQACgAAAAAAAAD7//D/CQAAAAAAAAD7//H/CAAAAAAAAAD7/xMACQAAAAAAAAD7/xQACgAAAAAAAAD8//D/CQAAAAAAAAD8//H/CAAAAAAAAAD8/xMACQAAAAAAAAD8/xQACgAAAAAAAAD9//D/CQAAAAAAAAD9//H/CAAAAAAAAAD9/xMACQAAAAAAAAD9/xQACgAAAAAAAAD+//D/CQAAAAAAAAD+//H/CAAAAAAAAAD+/xMACwAAAAAAAAD+/xQACgAAAAAAAAD///D/CQAAAAAAAAD///H/CAAAAAAAAAD//xMACwAAAAAAAAD//xQACgAAAAAAAAAAAPD/CQAAAAAAAAAAAPH/CAAAAAAAAAAAABMACwAAAAAAAAAAABQACgAAAAAAAAABAPD/CQAAAAAAAAABAPH/CAAAAAAAAAABABMACwAAAAAAAAABABQACgAAAAAAAAACAPD/CQAAAAAAAAACAPH/CAAAAAAAAAACABMACQAAAAAAAAACABQACgAAAAAAAAADAPD/CQAAAAAAAAADAPH/CAAAAAAAAAADABMACQAAAAAAAAADABQACgAAAAAAAAAEAPD/CQAAAAAAAAAEAPH/CAAAAAAAAAAEABMACQAAAAAAAAAEABQACgAAAAAAAAAFAPD/CQAAAAAAAAAFAPH/CAAAAAAAAAAFAA8ACQAAAAAAAAAFABAACQAAAAAAAAAFABEACQAAAAAAAAAFABIACQAAAAAAAAAFABMACQAAAAAAAAAFABQACgAAAAAAAAAGAPD/CQAAAAAAAAAGAPH/CAAAAAAAAAAGAA8ACQAAAAAAAAAGABAACgAAAAAAAAAGABEACgAAAAAAAAAGABIACgAAAAAAAAAGABMACgAAAAAAAAAGABQACgAAAAAAAAAHAPD/CQAAAAAAAAAHAPH/CAAAAAAAAAAHAA8ACQAAAAAAAAAHABAACgAAAAAAAAAIAPD/CQAAAAAAAAAIAPH/CAAAAAAAAAAIAA8ACQAAAAAAAAAIABAACgAAAAAAAAAJAPD/CQAAAAAAAAAJAPH/CAAAAAAAAAAJAA8ACQAAAAAAAAAJABAACgAAAAAAAAAKAPD/CgAAAAAAAAAKAPH/CQAAAAAAAAAKAPL/CAAAAAAAAAAKAA4ACQAAAAAAAAAKAA8ACQAAAAAAAAAKABAACgAAAAAAAAALAPD/CgAAAAAAAAALAPH/CgAAAAAAAAALAPL/CQAAAAAAAAALAPP/CAAAAAAAAAALAA0ACQAAAAAAAAALAA4ACQAAAAAAAAALAA8ACgAAAAAAAAALABAACgAAAAAAAAAMAPH/CgAAAAAAAAAMAPL/CgAAAAAAAAAMAPP/CQAAAAAAAAAMAPT/CAAAAAAAAAAMAAwACQAAAAAAAAAMAA0ACQAAAAAAAAAMAA4ACgAAAAAAAAAMAA8ACgAAAAAAAAANAPL/CgAAAAAAAAANAPP/CgAAAAAAAAANAPT/CQAAAAAAAAANAPX/CAAAAAAAAAANAAsACQAAAAAAAAANAAwACQAAAAAAAAANAA0ACgAAAAAAAAANAA4ACgAAAAAAAAAOAPP/CgAAAAAAAAAOAPT/CgAAAAAAAAAOAPX/CQAAAAAAAAAOAPb/CAAAAAAAAAAOAAoACQAAAAAAAAAOAAsACQAAAAAAAAAOAAwACgAAAAAAAAAOAA0ACgAAAAAAAAAPAPT/CgAAAAAAAAAPAPX/CgAAAAAAAAAPAPb/CQAAAAAAAAAPAPf/CAAAAAAAAAAPAAkACQAAAAAAAAAPAAoACQAAAAAAAAAPAAsACgAAAAAAAAAPAAwACgAAAAAAAAAQAPX/CgAAAAAAAAAQAPb/CgAAAAAAAAAQAPf/CQAAAAAAAAAQAPj/CAAAAAAAAAAQAAgACQAAAAAAAAAQAAkACQAAAAAAAAAQAAoACgAAAAAAAAAQAAsACgAAAAAAAAARAPb/CgAAAAAAAAARAPf/CgAAAAAAAAARAPj/CQAAAAAAAAARAPn/CAAAAAAAAAARAAcACQAAAAAAAAARAAgACQAAAAAAAAARAAkACgAAAAAAAAARAAoACgAAAAAAAAASAPf/CgAAAAAAAAASAPj/CgAAAAAAAAASAPn/CQAAAAAAAAASAPr/CQAAAAAAAAASAPv/CQAAAAAAAAASAPz/CQAAAAAAAAASAP3/CQAAAAAAAAASAP7/CQAAAAAAAAASAP//CQAAAAAAAAASAAAACQAAAAAAAAASAAEACQAAAAAAAAASAAIACQAAAAAAAAASAAMACQAAAAAAAAASAAQACQAAAAAAAAASAAUACQAAAAAAAAASAAYACQAAAAAAAAASAAcACQAAAAAAAAASAAgACgAAAAAAAAASAAkACgAAAAAAAAATAPj/CgAAAAAAAAATAPn/CgAAAAAAAAATAPr/CgAAAAAAAAATAPv/CgAAAAAAAAATAPz/CgAAAAAAAAATAP3/CgAAAAAAAAATAP7/CgAAAAAAAAATAP//CgAAAAAAAAATAAAACgAAAAAAAAATAAEACgAAAAAAAAATAAIACgAAAAAAAAATAAMACgAAAAAAAAATAAQACgAAAAAAAAATAAUACgAAAAAAAAATAAYACgAAAAAAAAATAAcACgAAAAAAAAATAAgACgAAAAAAAAA=")
+tile_set = ExtResource("6_7dkge")
 navigation_enabled = false
 
 [node name="layerTebing2" type="TileMapLayer" parent="." groups=["navigation_polygon_source_geometry_group"]]
-z_index = -1
 y_sort_enabled = true
 tile_set = SubResource("TileSet_581y1")
 navigation_enabled = false
 
-[node name="layerObyek" type="TileMapLayer" parent="." groups=["navigation_polygon_source_geometry_group"]]
+[node name="entitas" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="layerObyek" type="TileMapLayer" parent="entitas" groups=["navigation_polygon_source_geometry_group"]]
 y_sort_enabled = true
 tile_set = SubResource("TileSet_cxos8")
 navigation_enabled = false
+
+[node name="PortalVictory" parent="entitas" instance=ExtResource("25_portal")]
+y_sort_enabled = true
+position = Vector2(0, -131)
+mode_victory = true
+
+[node name="Shrine" parent="entitas" instance=ExtResource("23_shrine")]
+position = Vector2(-147, 7)
+
+[node name="AksaBoss" parent="entitas" instance=ExtResource("24_aksa")]
+position = Vector2(0, -36)
+
+[node name="baskara" parent="entitas" instance=ExtResource("20_kik4f")]
+position = Vector2(0, 248)
+
+[node name="DekorasiAuto" type="Node2D" parent="entitas"]
+y_sort_enabled = true
+
+[node name="OborKoloseum_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+position = Vector2(-48, 305)
+texture = ExtResource("27_l0u8o")
+offset = Vector2(0, -11)
+hframes = 8
+script = ExtResource("31_astrip")
+
+[node name="OborKoloseum_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+position = Vector2(48, 305)
+texture = ExtResource("27_l0u8o")
+offset = Vector2(0, -11)
+hframes = 8
+frame = 2
+script = ExtResource("31_astrip")
+
+[node name="OborKoloseum_3" type="Sprite2D" parent="entitas/DekorasiAuto"]
+position = Vector2(-116, -213)
+texture = ExtResource("27_l0u8o")
+offset = Vector2(0, -11)
+hframes = 8
+frame = 4
+script = ExtResource("31_astrip")
+
+[node name="OborKoloseum_4" type="Sprite2D" parent="entitas/DekorasiAuto"]
+position = Vector2(116, -213)
+texture = ExtResource("27_l0u8o")
+offset = Vector2(0, -11)
+hframes = 8
+frame = 6
+script = ExtResource("31_astrip")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_arena")
+
+[node name="bosBgm" type="Node" parent="."]
+script = ExtResource("21_0hny2")
+bgm = ExtResource("22_mrvrr")
+
+[node name="CuacaAmbient" type="Node2D" parent="."]
+script = ExtResource("30_l0u8o")
+mode_cuaca = 4
+jumlah_partikel = 14

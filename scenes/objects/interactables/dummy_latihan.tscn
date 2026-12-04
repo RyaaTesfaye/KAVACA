@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/interactables/dummy_latihan.gd" id="1_dummy"]
+[ext_resource type="Script" uid="uid://ciahxjs6n7um8" path="res://components/combat/hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Outdoor decoration/Scarecrows.png" id="3_scarecrow"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 6.0
+height = 12.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurt"]
+radius = 10.0
+height = 24.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_hit"]
+font_size = 9
+font_color = Color(1, 0.92, 0.48, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
+
+[node name="DummyLatihan" type="StaticBody2D"]
+y_sort_enabled = true
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_dummy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -12)
+texture = ExtResource("3_scarecrow")
+hframes = 5
+frame = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -12)
+shape = SubResource("CapsuleShape2D_hurt")
+
+[node name="PenandaTarget" type="Label" parent="."]
+visible = false
+offset_left = -28.0
+offset_top = -38.0
+offset_right = 28.0
+offset_bottom = -24.0
+text = "▼ PUKUL"
+label_settings = SubResource("LabelSettings_hit")
+horizontal_alignment = 1
+
+[node name="LabelStatus" type="Label" parent="."]
+visible = false
+offset_left = -24.0
+offset_top = -30.0
+offset_right = 24.0
+offset_bottom = -16.0
+text = "HIT!"
+label_settings = SubResource("LabelSettings_hit")
+horizontal_alignment = 1

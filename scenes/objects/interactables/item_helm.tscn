@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/interactables/item_helm.gd" id="1_ihelm"]
+[ext_resource type="Texture2D" uid="uid://brex0p52hmuwe" path="res://assets/sprites/ui/armor enable.png" id="2_armor"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_helm"]
+atlas = ExtResource("2_armor")
+region = Rect2(0, 0, 56, 56)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_helm"]
+radius = 14.0
+
+[node name="ItemHelm" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ihelm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+scale = Vector2(0.42, 0.42)
+texture = SubResource("AtlasTexture_helm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_helm")

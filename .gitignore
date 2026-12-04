@@ -4,11 +4,20 @@
 
 /exports/
 /builds/
+export_web/
 *.exe
 *.pck
 *.apk
 *.aab
 *.zip
 
+# AI assistant & temporary editor configs
+.antigravity/
+.agent/
+.cursor/
+.cursorrules
+.windsurfrules
+
 Thumbs.db
 .DS_Store
+export_presets.cfg

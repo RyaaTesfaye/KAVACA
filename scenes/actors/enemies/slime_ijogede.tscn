@@ -125,6 +125,7 @@ motion_mode = 1
 script = ExtResource("1_7f4fq")
 speed = 35.0
 max_hp = 5
+koin_drop = 10
 jarak_maks_kejar = 200.0
 kuat_knockback = 40.0
 akselerasi = 3.5
