@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://dfn7ceb5tuaqv"]
+[gd_scene format=3 uid="uid://dfn7ceb5tuaqv"]
 
 [ext_resource type="Texture2D" uid="uid://bj43wmblkvgfm" path="res://assets/sprites/characters/Player.png" id="1_63gmd"]
 [ext_resource type="Script" uid="uid://djhbc37wawq8y" path="res://scripts/controllers/player_controllers.gd" id="1_evu54"]
@@ -811,43 +811,42 @@ size = Vector2(25, 3)
 radius = 5.0
 height = 18.0
 
-[node name="baskara" type="CharacterBody2D" groups=["player"]]
+[node name="baskara" type="CharacterBody2D" unique_id=1877609846 groups=["player"]]
 y_sort_enabled = true
+position = Vector2(1, 0)
 collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_evu54")
 durasi_dash = 0.2
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=641150014]
 texture = ExtResource("1_63gmd")
 offset = Vector2(0, -8)
 hframes = 8
 vframes = 29
 frame = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1063856679]
 light_mask = 5
 visibility_layer = 2
 position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_evu54")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_hnx7c")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=394592413]
+libraries/ = SubResource("AnimationLibrary_hnx7c")
 
-[node name="DashTimer" type="Timer" parent="."]
+[node name="DashTimer" type="Timer" parent="." unique_id=343143954]
 one_shot = true
 
-[node name="TimerKebal" type="Timer" parent="."]
+[node name="TimerKebal" type="Timer" parent="." unique_id=1693545841]
 wait_time = 0.7
 one_shot = true
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1295255900]
 zoom = Vector2(2.75, 2.75)
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1694763355]
 light_mask = 0
 visibility_layer = 8
 collision_layer = 8
@@ -855,14 +854,14 @@ collision_mask = 0
 script = ExtResource("3_hnx7c")
 metadata/_custom_type_script = "uid://c47350rl5ktoi"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=116500376]
 light_mask = 0
 visibility_layer = 8
 position = Vector2(-1.5, 4.5)
 shape = SubResource("RectangleShape2D_0vfx5")
 disabled = true
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1656111792]
 light_mask = 16
 visibility_layer = 0
 collision_layer = 0
@@ -870,26 +869,26 @@ collision_mask = 16
 script = ExtResource("4_0vfx5")
 metadata/_custom_type_script = "uid://ciahxjs6n7um8"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1634138667]
 light_mask = 16
 visibility_layer = 0
 position = Vector2(-1, -9)
 shape = SubResource("CapsuleShape2D_oigyk")
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="StateMachine" type="Node" parent="." unique_id=707275339]
 script = ExtResource("3_20a5v")
 metadata/_custom_type_script = "uid://lqokrotn77fd"
 
-[node name="idle" type="Node" parent="StateMachine"]
+[node name="idle" type="Node" parent="StateMachine" unique_id=318134079]
 script = ExtResource("4_66m18")
 
-[node name="move" type="Node" parent="StateMachine"]
+[node name="move" type="Node" parent="StateMachine" unique_id=80428663]
 script = ExtResource("5_hnx7c")
 
-[node name="dash" type="Node" parent="StateMachine"]
+[node name="dash" type="Node" parent="StateMachine" unique_id=1504823317]
 script = ExtResource("6_0vfx5")
 
-[node name="attack" type="Node" parent="StateMachine"]
+[node name="attack" type="Node" parent="StateMachine" unique_id=1248245487]
 script = ExtResource("7_66m18")
 metadata/_custom_type_script = "uid://cotofxjlioyiw"
 
