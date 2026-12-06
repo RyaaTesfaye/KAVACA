@@ -1,6 +1,6 @@
 # Kavaca: Baskara's Legacy
 
-Game 2D top-down pixel art action RPG yang dikembangkan menggunakan **Godot Engine 4.4** (renderer `GL Compatibility`, GDScript 2.0) untuk proyek akhir mata kuliah **Game Intelligence (KTU1042)**.
+Game 2D top-down pixel art action RPG yang dikembangkan menggunakan **Godot Engine 4.4** (renderer `GL Compatibility`, GDScript 2.0) untuk proyek akhir mata kuliah **Game Intelligence dan Game Design and Development**.
 
 Pemain mengendalikan Baskara yang menelusuri lima wilayah untuk merebut kembali empat kepingan Zirah Kavaca (Helm, Zirah Dada, Zirah Kaki, dan Sepatu Kavaca) serta Liontin Mira dari pasukan Varkas. Progresi permainan terdiri dari tiga prolog (cerita dan latihan dasar), lima babak eksplorasi (*Rimba Aksa*, *Karang Bisu*, *Undakan Sunyi*, *Tepian Angin*, dan *Tahta Retak*), serta lima pertarungan boss.
 
