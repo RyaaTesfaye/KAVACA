@@ -1,23 +1,38 @@
-# Godot 4+ specific ignores
+# Godot 4.4 specific ignores
 .godot/
 /android/
+*.translation
 
+# Build & export artifacts
 /exports/
 /builds/
 export_web/
+export_presets.cfg
 *.exe
 *.pck
 *.apk
 *.aab
 *.zip
 
-# AI assistant & temporary editor configs
-.antigravity/
-.agent/
-.cursor/
-.cursorrules
-.windsurfrules
-
+# Temp, logs & OS files
+*.tmp
+*.log
+*.bak
+desktop.ini
 Thumbs.db
 .DS_Store
-export_presets.cfg
+
+# Local AI tool configs & skills
+.antigravity/
+.agent/
+.agents/
+skills-lock.json
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.claude/
+.codex/
+CLAUDE.md
+GEMINI.md
+AGENTS.md

@@ -3,6 +3,7 @@ extends CanvasLayer
 enum Mode { NONE, PAUSE, GAME_OVER, VICTORY }
 
 const SCENE_MAIN_MENU = "res://scenes/ui/menus/main_menu.tscn"
+const SFX_KLIK: AudioStream = preload("res://assets/audio/sfx/click.wav")
 
 @onready var label_notif: Label = $LabelNotif
 @onready var panel_gelap: ColorRect = $PanelGelap
@@ -30,12 +31,16 @@ func _ready() -> void:
 	GlobalSignal.tampilkan_pesan.connect(munculkan_notif)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if GameManager.sedang_sorot_altar:
+		return
 	if event.is_action_pressed("ui_cancel"):
 		if mode_aktif == Mode.NONE or mode_aktif == Mode.PAUSE:
 			toggle_menu_pause()
 			get_viewport().set_input_as_handled()
 
 func toggle_menu_pause() -> void:
+	if GameManager.sedang_sorot_altar:
+		return
 	if mode_aktif == Mode.GAME_OVER or mode_aktif == Mode.VICTORY:
 		return
 	if mode_aktif == Mode.PAUSE:
@@ -66,12 +71,14 @@ func buka_game_over() -> void:
 
 func buka_victory() -> void:
 	mode_aktif = Mode.VICTORY
+	var cfg: Dictionary = GameManager.ambil_konfig_boss()
+	var nama_b: String = str(cfg.get("nama_boss", "AKSA, THE WATCHER"))
 	if GameManager.sedang_replay:
-		label_judul.text = "REPLAY SELESAI: AKSA TUMBANG"
-		label_sub.text = "Pertarungan ulang melawan Aksa, The Watcher berhasil diselesaikan."
+		label_judul.text = "REPLAY SELESAI: %s TUMBANG" % nama_b
+		label_sub.text = "Pertarungan ulang melawan %s berhasil diselesaikan." % nama_b
 	else:
-		label_judul.text = "BABAK I SELESAI: HELM KAVACA PULIH"
-		label_sub.text = "Aksa, The Watcher tumbang!\nHelm Kavaca milik Darma kembali ke tangan Baskara."
+		label_judul.text = str(cfg.get("judul_victory", "BABAK SELESAI"))
+		label_sub.text = str(cfg.get("sub_victory", "%s berhasil ditumbangkan!" % nama_b))
 	label_judul.label_settings.font_color = UiStyle.WARNA_SELESAI
 	_set_teks_tombol(tombol_utama, "Kembali ke Prasasti Kavaca")
 	_set_teks_tombol(tombol_prasasti, "Lanjut Eksplorasi")
@@ -106,6 +113,7 @@ func munculkan_notif(teks: String) -> void:
 	tween_notif.tween_callback(func(): label_notif.visible = false)
 
 func _on_tombol_utama_pressed() -> void:
+	AudioManager.play_sfx(SFX_KLIK, 0.04, -3.0)
 	match mode_aktif:
 		Mode.PAUSE:
 			tutup_panel()
@@ -119,6 +127,7 @@ func _on_tombol_utama_pressed() -> void:
 			GameManager.respawn_player()
 
 func _on_tombol_prasasti_pressed() -> void:
+	AudioManager.play_sfx(SFX_KLIK, 0.04, -3.0)
 	if mode_aktif == Mode.VICTORY:
 		tutup_panel()
 		return
@@ -127,6 +136,7 @@ func _on_tombol_prasasti_pressed() -> void:
 	GameManager.buka_menu_prasasti()
 
 func _on_tombol_menu_pressed() -> void:
+	AudioManager.play_sfx(SFX_KLIK, 0.04, -3.0)
 	mode_aktif = Mode.NONE
 	panel_gelap.visible = false
 	GameManager.bersihkan_state_transisi()

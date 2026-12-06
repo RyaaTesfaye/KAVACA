@@ -1,13 +1,14 @@
 extends CanvasLayer
 
-signal toko_ditutup
-
 const TEX_IKON_TOOL: Texture2D = preload("res://assets/sprites/Icons/Outline/Tool_Icons_Outline.png")
 const TEX_IKON_RES: Texture2D = preload("res://assets/sprites/Icons/Outline/Resources_Icons_Outline.png")
 
 @export var harga_potion: int = 15
 @export var harga_batu_asah: int = 25
+@export var kenaikan_batu_asah: int = 20
 @export var harga_jimat_hp: int = 20
+@export var kenaikan_jimat_hp: int = 15
+@export var tambahan_hp_jimat: int = 25
 
 @export var ikon_potion: Texture2D = preload("res://assets/sprites/ui/potion kavaca.png")
 @export var ikon_batu_asah: Texture2D
@@ -15,7 +16,8 @@ const TEX_IKON_RES: Texture2D = preload("res://assets/sprites/Icons/Outline/Reso
 @export var tekstur_panel_custom: Texture2D
 @export var tekstur_tombol: Texture2D
 @export var tekstur_tombol_hover: Texture2D
-@export var sfx_beli: AudioStream
+@export var sfx_beli: AudioStream = preload("res://assets/audio/sfx/shop_buy.wav")
+@export var sfx_klik: AudioStream = preload("res://assets/audio/sfx/click.wav")
 
 @onready var latar_gelap: ColorRect = $LatarGelap
 @onready var panel_toko: PanelContainer = $LatarGelap/PanelToko
@@ -44,8 +46,14 @@ func _ready() -> void:
 	btn_hp.pressed.connect(_on_beli_hp)
 	btn_tutup.pressed.connect(tutup_toko)
 	GlobalSignal.koin_berubah.connect(_on_koin_berubah)
+	GlobalSignal.potion_berubah.connect(_on_koin_berubah)
+	GlobalSignal.stat_player_berubah.connect(_on_stat_berubah)
 
 func _on_koin_berubah(_jumlah: int) -> void:
+	if sedang_buka:
+		refresh_tampilan()
+
+func _on_stat_berubah() -> void:
 	if sedang_buka:
 		refresh_tampilan()
 
@@ -102,62 +110,97 @@ func buka_toko() -> void:
 func tutup_toko() -> void:
 	if not sedang_buka:
 		return
+	AudioManager.play_sfx(sfx_klik, 0.04, -3.0)
 	sedang_buka = false
 	latar_gelap.visible = false
 	GameManager.sedang_dialog = false
 	GameManager.kunci_input_sementara(0.18)
-	toko_ditutup.emit()
 
 func refresh_tampilan() -> void:
 	label_koin.text = "Koin: %d" % GameManager.koin
 	
-	info_1.text = "Ramuan Penyembuh (%d/%d)\nPulihkan +%d HP saat bertarung" % [GameManager.potion, GameManager.max_potion, GameManager.heal_potion]
+	info_1.text = "Ramuan Penyembuh (%d/%d)\nPulihkan +%d HP dengan tombol [Q]" % [GameManager.potion, GameManager.max_potion, GameManager.heal_potion]
 	if GameManager.potion >= GameManager.max_potion:
-		_set_teks_tombol(btn_potion, "Penuh")
-		_set_aktif_tombol(btn_potion, false)
+		_set_teks_tombol(btn_potion, "PENUH (%d/%d)" % [GameManager.potion, GameManager.max_potion])
+		_set_status_tombol(btn_potion, false, false)
 	else:
 		_set_teks_tombol(btn_potion, "%d Koin" % harga_potion)
-		_set_aktif_tombol(btn_potion, GameManager.koin >= harga_potion)
+		_set_status_tombol(btn_potion, true, GameManager.koin >= harga_potion)
 		
-	info_2.text = "Batu Asah Darma\nPermanen +1 Attack Damage"
-	if GameManager.upgrade_dibeli.get("batu_asah", false):
-		_set_teks_tombol(btn_damage, "Terbeli")
-		_set_aktif_tombol(btn_damage, false)
+	var lv_asah: int = GameManager.level_batu_asah
+	var maks_asah: int = GameManager.MAKS_LEVEL_BATU_ASAH
+	var harga_asah_kini: int = GameManager.ambil_harga_batu_asah(harga_batu_asah, kenaikan_batu_asah)
+	info_2.text = "Batu Asah Darma (Lv %d/%d)\nPermanen +1 Damage (Bonus: +%d)" % [lv_asah, maks_asah, GameManager.bonus_damage]
+	if lv_asah >= maks_asah:
+		_set_teks_tombol(btn_damage, "MAKS")
+		_set_status_tombol(btn_damage, false, false)
 	else:
-		_set_teks_tombol(btn_damage, "%d Koin" % harga_batu_asah)
-		_set_aktif_tombol(btn_damage, GameManager.koin >= harga_batu_asah)
+		_set_teks_tombol(btn_damage, "%d Koin" % harga_asah_kini)
+		_set_status_tombol(btn_damage, true, GameManager.koin >= harga_asah_kini)
 		
-	info_3.text = "Jimat Vitalitas\nPermanen +25 Max HP dan Pulih"
-	if GameManager.upgrade_dibeli.get("jimat_vitalitas", false):
-		_set_teks_tombol(btn_hp, "Terbeli")
-		_set_aktif_tombol(btn_hp, false)
+	var lv_jimat: int = GameManager.level_jimat
+	var maks_jimat: int = GameManager.MAKS_LEVEL_JIMAT
+	var harga_jimat_kini: int = GameManager.ambil_harga_jimat_hp(harga_jimat_hp, kenaikan_jimat_hp)
+	var total_bonus_hp: int = lv_jimat * tambahan_hp_jimat
+	info_3.text = "Jimat Vitalitas (Lv %d/%d)\nPermanen +%d Max HP & Pulih (Bonus: +%d)" % [lv_jimat, maks_jimat, tambahan_hp_jimat, total_bonus_hp]
+	if lv_jimat >= maks_jimat:
+		_set_teks_tombol(btn_hp, "MAKS")
+		_set_status_tombol(btn_hp, false, false)
 	else:
-		_set_teks_tombol(btn_hp, "%d Koin" % harga_jimat_hp)
-		_set_aktif_tombol(btn_hp, GameManager.koin >= harga_jimat_hp)
+		_set_teks_tombol(btn_hp, "%d Koin" % harga_jimat_kini)
+		_set_status_tombol(btn_hp, true, GameManager.koin >= harga_jimat_kini)
 
 func _set_teks_tombol(tombol: TextureButton, teks: String) -> void:
 	var lbl = tombol.get_node_or_null("Label") as Label
 	if lbl:
 		lbl.text = teks
 
-func _set_aktif_tombol(tombol: TextureButton, aktif: bool) -> void:
-	tombol.disabled = not aktif
-	tombol.modulate = Color.WHITE if aktif else Color(0.55, 0.55, 0.55, 0.85)
+func _set_status_tombol(tombol: TextureButton, bisa_diklik: bool, koin_cukup: bool) -> void:
+	tombol.disabled = not bisa_diklik
+	if not bisa_diklik:
+		tombol.modulate = Color(0.5, 0.5, 0.5, 0.82)
+	elif not koin_cukup:
+		tombol.modulate = Color(0.68, 0.6, 0.56, 0.9)
+	else:
+		tombol.modulate = Color.WHITE
 
 func _on_beli_potion() -> void:
+	if GameManager.potion >= GameManager.max_potion:
+		label_info.text = "Ki Dagang: Kantong ramuanmu sudah penuh (%d/%d), Mas!" % [GameManager.potion, GameManager.max_potion]
+		refresh_tampilan()
+		return
+	if GameManager.koin < harga_potion:
+		label_info.text = "Ki Dagang: Koinmu kurang untuk Ramuan (%d Koin), Mas." % harga_potion
+		return
 	if GameManager.beli_potion_toko(harga_potion):
 		AudioManager.play_sfx(sfx_beli)
-		label_info.text = "Berhasil membeli 1 Ramuan Penyembuh!"
+		label_info.text = "Ki Dagang: Mantap! Stok ramuan sekarang %d/%d." % [GameManager.potion, GameManager.max_potion]
 		refresh_tampilan()
 
 func _on_beli_damage() -> void:
-	if GameManager.beli_batu_asah(harga_batu_asah):
+	if GameManager.level_batu_asah >= GameManager.MAKS_LEVEL_BATU_ASAH:
+		label_info.text = "Ki Dagang: Bilah pedangmu sudah setajam maksimal (Lv %d/%d)!" % [GameManager.level_batu_asah, GameManager.MAKS_LEVEL_BATU_ASAH]
+		refresh_tampilan()
+		return
+	var harga_kini: int = GameManager.ambil_harga_batu_asah(harga_batu_asah, kenaikan_batu_asah)
+	if GameManager.koin < harga_kini:
+		label_info.text = "Ki Dagang: Koinmu belum cukup buat asah pedang (%d Koin), Mas." % harga_kini
+		return
+	if GameManager.beli_batu_asah(harga_kini):
 		AudioManager.play_sfx(sfx_beli)
-		label_info.text = "Pedang diasah! Damage serangan meningkat permanen (+1)."
+		label_info.text = "Ki Dagang: Pedang diasah ke Lv %d/%d! Damage permanen +%d." % [GameManager.level_batu_asah, GameManager.MAKS_LEVEL_BATU_ASAH, GameManager.bonus_damage]
 		refresh_tampilan()
 
 func _on_beli_hp() -> void:
-	if GameManager.beli_jimat_hp(harga_jimat_hp, 25):
+	if GameManager.level_jimat >= GameManager.MAKS_LEVEL_JIMAT:
+		label_info.text = "Ki Dagang: Daya Jimat Vitalitasmu sudah maksimal (Lv %d/%d)!" % [GameManager.level_jimat, GameManager.MAKS_LEVEL_JIMAT]
+		refresh_tampilan()
+		return
+	var harga_kini: int = GameManager.ambil_harga_jimat_hp(harga_jimat_hp, kenaikan_jimat_hp)
+	if GameManager.koin < harga_kini:
+		label_info.text = "Ki Dagang: Koinmu belum cukup buat Jimat Vitalitas (%d Koin), Mas." % harga_kini
+		return
+	if GameManager.beli_jimat_hp(harga_kini, tambahan_hp_jimat):
 		AudioManager.play_sfx(sfx_beli)
-		label_info.text = "Jimat aktif! Max HP bertambah permanen (+25)."
+		label_info.text = "Ki Dagang: Jimat naik ke Lv %d/%d! Max HP +%d dan langsung pulih." % [GameManager.level_jimat, GameManager.MAKS_LEVEL_JIMAT, tambahan_hp_jimat]
 		refresh_tampilan()

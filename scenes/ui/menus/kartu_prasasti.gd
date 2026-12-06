@@ -55,8 +55,8 @@ func atur_data(data: LevelData) -> void:
 			label_placeholder.text = "SELESAI"
 			ls_s.font_color = UiStyle.WARNA_SELESAI
 		elif terbuka_saat_ini:
-			label_placeholder.text = "[GAMBAR]"
-			ls_s.font_color = Color(0.76, 0.68, 0.52)
+			label_placeholder.text = data.kode_babak
+			ls_s.font_color = UiStyle.WARNA_TEKS_EMAS
 		else:
 			label_placeholder.text = "TERKUNCI"
 			ls_s.font_color = Color(0.48, 0.45, 0.42)

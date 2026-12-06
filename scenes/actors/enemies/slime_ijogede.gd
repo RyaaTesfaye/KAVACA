@@ -5,6 +5,8 @@ signal slime_mati
 
 @export var speed: float = 50.0
 @export var max_hp: int = 3
+@export var damage_kontak: int = 0
+@export var warna_dasar: Color = Color.WHITE
 @export var koin_drop: int = 6
 @export var radius_patroli: float = 100
 @export var jarak_maks_kejar : float = 300
@@ -13,10 +15,18 @@ signal slime_mati
 @export var akselerasi: float = 6.0      
 @export var radius_pisah: float = 32.0    
 @export var kekuatan_pisah: float = 150.0
-@export var sfx_hurt: AudioStream = preload("res://assets/audio/sfx/Slime Hurt.MP3")
+@export var sfx_hurt: AudioStream = preload("res://assets/audio/sfx/slime_hurt.wav")
+@export var sfx_koin: AudioStream = preload("res://assets/audio/sfx/item_pickup.wav")
+@export_enum("none", "melee", "gas", "bow", "mage") var tipe_serangan: String = "none"
+@export var jarak_serang: float = 0.0
+@export var cooldown_serang: float = 1.6
+@export var damage_serangan: int = 16
+@export var sprite_hadap_kiri: bool = false
 
 var arah_knockback: Vector2 = Vector2.ZERO
+var arah_hadap: Vector2 = Vector2.DOWN
 var tween_flash: Tween
+var sisa_cd_serang: float = 0.35
 
 var posisi_awal: Vector2
 var hp: int
@@ -31,8 +41,56 @@ var target : CharacterBody2D = null
 
 func _ready():
 	hp = max_hp
+	if sprite:
+		sprite.modulate = warna_dasar
+	if damage_kontak > 0 and has_node("Hitbox"):
+		$Hitbox.damage = damage_kontak
 	fsm.inisialisasi(self)
 	posisi_awal = global_position
+
+func _physics_process(delta: float) -> void:
+	if sisa_cd_serang > 0.0:
+		sisa_cd_serang = maxf(0.0, sisa_cd_serang - delta)
+
+func bisa_menyerang() -> bool:
+	if tipe_serangan == "none" or is_dead or jarak_serang <= 0.0:
+		return false
+	if target == null or not is_instance_valid(target):
+		return false
+	if sisa_cd_serang > 0.0:
+		return false
+	if fsm == null or not fsm.states.has("enemy_attack"):
+		return false
+	return global_position.distance_to(target.global_position) <= jarak_serang
+
+func perbarui_arah(arah: Vector2) -> void:
+	if arah.length_squared() < 0.01:
+		return
+	arah_hadap = arah.normalized()
+	if sprite and absf(arah_hadap.x) > 0.12:
+		if sprite_hadap_kiri:
+			sprite.flip_h = (arah_hadap.x > 0.0)
+		else:
+			sprite.flip_h = (arah_hadap.x < 0.0)
+
+func mainkan_anim(dasar: String, arah_opsional: Vector2 = Vector2.ZERO, paksa_ulang: bool = false) -> void:
+	if anim == null:
+		return
+	if arah_opsional.length_squared() > 0.01:
+		perbarui_arah(arah_opsional)
+	var sufiks: String = "_bawah"
+	if absf(arah_hadap.x) >= absf(arah_hadap.y):
+		sufiks = "_samping"
+	elif arah_hadap.y < 0.0:
+		sufiks = "_atas"
+	else:
+		sufiks = "_bawah"
+	var nama_arah: String = dasar + sufiks
+	var target_anim: String = nama_arah if anim.has_animation(nama_arah) else dasar
+	if not anim.has_animation(target_anim):
+		return
+	if paksa_ulang or anim.current_animation != target_anim or not anim.is_playing():
+		anim.play(target_anim)
 
 
 func _on_hurtbox_kena_hit(damage_masuk: int,posisi_penyerang : Vector2) -> void:
@@ -57,7 +115,7 @@ func _efek_hit_flash() -> void:
 		tween_flash.kill()
 	sprite.modulate = Color(8.0, 8.0, 8.0, 1.0)
 	tween_flash = create_tween()
-	tween_flash.tween_property(sprite, "modulate", Color.WHITE, 0.09)
+	tween_flash.tween_property(sprite, "modulate", warna_dasar, 0.09)
 
 func mati():
 	velocity = Vector2.ZERO
@@ -67,9 +125,12 @@ func mati():
 	$CollisionShape2D.set_deferred("disabled", true)
 	$Hurtbox/CollisionShape2D.set_deferred("disabled", true)
 	$Hitbox/CollisionShape2D.set_deferred("disabled", true)
+	if has_node("HitboxSerang/CollisionShape2D"):
+		get_node("HitboxSerang/CollisionShape2D").set_deferred("disabled", true)
 	
 	if koin_drop > 0 and not GameManager.sedang_replay:
 		GameManager.tambah_koin(koin_drop)
+		AudioManager.play_sfx(sfx_koin, 0.08, -8.0)
 		_munculkan_teks_koin()
 	slime_mati.emit()
 	

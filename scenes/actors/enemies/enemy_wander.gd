@@ -27,8 +27,5 @@ func update_physics(delta: float):
 	var arah_jalan = aktor.global_position.direction_to(titik_belok)
 	
 	aktor.velocity = arah_jalan * (aktor.speed * 0.5)
-	
-	if aktor.velocity.x != 0:
-		aktor.sprite.flip_h = (aktor.velocity.x < 0)
-	aktor.anim.play("move")
+	aktor.mainkan_anim("move", aktor.velocity)
 	aktor.move_and_slide()

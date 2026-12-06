@@ -8,7 +8,7 @@ const SCENE_MAIN_MENU = "res://scenes/ui/menus/main_menu.tscn"
 @export var tekstur_tombol: Texture2D
 @export var tekstur_tombol_hover: Texture2D
 @export var daftar_level_override: Array[LevelData] = []
-@export var sfx_klik: AudioStream
+@export var sfx_klik: AudioStream = preload("res://assets/audio/sfx/click.wav")
 
 @onready var latar_warna: ColorRect = $LatarWarna
 @onready var latar_gambar: TextureRect = $LatarGambar
@@ -138,7 +138,7 @@ func _pilih_level(data: LevelData, bunyikan_sfx: bool = true) -> void:
 		elif selesai:
 			simbol_detail.text = "%s (SELESAI)" % data.kode_babak
 		elif terbuka:
-			simbol_detail.text = "[SLOT GAMBAR: %s]" % data.kode_babak
+			simbol_detail.text = "%s\n%s" % [data.kode_babak, data.subjudul]
 		else:
 			simbol_detail.text = "TERKUNCI"
 			
@@ -182,6 +182,7 @@ func _update_tombol_dev() -> void:
 	_set_teks_tombol(btn_dev_buka, "[DEV] Buka: ON" if GameManager.debug_buka_semua_level else "[DEV] Buka: OFF")
 
 func _on_toggle_dev_buka() -> void:
+	AudioManager.play_sfx(sfx_klik, 0.04, -3.0)
 	GameManager.debug_buka_semua_level = not GameManager.debug_buka_semua_level
 	_update_tombol_dev()
 	_bangun_kartu_prasasti()
@@ -189,12 +190,14 @@ func _on_toggle_dev_buka() -> void:
 		_pilih_level(data_terpilih, false)
 
 func _on_reset_progres() -> void:
+	AudioManager.play_sfx(sfx_klik, 0.04, -3.0)
 	GameManager.reset_game_baru()
 	_bangun_kartu_prasasti()
 	_pilih_level_awal()
 	label_info_bawah.text = "Progres sesi berhasil direset ke awal."
 
 func _on_kembali_menu() -> void:
+	AudioManager.play_sfx(sfx_klik, 0.04, -3.0)
 	get_tree().change_scene_to_file(SCENE_MAIN_MENU)
 
 func _on_mainkan_ditekan() -> void:
@@ -203,4 +206,5 @@ func _on_mainkan_ditekan() -> void:
 	if not ResourceLoader.exists(data_terpilih.scene_path):
 		label_info_bawah.text = "Scene %s belum tersedia." % data_terpilih.judul_level
 		return
+	AudioManager.play_sfx(sfx_klik, 0.04, -3.0)
 	GameManager.mulai_level(data_terpilih.level_id)

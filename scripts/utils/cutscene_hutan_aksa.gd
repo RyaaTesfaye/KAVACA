@@ -38,7 +38,7 @@ func _susun_step_default() -> void:
 	var s2: CutsceneStep = CutsceneStep.new()
 	s2.tipe = CutsceneStep.TipeStep.DIALOG
 	s2.daftar_baris = [
-		DialogBaris.buat("player", "Hutan Aksa. Jadi di sekitar sini Helm milik Ayah disembunyikan...", "Baskara")
+		DialogBaris.buat("player", "Jadi ini Rimba Aksa... kabutnya tebal dan udaranya terasa berat. Langkah pertama buat merebut Helm Kavaca milik Ayah.", "Baskara")
 	]
 	
 	var s3: CutsceneStep = CutsceneStep.new()
@@ -49,7 +49,7 @@ func _susun_step_default() -> void:
 	var s4: CutsceneStep = CutsceneStep.new()
 	s4.tipe = CutsceneStep.TipeStep.DIALOG
 	s4.daftar_baris = [
-		DialogBaris.buat("npc_penebang", "Aduh, sial betul! Slime-slime itu makin galak saja, gimana mau ambil kayu buat jembatan?!", "Pak Jati")
+		DialogBaris.buat("npc_penebang", "Aduh, sial betul hari ini! Slime sama jamur peledak di timur pondok makin liar saja, gimana mau ambil kayu buat jembatan?!", "Pak Jati")
 	]
 	
 	var s5: CutsceneStep = CutsceneStep.new()
@@ -59,7 +59,7 @@ func _susun_step_default() -> void:
 	var s6: CutsceneStep = CutsceneStep.new()
 	s6.tipe = CutsceneStep.TipeStep.DIALOG
 	s6.daftar_baris = [
-		DialogBaris.buat("player", "Penebang kayu itu lagi kerepotan. Coba tanya dia dulu soal jalan ke kuil.", "Baskara")
+		DialogBaris.buat("player", "Penebang kayu itu sepertinya tahu medan hutan ini. Coba kutanya dia dulu soal jalan menuju kuil altar.", "Baskara")
 	]
 	
 	daftar_step = [s1, s2, s3, s4, s5, s6]

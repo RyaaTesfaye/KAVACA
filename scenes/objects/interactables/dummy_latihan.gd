@@ -4,7 +4,7 @@ extends StaticBody2D
 signal dummy_terpukul(total_pukulan: int)
 
 @export var tekstur_custom: Texture2D
-@export var sfx_pukul: AudioStream = preload("res://assets/audio/sfx/Slime Hurt.MP3")
+@export var sfx_pukul: AudioStream = preload("res://assets/audio/sfx/dummy_hit.wav")
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hurtbox: Hurtbox = $Hurtbox

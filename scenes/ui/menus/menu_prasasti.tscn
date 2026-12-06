@@ -38,12 +38,12 @@ outline_color = Color(0, 0, 0, 0.95)
 
 [sub_resource type="LabelSettings" id="LabelSettings_sub_det"]
 font = ExtResource("6_pixeloid")
-font_size = 18
+font_size = 15
 font_color = Color(0.68, 0.82, 0.9, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_desk"]
 font = ExtResource("6_pixeloid")
-font_size = 18
+font_size = 14
 font_color = Color(0.88, 0.88, 0.86, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_btn_utama"]
@@ -217,13 +217,13 @@ layout_mode = 2
 
 [node name="GambarDetail" type="TextureRect" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail/BingkaiGambar"]
 visible = false
+texture_filter = 1
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
 [node name="SimbolPlaceholder" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail/BingkaiGambar"]
 layout_mode = 2
-text = "[SLOT GAMBAR: PROLOG I]"
 label_settings = SubResource("LabelSettings_kode")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -243,6 +243,7 @@ autowrap_mode = 2
 layout_mode = 2
 text = "Runtuhnya Tanah Asal"
 label_settings = SubResource("LabelSettings_sub_det")
+autowrap_mode = 2
 
 [node name="LabelStatus" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
 layout_mode = 2
@@ -252,7 +253,6 @@ label_settings = SubResource("LabelSettings_kode")
 [node name="LabelDeskripsi" type="Label" parent="MarginUtama/VBoxUtama/IsiUtama/PanelDetail/VBoxDetail"]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Deskripsi prasasti."
 label_settings = SubResource("LabelSettings_desk")
 autowrap_mode = 2
 

@@ -3,6 +3,7 @@ extends StaticBody2D
 signal dinyalakan
 
 @export var teks_interaksi: String = "[E] Nyalakan Altar"
+@export var sfx_nyala: AudioStream = preload("res://assets/audio/sfx/aktivasi_shrine.wav")
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area_deteksi: Area2D = $AreaDeteksi
@@ -29,6 +30,7 @@ func nyalakan_altar() -> void:
 	sudah_nyala = true
 	label_interaksi.visible = false
 	anim.play("hidup")
+	AudioManager.play_sfx(sfx_nyala, 0.04, -2.0)
 	dinyalakan.emit()
 
 func _on_area_deteksi_body_entered(body: Node2D) -> void:

@@ -3,7 +3,7 @@ extends State
 
 func masuk():
 	aktor.velocity = Vector2.ZERO
-	aktor.anim.play("take_damage")
+	aktor.mainkan_anim("take_damage", -aktor.arah_knockback, true)
 	aktor.velocity = aktor.arah_knockback * aktor.kuat_knockback
 
 func update_physics(delta: float):

@@ -1,6 +1,6 @@
 extends StaticBody2D
 
-@export var sfx_aktif: AudioStream
+@export var sfx_aktif: AudioStream = preload("res://assets/audio/sfx/aktivasi_shrine.wav")
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area_deteksi: Area2D = $AreaDeteksi

@@ -6,7 +6,7 @@ const TEX_IKON_FOOD: Texture2D = preload("res://assets/sprites/Icons/Outline/Foo
 
 @export var bgm_reuni: AudioStream = preload("res://assets/audio/bgm/Sedih/Sedih Pilihan 1.mp3")
 @export var bgm_latihan: AudioStream = preload("res://assets/audio/bgm/cozy/Cozy Pilihan 2.mp3")
-@export var sfx_lempar_pedang: AudioStream = preload("res://assets/audio/sfx/Player Slash.MP3")
+@export var sfx_lempar_pedang: AudioStream = preload("res://assets/audio/sfx/player_slash.wav")
 
 @onready var baskara = $entitas/baskara
 @onready var npc_darma: NpcDasar = $entitas/npc_darma
@@ -74,8 +74,8 @@ func _process(delta: float) -> void:
 func _jalankan_kedatangan() -> void:
 	await get_tree().create_timer(0.65).timeout
 	var baris_masuk: Array[DialogBaris] = [
-		DialogBaris.buat("player", "Sepi sekali... rumah-rumah ini masih sama seperti malam itu.", "Baskara"),
-		DialogBaris.buat("player", "Ada batu nisan di dekat kebun lama... itu pasti Ibu.", "Baskara")
+		DialogBaris.buat("player", "Sunyi sekali... bau abu dan kayu hangus seolah masih menempel di udara sejak sepuluh tahun lalu.", "Baskara"),
+		DialogBaris.buat("player", "Ada batu nisan kecil di pinggir kebun lama... itu pasti pusara Ibu. Aku harus mampir sebentar.", "Baskara")
 	]
 	DialogManager.mulai_dialog(baris_masuk, baskara)
 	await DialogManager.dialog_selesai
@@ -107,18 +107,18 @@ func _susun_cutscene_reuni() -> void:
 	var s2: CutsceneStep = CutsceneStep.new()
 	s2.tipe = CutsceneStep.TipeStep.DIALOG
 	s2.daftar_baris = [
-		DialogBaris.buat("player", "Tunggu... yang berdiri di teras itu... Ayah?!", "Baskara"),
-		DialogBaris.buat("npc_darma", "...Baskara? Jadi benar kamu yang jalan dari gerbang tadi.", "Darma"),
-		DialogBaris.buat("player", "Ayah masih hidup?! Sepuluh tahun ini aku kira Ayah sudah...", "Baskara"),
-		DialogBaris.buat("npc_darma", "Warga dusun sebelah nemuin aku di bawah reruntuhan. Kritis berbulan-bulan. Pas sadar, bahu sama kaki kananku sudah mati sebelah.", "Darma"),
-		DialogBaris.buat("player", "Tapi kenapa Ayah nggak pernah nyari aku?!", "Baskara"),
-		DialogBaris.buat("npc_darma", "Mata-mata Varkas bolak-balik mengawasi desa ini bertahun-tahun, Ra. Kalau aku nekat nyari kamu, sama saja aku nuntun mereka ke tempatmu.", "Darma"),
-		DialogBaris.buat("player", "...Aku juga nggak berani pulang. Aku cuma pegang pesan Ibu buat lari. Sampai tadi pagi... orang-orang Varkas nemuin aku.", "Baskara"),
-		DialogBaris.buat("player", "Kalung Ibu direbut, Yah. Katanya kalung itu bereaksi gara-gara Varkas mulai memaksa segel zirah Ayah.", "Baskara"),
-		DialogBaris.buat("npc_darma", "Sial... akhirnya dia nekat juga. Dulu Varkas memecah Zirah Kavaca jadi empat (Helm, Chest Armor, Leg Armor, dan Boots), lalu dititipkan ke empat penjaganya.", "Darma"),
-		DialogBaris.buat("npc_darma", "Zirah itu nggak bakal mau tunduk penuh tanpa Liontin Ibumu. Kalau sekarang Liontinnya di tangan dia, dia bakal segera narik balik keempat bagian itu.", "Darma"),
-		DialogBaris.buat("player", "Berarti aku harus rebut dulu keempat bagiannya sebelum Varkas sempat menyatukannya.", "Baskara"),
-		DialogBaris.buat("npc_darma", "Dengan tangan kosong begitu? Mati konyol kamu. Nih, pegang pedang tua Ayah, kita lihat dulu apa tubuhmu masih bisa diajari bertarung.", "Darma")
+		DialogBaris.buat("player", "Tunggu... sosok yang berdiri di teras rumah lama itu... Ayah?!", "Baskara"),
+		DialogBaris.buat("npc_darma", "...Baskara? Langkahmu sudah jauh lebih mantap. Jadi benar kamu yang datang dari gerbang tadi.", "Darma"),
+		DialogBaris.buat("player", "Ayah masih hidup?! Sepuluh tahun ini aku kira malam itu Ayah sudah...", "Baskara"),
+		DialogBaris.buat("npc_darma", "Warga dusun sebelah menarikku keluar dari reruntuhan sebelum atapnya runtuh penuh. Berbulan-bulan aku terkapar. Begitu bangun, bahu dan kaki kananku sudah mati sebelah.", "Darma"),
+		DialogBaris.buat("player", "Tapi kenapa Ayah nggak pernah sekali pun mencariku?!", "Baskara"),
+		DialogBaris.buat("npc_darma", "Mata-mata Varkas mengintai bukit ini bertahun-tahun, Ra. Kalau aku nekat melacak tempatmu, sama saja aku mengantar pedang mereka ke lehermu.", "Darma"),
+		DialogBaris.buat("player", "...Aku juga nggak berani pulang, Yah. Aku cuma pegang pesan terakhir Ibu. Sampai tadi pagi, pasukan Varkas menemukanku.", "Baskara"),
+		DialogBaris.buat("player", "Kalung Ibu direbut, Yah. Kata mereka kalung itu bereaksi gara-gara Varkas memaksa segel zirah Ayah.", "Baskara"),
+		DialogBaris.buat("npc_darma", "Sial... akhirnya dia kehabisan sabar juga. Malam itu Varkas memecah Zirah Kavaca jadi empat bagian: Helm, Zirah Dada, Zirah Kaki, dan Sepatu, lalu menitipkannya ke empat penjaganya.", "Darma"),
+		DialogBaris.buat("npc_darma", "Tanpa Liontin Ibumu, keempat bagian itu nggak akan tunduk penuh. Sekarang liontinnya sudah di tangannya, tinggal tunggu waktu sampai dia menarik semuanya pulang.", "Darma"),
+		DialogBaris.buat("player", "Kalau begitu aku yang harus merebut keempat bagian itu lebih dulu, sebelum Varkas sempat menyatukannya.", "Baskara"),
+		DialogBaris.buat("npc_darma", "Dengan tangan kosong dan napas berantakan begitu? Mati konyol kamu. Tangkap pedang tua Ayah ini. Selama kakiku masih bisa berdiri, biar aku sendiri yang melatihmu bertarung.", "Darma")
 	]
 	
 	cutscene_reuni.daftar_step = [s1, s2]
@@ -126,7 +126,6 @@ func _susun_cutscene_reuni() -> void:
 func _jalankan_reuni() -> void:
 	cutscene_reuni.mulai_cutscene()
 	await cutscene_reuni.cutscene_berakhir
-	# Darma melempar pedang tua ke Baskara!
 	if npc_darma and baskara:
 		AudioManager.play_sfx(sfx_lempar_pedang, 0.06)
 		EfekIkonTerbang.lempar_ikon(
@@ -226,7 +225,6 @@ func _mulai_tahap_3_potion() -> void:
 	DialogManager.mulai_dialog(baris, npc_darma)
 	await DialogManager.dialog_selesai
 	
-	# Darma melempar botol ramuan ke Baskara!
 	if npc_darma and baskara:
 		EfekIkonTerbang.lempar_ikon(
 			self,
@@ -271,10 +269,10 @@ func _selesaikan_latihan() -> void:
 		baskara.set_mode_kontrol(PlayerScript.ModeKontrol.NORMAL)
 		
 	var baris: Array[DialogBaris] = [
-		DialogBaris.buat("npc_darma", "Cukup. Ayah nggak punya banyak lagi yang bisa diajarkan.", "Darma"),
-		DialogBaris.buat("npc_darma", "Kabar terakhir yang kudapat, Helm Kavaca disimpan di Hutan Aksa sebelah timur. Penjaganya dikenal warga sebagai Aksa.", "Darma"),
-		DialogBaris.buat("player", "Hutan Aksa... aku berangkat sekarang, Yah. Aku ambil balik zirah Ayah sama kalung Ibu.", "Baskara"),
-		DialogBaris.buat("npc_darma", "Jangan cuma mikir menang, Ra. Pulang hidup-hidup. Itu saja.", "Darma")
+		DialogBaris.buat("npc_darma", "Cukup. Tanganmu sudah mulai ingat caranya bertahan. Ayah nggak punya banyak lagi yang bisa diajarkan dari halaman ini.", "Darma"),
+		DialogBaris.buat("npc_darma", "Kabar terakhir yang kudapat, Helm Kavaca disembunyikan di Rimba Aksa sebelah timur. Penjaganya dikenal warga sebagai Aksa, sang pengintai di balik kabut.", "Darma"),
+		DialogBaris.buat("player", "Rimba Aksa... aku berangkat sekarang, Yah. Aku janji bawa pulang zirah Ayah dan kalung Ibu.", "Baskara"),
+		DialogBaris.buat("npc_darma", "Jangan cuma mikir menang atau balas dendam, Ra. Pulang hidup-hidup ke rumah ini. Itu sumpah yang Ayah pegang darimu.", "Darma")
 	]
 	DialogManager.mulai_dialog(baris, npc_darma)
 	await DialogManager.dialog_selesai

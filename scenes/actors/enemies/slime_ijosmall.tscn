@@ -210,7 +210,7 @@ script = ExtResource("10_rxidm")
 metadata/_custom_type_script = "uid://cotofxjlioyiw"
 
 [node name="navagent" type="NavigationAgent2D" parent="."]
-debug_enabled = true
+debug_enabled = false
 
 [node name="TimerRute" type="Timer" parent="."]
 

@@ -166,7 +166,6 @@ color = Color(0.96, 0.82, 0.44, 1)
 
 [node name="LabelObjektif" type="Label" parent="MarginContainer/KiriAtas/MarginObjektif/PanelObjektif/HBoxObjektif"]
 layout_mode = 2
-text = "Lari ke gerbang timur"
 label_settings = SubResource("LabelSettings_objektif")
 
 [node name="KananAtas" type="HBoxContainer" parent="MarginContainer"]
@@ -181,7 +180,7 @@ texture = ExtResource("5_ct28o")
 
 [node name="KoinLabel" type="Label" parent="MarginContainer/KananAtas"]
 layout_mode = 2
-text = "120"
+text = "0"
 label_settings = SubResource("LabelSettings_m7evv")
 
 [node name="Control" type="Control" parent="MarginContainer/KananAtas"]
@@ -288,6 +287,53 @@ texture_disabled = SubResource("AtlasTexture_ncqqj")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="OverlayCdChest" type="ColorRect" parent="MarginContainer/TengahBawah/SlotChest"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.08, 0.72)
+
+[node name="LabelCdChest" type="Label" parent="MarginContainer/TengahBawah/SlotChest"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_cd_helm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BingkaiAktifChest" type="ReferenceRect" parent="MarginContainer/TengahBawah/SlotChest"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+border_color = Color(1, 0.82, 0.34, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="LabelTombolChest" type="Label" parent="MarginContainer/TengahBawah/SlotChest"]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 24.0
+offset_bottom = 26.0
+text = "2"
+label_settings = SubResource("LabelSettings_key_helm")
+
 [node name="SlotLegs" type="TextureButton" parent="MarginContainer/TengahBawah"]
 custom_minimum_size = Vector2(85, 85)
 layout_mode = 2
@@ -297,6 +343,53 @@ texture_disabled = SubResource("AtlasTexture_211po")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="OverlayCdLegs" type="ColorRect" parent="MarginContainer/TengahBawah/SlotLegs"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.08, 0.72)
+
+[node name="LabelCdLegs" type="Label" parent="MarginContainer/TengahBawah/SlotLegs"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_cd_helm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BingkaiAktifLegs" type="ReferenceRect" parent="MarginContainer/TengahBawah/SlotLegs"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+border_color = Color(0.32, 0.96, 1, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="LabelTombolLegs" type="Label" parent="MarginContainer/TengahBawah/SlotLegs"]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 24.0
+offset_bottom = 26.0
+text = "3"
+label_settings = SubResource("LabelSettings_key_helm")
+
 [node name="SlotBoots" type="TextureButton" parent="MarginContainer/TengahBawah"]
 custom_minimum_size = Vector2(85, 85)
 layout_mode = 2
@@ -305,6 +398,53 @@ texture_normal = SubResource("AtlasTexture_8m3cg")
 texture_disabled = SubResource("AtlasTexture_ne1ra")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="OverlayCdBoots" type="ColorRect" parent="MarginContainer/TengahBawah/SlotBoots"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.08, 0.72)
+
+[node name="LabelCdBoots" type="Label" parent="MarginContainer/TengahBawah/SlotBoots"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_cd_helm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BingkaiAktifBoots" type="ReferenceRect" parent="MarginContainer/TengahBawah/SlotBoots"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+border_color = Color(1, 0.88, 0.3, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="LabelTombolBoots" type="Label" parent="MarginContainer/TengahBawah/SlotBoots"]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 24.0
+offset_bottom = 26.0
+text = "4"
+label_settings = SubResource("LabelSettings_key_helm")
 
 [node name="BossBarContainer" type="VBoxContainer" parent="MarginContainer"]
 visible = false
@@ -334,7 +474,6 @@ color = Color(0.08, 0.05, 0.1, 0.85)
 
 [node name="LabelNamaBoss" type="Label" parent="MarginContainer/BossBarContainer"]
 layout_mode = 2
-text = "AKSA, THE WATCHER"
 label_settings = SubResource("LabelSettings_boss")
 horizontal_alignment = 1
 

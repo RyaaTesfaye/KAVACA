@@ -12,5 +12,5 @@ func masuk():
 func keluar():
 	pass
 
-func update_physics(delta:float):
+func update_physics(_delta: float):
 	pass

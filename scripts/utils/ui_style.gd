@@ -1,7 +1,5 @@
 class_name UiStyle
 
-# Palet terpusat untuk semua menu UI (coklat kayu-batu + emas).
-# Jika nanti mau diganti StyleBoxTexture / font pixel art custom, cukup ubah di file ini.
 const WARNA_PANEL = Color(0.14, 0.11, 0.09, 0.96)
 const WARNA_PANEL_GELAP = Color(0.1, 0.08, 0.07, 0.94)
 const WARNA_BORDER = Color(0.84, 0.68, 0.34, 1.0)

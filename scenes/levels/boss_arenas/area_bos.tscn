@@ -2517,7 +2517,6 @@ tile_set = SubResource("TileSet_cxos8")
 navigation_enabled = false
 
 [node name="PortalVictory" parent="entitas" instance=ExtResource("25_portal")]
-y_sort_enabled = true
 position = Vector2(0, -131)
 mode_victory = true
 
@@ -2530,17 +2529,17 @@ position = Vector2(0, -36)
 [node name="baskara" parent="entitas" instance=ExtResource("20_kik4f")]
 position = Vector2(0, 248)
 
-[node name="DekorasiAuto" type="Node2D" parent="entitas"]
+[node name="Dekorasi" type="Node2D" parent="entitas"]
 y_sort_enabled = true
 
-[node name="OborKoloseum_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="OborKoloseum_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(-48, 305)
 texture = ExtResource("27_l0u8o")
 offset = Vector2(0, -11)
 hframes = 8
 script = ExtResource("31_astrip")
 
-[node name="OborKoloseum_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="OborKoloseum_2" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(48, 305)
 texture = ExtResource("27_l0u8o")
 offset = Vector2(0, -11)
@@ -2548,7 +2547,7 @@ hframes = 8
 frame = 2
 script = ExtResource("31_astrip")
 
-[node name="OborKoloseum_3" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="OborKoloseum_3" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(-116, -213)
 texture = ExtResource("27_l0u8o")
 offset = Vector2(0, -11)
@@ -2556,7 +2555,7 @@ hframes = 8
 frame = 4
 script = ExtResource("31_astrip")
 
-[node name="OborKoloseum_4" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="OborKoloseum_4" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(116, -213)
 texture = ExtResource("27_l0u8o")
 offset = Vector2(0, -11)

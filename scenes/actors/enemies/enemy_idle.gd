@@ -4,7 +4,7 @@ var waktu_diam : float = 0.0
 
 func masuk():
 	aktor.velocity = Vector2(0,0)
-	aktor.anim.play("idle")
+	aktor.mainkan_anim("idle")
 	waktu_diam = randf_range(1.0, 3.0)
 
 

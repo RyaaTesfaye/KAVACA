@@ -422,264 +422,264 @@ z_as_relative = false
 offset_right = 1.0
 offset_bottom = 1.0
 
-[node name="DekorasiAuto" type="Node2D" parent="entitas"]
+[node name="Dekorasi" type="Node2D" parent="entitas"]
 y_sort_enabled = true
 
-[node name="PohonOak_0" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_0" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(-32, -112)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(182, -129)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_2" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(432, -114)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_3" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_3" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(604, -127)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_4" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_4" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(764, -114)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_5" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_5" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(980, -125)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_6" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_6" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(-106, -136)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_7" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_7" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(92, -169)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_8" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_8" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(340, -144)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_9" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_9" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(520, -167)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_10" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_10" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(692, -142)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_11" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_11" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(886, -167)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_12" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_12" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(1062, -126)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_13" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_13" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(-20, 165)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_14" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_14" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(142, 180)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_15" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_15" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(276, 167)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_16" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_16" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(458, 180)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_17" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_17" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(616, 165)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_18" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_18" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(772, 180)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_19" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_19" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(920, 165)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_20" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_20" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(1012, 174)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_21" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_21" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(-104, 187)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_22" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_22" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(64, 218)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_23" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_23" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(364, 199)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_24" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_24" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(540, 216)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_25" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_25" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(704, 201)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_26" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_26" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(864, 214)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_27" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_27" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(1068, 181)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_28" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_28" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(-114, -22)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_29" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_29" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(-118, 65)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_30" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_30" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(1068, -20)
 texture = ExtResource("17_e5six")
 offset = Vector2(0, -32)
 hframes = 3
 frame = 1
 
-[node name="PohonOak_31" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonOak_31" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(1072, 71)
 texture = ExtResource("18_jjde1")
 offset = Vector2(0, -13)
 hframes = 3
 frame = 1
 
-[node name="PohonBuah_0" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonBuah_0" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(216, -113)
 texture = ExtResource("19_s0e7e")
 offset = Vector2(0, -21)
 
-[node name="PohonBuah_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonBuah_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(512, -115)
 texture = ExtResource("20_p33ai")
 offset = Vector2(0, -21)
 
-[node name="PohonBuah_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonBuah_2" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(676, -113)
 texture = ExtResource("19_s0e7e")
 offset = Vector2(0, -21)
 
-[node name="PohonBuah_3" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonBuah_3" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(86, 161)
 texture = ExtResource("20_p33ai")
 offset = Vector2(0, -21)
 
-[node name="PohonBuah_4" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonBuah_4" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(552, 163)
 texture = ExtResource("19_s0e7e")
 offset = Vector2(0, -21)
 
-[node name="PohonBuah_5" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="PohonBuah_5" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(948, 163)
 texture = ExtResource("20_p33ai")
 offset = Vector2(0, -21)
 
-[node name="BenderaPasar_0" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BenderaPasar_0" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(304, -55)
 texture = ExtResource("21_fp8mv")
 offset = Vector2(0, -15)
@@ -687,7 +687,7 @@ hframes = 8
 script = ExtResource("34_astrip")
 fps = 6.0
 
-[node name="BenderaPasar_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BenderaPasar_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(414, -55)
 texture = ExtResource("21_fp8mv")
 offset = Vector2(0, -15)
@@ -696,63 +696,63 @@ frame = 3
 script = ExtResource("34_astrip")
 fps = 6.0
 
-[node name="BungaDesa_0" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BungaDesa_0" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(18, -70)
 texture = ExtResource("22_14p4i")
 offset = Vector2(0, -6)
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
-[node name="BungaDesa_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BungaDesa_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(218, -72)
 texture = ExtResource("22_14p4i")
 offset = Vector2(0, -6)
 region_enabled = true
 region_rect = Rect2(16, 0, 16, 16)
 
-[node name="BungaDesa_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BungaDesa_2" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(72, 82)
 texture = ExtResource("22_14p4i")
 offset = Vector2(0, -6)
 region_enabled = true
 region_rect = Rect2(32, 0, 16, 16)
 
-[node name="BungaDesa_3" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BungaDesa_3" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(226, 84)
 texture = ExtResource("22_14p4i")
 offset = Vector2(0, -6)
 region_enabled = true
 region_rect = Rect2(48, 0, 16, 16)
 
-[node name="BungaDesa_4" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BungaDesa_4" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(492, -60)
 texture = ExtResource("22_14p4i")
 offset = Vector2(0, -6)
 region_enabled = true
 region_rect = Rect2(64, 0, 16, 16)
 
-[node name="BungaDesa_5" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BungaDesa_5" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(592, 74)
 texture = ExtResource("22_14p4i")
 offset = Vector2(0, -6)
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
-[node name="BungaDesa_6" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BungaDesa_6" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(672, -66)
 texture = ExtResource("22_14p4i")
 offset = Vector2(0, -6)
 region_enabled = true
 region_rect = Rect2(16, 0, 16, 16)
 
-[node name="BungaDesa_7" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="BungaDesa_7" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(972, -72)
 texture = ExtResource("22_14p4i")
 offset = Vector2(0, -6)
 region_enabled = true
 region_rect = Rect2(32, 0, 16, 16)
 
-[node name="AyamDesa_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="AyamDesa_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(96, 68)
 texture = ExtResource("23_syvg0")
 hframes = 8
@@ -761,7 +761,7 @@ script = ExtResource("24_stklf")
 radius_gerak = 18.0
 fase_awal = 0.2
 
-[node name="AyamDesa_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="AyamDesa_2" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(252, 68)
 texture = ExtResource("25_pm503")
 hframes = 8
@@ -770,7 +770,7 @@ script = ExtResource("24_stklf")
 radius_gerak = 18.0
 fase_awal = 2.1
 
-[node name="AyamJago_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="AyamJago_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(458, -58)
 texture = ExtResource("26_wgn5k")
 hframes = 8
@@ -779,7 +779,7 @@ script = ExtResource("24_stklf")
 radius_gerak = 16.0
 fase_awal = 4.0
 
-[node name="DombaDesa_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="DombaDesa_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(548, -62)
 texture = ExtResource("27_7ecuq")
 hframes = 8
@@ -789,7 +789,7 @@ tipe = 1
 radius_gerak = 22.0
 fase_awal = 1.3
 
-[node name="DombaDesa_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="DombaDesa_2" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(616, 66)
 texture = ExtResource("28_1jngx")
 hframes = 8
@@ -799,7 +799,7 @@ tipe = 1
 radius_gerak = 22.0
 fase_awal = 3.6
 
-[node name="KupuDesa_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="KupuDesa_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(18, -76)
 texture = ExtResource("29_3psnn")
 hframes = 2
@@ -811,7 +811,7 @@ varian_warna = 2
 radius_gerak = 16.0
 fase_awal = 0.5
 
-[node name="KupuDesa_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="KupuDesa_2" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(492, -66)
 texture = ExtResource("29_3psnn")
 hframes = 2
@@ -821,7 +821,7 @@ tipe = 4
 radius_gerak = 18.0
 fase_awal = 2.2
 
-[node name="KupuDesa_3" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="KupuDesa_3" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(672, -72)
 texture = ExtResource("29_3psnn")
 hframes = 2
@@ -833,7 +833,7 @@ varian_warna = 4
 radius_gerak = 16.0
 fase_awal = 4.1
 
-[node name="KupuDesa_4" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="KupuDesa_4" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(860, -48)
 texture = ExtResource("29_3psnn")
 hframes = 2
@@ -844,7 +844,7 @@ tipe = 4
 varian_warna = 2
 fase_awal = 1.4
 
-[node name="LebahDesa_1" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="LebahDesa_1" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(218, -78)
 texture = ExtResource("30_8vrlq")
 hframes = 4
@@ -854,7 +854,7 @@ tipe = 5
 radius_gerak = 12.0
 fase_awal = 0.9
 
-[node name="LebahDesa_2" type="Sprite2D" parent="entitas/DekorasiAuto"]
+[node name="LebahDesa_2" type="Sprite2D" parent="entitas/Dekorasi"]
 position = Vector2(592, 68)
 texture = ExtResource("30_8vrlq")
 hframes = 4

@@ -1,6 +1,6 @@
 extends State
 
-@export var sfx_dash: AudioStream = preload("res://assets/audio/sfx/Player Dash.MP3")
+@export var sfx_dash: AudioStream = preload("res://assets/audio/sfx/player_dash.wav")
 
 func masuk():
 	aktor.stamina = maxf(0.0, aktor.stamina - aktor.biaya_dash)
@@ -16,6 +16,7 @@ func masuk():
 	aktor.update_arah()
 	
 	aktor.sedang_dash = true
+	aktor.set_collision_mask_value(6, false)
 	AudioManager.play_sfx(sfx_dash, 0.1)
 	GlobalSignal.player_berhasil_dash.emit()
 	var skala_anim: float = clampf(0.8 / maxf(0.05, aktor.durasi_dash), 2.5, 6.0)
@@ -29,6 +30,7 @@ func update_physics(_delta: float):
 
 func keluar():
 	aktor.sedang_dash = false
+	aktor.set_collision_mask_value(6, true)
 	aktor.velocity = Vector2.ZERO
 	aktor.catat_dash_dipakai()
 	if not aktor.dash_timer.is_stopped():

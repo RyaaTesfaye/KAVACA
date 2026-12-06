@@ -43,9 +43,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					0.85
 				)
 			baris = [
-				DialogBaris.buat("player", "Maaf baru pulang, Bu. Sepuluh tahun aku cuma pegang pesan Ibu buat terus lari...", "Baskara"),
-				DialogBaris.buat("player", "Tadi pagi kalung Ibu direbut orang-orang Varkas. Aku kalah... bahkan nahan satu tebasan pun nggak sanggup.", "Baskara"),
-				DialogBaris.buat("player", "Aku nggak bakal lari lagi, Bu. Aku ambil balik kalung Ibu.", "Baskara")
+				DialogBaris.buat("player", "Maaf baru berani pulang setelah sepuluh tahun, Bu. Selama ini aku cuma memegang pesan Ibu buat terus hidup dan bersembunyi...", "Baskara"),
+				DialogBaris.buat("player", "Tapi tadi pagi kalung Ibu direbut pasukan Varkas. Aku jatuh di tanah... bahkan menahan satu tebasan pun nggak sanggup.", "Baskara"),
+				DialogBaris.buat("player", "Kali ini aku nggak akan lari lagi, Bu. Aku bakal rebut kembali kalung Ibu dan mengakhiri semua ini.", "Baskara")
 			]
 		else:
 			baris = [

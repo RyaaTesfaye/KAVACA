@@ -1,7 +1,7 @@
 extends State
 
 func update_physics(_delta: float):
-	if aktor.mode_autopilot:
+	if aktor.mode_autopilot or aktor.sedang_terjang:
 		return
 	if not GameManager.boleh_kontrol_player():
 		pindah_state.emit("Idle")

@@ -2,8 +2,8 @@ extends State
 
 @export var gerak_serang: float = 80.0
 @export var rem_serang: float = 600.0
-@export var sfx_slash: AudioStream = preload("res://assets/audio/sfx/Player Slash.MP3")
-@export var sfx_stab: AudioStream = preload("res://assets/audio/sfx/Player Stab.MP3")
+@export var sfx_slash: AudioStream = preload("res://assets/audio/sfx/player_slash.wav")
+@export var sfx_stab: AudioStream = preload("res://assets/audio/sfx/player_stab.wav")
 
 var step_attack : int = 0
 var daftar_aniamasi = ["slash", "slash2", "stab"]
@@ -30,6 +30,8 @@ func masuk():
 	aktor.velocity = arah_serang * gerak_serang
 
 func update_physics(delta: float):
+	if aktor.sedang_terjang:
+		return
 	if Input.is_action_just_pressed("attack") and aktor.boleh_serang():
 		lanjut_attack = true
 		

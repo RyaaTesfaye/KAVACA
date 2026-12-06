@@ -9,6 +9,7 @@ var visual_luar: Polygon2D
 var visual_inti: Polygon2D
 
 func _ready() -> void:
+	add_to_group("proyektil_musuh")
 	collision_layer = 16
 	collision_mask = 1
 	monitoring = true
@@ -54,5 +55,5 @@ func _on_area_entered(area: Area2D) -> void:
 	if area is Hurtbox:
 		var pemilik = area.get_parent()
 		if pemilik and pemilik.is_in_group("player"):
-			if not pemilik.get("sedang_dash"):
+			if not pemilik.get("sedang_dash") and not pemilik.get("sedang_terjang"):
 				queue_free()

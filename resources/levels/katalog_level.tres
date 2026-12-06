@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="KatalogLevel" load_steps=15 format=3 uid="uid://dphq027lisxq4"]
+[gd_resource type="Resource" script_class="KatalogLevel" load_steps=19 format=3 uid="uid://dphq027lisxq4"]
 
 [ext_resource type="Script" uid="uid://bq1boc7fqssnq" path="res://resources/levels/katalog_level.gd" id="1_katalog"]
 [ext_resource type="Script" uid="uid://csueodyasrcd1" path="res://resources/levels/level_data.gd" id="2_level"]
@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://b3pkdqmev11ea" path="res://assets/sprites/vfx/prasasti_2.png" id="4_pras2"]
 [ext_resource type="Texture2D" uid="uid://mjqixtdv3hmc" path="res://assets/sprites/vfx/prasasti_3.png" id="5_pras3"]
 [ext_resource type="Texture2D" uid="uid://cpusap4wiciqg" path="res://assets/sprites/vfx/prasasti_hutanAksa.png" id="6_pras4"]
+[ext_resource type="Texture2D" uid="uid://dd1cqdl88hgt1" path="res://assets/sprites/vfx/prasasti_karang.png" id="7_pras5"]
+[ext_resource type="Texture2D" uid="uid://dswrw56dx4moi" path="res://assets/sprites/vfx/prasasti_sura.png" id="8_pras6"]
+[ext_resource type="Texture2D" uid="uid://cdfd5ki45ggu5" path="res://assets/sprites/vfx/prasasti_maruta.png" id="9_pras7"]
+[ext_resource type="Texture2D" uid="uid://bk2msf3r7megd" path="res://assets/sprites/vfx/prasasti_varkas.png" id="10_pras8"]
 
 [sub_resource type="Resource" id="LevelData_prolog1"]
 script = ExtResource("2_level")
@@ -71,12 +75,14 @@ teks_transisi_lanjut = ""
 script = ExtResource("2_level")
 level_id = "babak_2"
 kode_babak = "BABAK II"
-judul_level = "Benteng Karang"
-subjudul = "Zirah Dada di Balik Tebing"
-deskripsi = "Kubu batu milik Karang, sang perisai tak tergoyahkan. Di jantung pertahanan terjal ini, Zirah Dada Kavaca tersegel menanti pewarisnya. (Segera Hadir)"
+judul_level = "Karang Bisu"
+subjudul = "Sisa Zirah di Balik Reruntuhan"
+deskripsi = "Tembok batu telah runtuh dimakan zaman, namun keteguhan yang menempanya tak pernah lapuk. Di antara puing dan bilah yang tumpul, zirah dada berdiam menanti raga yang sanggup menanggung bebannya."
 scene_path = "res://scenes/levels/zones/benteng_karang.tscn"
+gambar_prasasti_terbuka = ExtResource("7_pras5")
+gambar_prasasti_terkunci = ExtResource("7_pras5")
 prasyarat_level_id = "babak_1"
-adalah_coming_soon = true
+adalah_coming_soon = false
 lanjut_otomatis_ke_level_id = ""
 teks_transisi_lanjut = ""
 
@@ -84,12 +90,14 @@ teks_transisi_lanjut = ""
 script = ExtResource("2_level")
 level_id = "babak_3"
 kode_babak = "BABAK III"
-judul_level = "Undakan Sura"
-subjudul = "Zirah Kaki di Lembah Taring"
-deskripsi = "Lembah berundak yang dikuasai Sura sang pemburu buas. Ketangkasan dan nyali akan diuji demi merebut kembali Zirah Kaki Kavaca. (Segera Hadir)"
+judul_level = "Undakan Sunyi"
+subjudul = "Altar Batu di Balik Derasnya Air"
+deskripsi = "Air terus jatuh membasuh tebing, menghapus jejak mereka yang gugur sebelum menyentuh puncak. Hanya langkah yang tenang di tengah hujan anak panah yang mampu menyapa altar di undakan tertinggi."
 scene_path = "res://scenes/levels/zones/undakan_sura.tscn"
+gambar_prasasti_terbuka = ExtResource("8_pras6")
+gambar_prasasti_terkunci = ExtResource("8_pras6")
 prasyarat_level_id = "babak_2"
-adalah_coming_soon = true
+adalah_coming_soon = false
 lanjut_otomatis_ke_level_id = ""
 teks_transisi_lanjut = ""
 
@@ -97,12 +105,14 @@ teks_transisi_lanjut = ""
 script = ExtResource("2_level")
 level_id = "babak_4"
 kode_babak = "BABAK IV"
-judul_level = "Lintasan Maruta"
-subjudul = "Sepatu di Jalur Badai"
-deskripsi = "Jalur puncak berbadai tempat Maruta berjaga secepat kilat. Rebut Sepatu Kavaca sebagai kepingan terakhir sebelum menghadapi dalang segala tragedi. (Segera Hadir)"
+judul_level = "Tepian Angin"
+subjudul = "Jembatan Putus di Atas Jurang"
+deskripsi = "Jalan yang utuh telah lenyap, menyisakan deru angin lembah di bibir kehampaan. Di sini keraguan berarti jatuh, dan sepatu zirah menanti nyali untuk melangkah menembus badai."
 scene_path = "res://scenes/levels/zones/lintasan_maruta.tscn"
+gambar_prasasti_terbuka = ExtResource("9_pras7")
+gambar_prasasti_terkunci = ExtResource("9_pras7")
 prasyarat_level_id = "babak_3"
-adalah_coming_soon = true
+adalah_coming_soon = false
 lanjut_otomatis_ke_level_id = ""
 teks_transisi_lanjut = ""
 
@@ -110,12 +120,14 @@ teks_transisi_lanjut = ""
 script = ExtResource("2_level")
 level_id = "babak_akhir"
 kode_babak = "BABAK AKHIR"
-judul_level = "Markas Varkas"
-subjudul = "Liontin & Zirah Utuh"
-deskripsi = "Pertarungan puncak dengan Zirah Kavaca utuh di tubuh Baskara. Tembus tahta Varkas untuk membalas Malam Bara dan merebut kembali Liontin Mira. (Segera Hadir)"
+judul_level = "Tahta Retak"
+subjudul = "Singgasana Gelap di Balik Empat Segel"
+deskripsi = "Empat pedupaan kuno berdiri sebagai saksi terakhir sebuah kekuasaan yang retak. Di ujung ruang batu, mahkota yang jatuh menanti akhir dari bayang panjang yang membelenggu warisan Kavaca."
 scene_path = "res://scenes/levels/zones/markas_varkas.tscn"
+gambar_prasasti_terbuka = ExtResource("10_pras8")
+gambar_prasasti_terkunci = ExtResource("10_pras8")
 prasyarat_level_id = "babak_4"
-adalah_coming_soon = true
+adalah_coming_soon = false
 lanjut_otomatis_ke_level_id = ""
 teks_transisi_lanjut = ""
 

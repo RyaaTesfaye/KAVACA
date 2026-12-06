@@ -6,8 +6,8 @@ const TEX_IKON_RESOURCE: Texture2D = preload("res://assets/sprites/Icons/Outline
 @export var bgm_tenang: AudioStream = preload("res://assets/audio/bgm/cozy/Cozy Pilihan 1.mp3")
 @export var bgm_sergap: AudioStream = preload("res://assets/audio/bgm/Boss/Final Boss.mp3")
 @export var bgm_sedih: AudioStream = preload("res://assets/audio/bgm/Sedih/Sedih Pilihan 1.mp3")
-@export var sfx_serang: AudioStream = preload("res://assets/audio/sfx/Player Slash.MP3")
-@export var sfx_luka: AudioStream = preload("res://assets/audio/sfx/Player Hurt.MP3")
+@export var sfx_serang: AudioStream = preload("res://assets/audio/sfx/player_slash.wav")
+@export var sfx_luka: AudioStream = preload("res://assets/audio/sfx/player_hurt.wav")
 
 @onready var baskara = $entitas/baskara
 @onready var npc_warga_1: NpcDasar = $entitas/npc_warga_1
@@ -69,8 +69,8 @@ func _process(delta: float) -> void:
 func _jalankan_monolog_awal() -> void:
 	await get_tree().create_timer(0.65).timeout
 	var baris_awal: Array[DialogBaris] = [
-		DialogBaris.buat("player", "Aneh... dari pagi kalung Ibu kerasa hangat terus. Biasanya nggak pernah begini.", "Baskara"),
-		DialogBaris.buat("player", "Ah, nanti saja dipikirin. Aku harus bantu warga di dekat alun-alun dulu.", "Baskara")
+		DialogBaris.buat("player", "Aneh... sejak fajar tadi kalung Ibu terus berdenyut hangat. Padahal sepuluh tahun ini tenang-tenang saja.", "Baskara"),
+		DialogBaris.buat("player", "Semoga cuma perasaanku saja. Aku mampir sapa warga dulu sebelum ke alun-alun timur.", "Baskara")
 	]
 	DialogManager.mulai_dialog(baris_awal, baskara)
 	await DialogManager.dialog_selesai
@@ -142,11 +142,11 @@ func _susun_cutscene_sergap(pos_player: Vector2) -> void:
 	var s4: CutsceneStep = CutsceneStep.new()
 	s4.tipe = CutsceneStep.TipeStep.DIALOG
 	s4.daftar_baris = [
-		DialogBaris.buat("pasukan_1", "Akhirnya ketemu. Sepuluh tahun sembunyi di desa kecil begini?", "Komandan Varkas"),
-		DialogBaris.buat("player", "Jubah gelap itu... kalian orang-orang Varkas?!", "Baskara"),
-		DialogBaris.buat("pasukan_1", "Begitu Tuan Varkas mulai memaksa segel salah satu zirah ayahmu, kalungmu langsung membalas. Bodoh sekali masih kau pakai tiap hari.", "Komandan Varkas"),
-		DialogBaris.buat("player", "Itu punya Ibuku. Minggir, jangan harap bisa bawa lari!", "Baskara"),
-		DialogBaris.buat("pasukan_1", "Tanpa pedang? Jangan buang waktuku. Bereskan.", "Komandan Varkas")
+		DialogBaris.buat("pasukan_1", "Akhirnya ketemu juga. Sepuluh tahun bersembunyi di desa pengasingan sekecil ini, anak Darma?", "Komandan Varkas"),
+		DialogBaris.buat("player", "Jubah gelap dan lambang tulang itu... kalian pasukan Varkas dari Malam Bara?!", "Baskara"),
+		DialogBaris.buat("pasukan_1", "Begitu Tuan Varkas memaksa membuka segel Zirah Kavaca, liontin di lehermu langsung membalas. Bodoh sekali kau masih memakainya tiap hari.", "Komandan Varkas"),
+		DialogBaris.buat("player", "Ini satu-satunya peninggalan Ibuku! Langkahin dulu mayatku kalau mau bawa lari!", "Baskara"),
+		DialogBaris.buat("pasukan_1", "Tangan kosong melawan baja? Jangan buang waktuku. Bereskan dia.", "Komandan Varkas")
 	]
 	cutscene_1.daftar_step = [s1a, s1b, s2a, s2b, s3a, s3b, s4]
 	
@@ -238,10 +238,10 @@ func _susun_cutscene_sergap(pos_player: Vector2) -> void:
 	var p4: CutsceneStep = CutsceneStep.new()
 	p4.tipe = CutsceneStep.TipeStep.DIALOG
 	p4.daftar_baris = [
-		DialogBaris.buat("player", "Saya nggak apa-apa, Pak... Cuma kalung Ibu. Mereka bawa kabur.", "Baskara"),
-		DialogBaris.buat("npc_warga_1", "Tarik napas dulu, Ra. Mereka bersenjata begitu, kamu nggak bakal menang kalau nekat ngejar tangan kosong.", "Pak Karto"),
-		DialogBaris.buat("player", "Saya tahu, Pak. Sepuluh tahun saya cuma lari... sampai barang terakhir Ibu pun nggak sanggup saya jaga.", "Baskara"),
-		DialogBaris.buat("player", "Saya mau pulang ke Desa Asal. Setidaknya saya harus lihat apa yang tersisa di sana... dan belajar pegang pedang.", "Baskara")
+		DialogBaris.buat("player", "Saya nggak apa-apa, Pak... cuma kalung Ibu. Mereka merampasnya tepat di depan mata saya.", "Baskara"),
+		DialogBaris.buat("npc_warga_1", "Tarik napas dulu, Ra. Mereka bersenjata lengkap, kamu cuma bakal cari mati kalau nekat mengejar dengan tangan kosong.", "Pak Karto"),
+		DialogBaris.buat("player", "Saya tahu, Pak. Sepuluh tahun saya menunduk dan sembunyi... sampai peninggalan terakhir Ibu pun nggak sanggup saya pertahankan.", "Baskara"),
+		DialogBaris.buat("player", "Cukup sudah saya lari. Saya mau pulang ke Desa Asal, melihat apa yang tersisa di sana, lalu mulai belajar memegang pedang.", "Baskara")
 	]
 	
 	cutscene_3.daftar_step = [p1, p2, p3, p4]
@@ -313,7 +313,6 @@ func _efek_baskara_kalah(pos_p: Vector2) -> void:
 		tw_mundur.tween_property(baskara.sprite, "modulate", Color.WHITE, 0.22)
 		await tw_mundur.finished
 		
-	# Liontin Mira tersedot/dirampas terbang dari Baskara ke tangan Komandan Varkas!
 	if baskara and pasukan_1:
 		EfekIkonTerbang.lempar_ikon(
 			self,

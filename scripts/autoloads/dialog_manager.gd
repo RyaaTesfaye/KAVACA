@@ -4,6 +4,8 @@ signal dialog_selesai
 signal fade_selesai
 
 const LEBAR_MAKS_TEKS = 340.0
+const SFX_KETIK_DEFAULT: AudioStream = preload("res://assets/audio/sfx/text_chat.wav")
+const SFX_BANNER_AREA: AudioStream = preload("res://assets/audio/sfx/intro_banner.wav")
 
 var sedang_aktif: bool = false
 var sedang_ngetik: bool = false
@@ -107,7 +109,7 @@ func _tampilkan_baris_sekarang() -> void:
 	progres_karakter = 0.0
 	speed_ketik_aktif = maxf(10.0, baris.speed_ketik)
 	sisa_auto_lanjut = baris.auto_lanjut if baris.auto_lanjut > 0.0 else -1.0
-	sfx_ketik_aktif = baris.sfx_ketik
+	sfx_ketik_aktif = baris.sfx_ketik if baris.sfx_ketik != null else SFX_KETIK_DEFAULT
 	hitung_sfx = 0
 	sedang_ngetik = true
 	label_panah.modulate.a = 0.0
@@ -147,8 +149,8 @@ func _process(delta: float) -> void:
 		if jml_tampil > label_teks.visible_characters:
 			label_teks.visible_characters = jml_tampil
 			hitung_sfx += 1
-			if sfx_ketik_aktif and hitung_sfx % 3 == 0:
-				AudioManager.play_sfx(sfx_ketik_aktif, 0.08)
+			if sfx_ketik_aktif and hitung_sfx % 4 == 0:
+				AudioManager.play_sfx(sfx_ketik_aktif, 0.08, -10.0)
 		if jml_tampil >= total_huruf:
 			label_teks.visible_characters = -1
 			sedang_ngetik = false
@@ -389,6 +391,7 @@ func fade_layar(
 func tampilkan_banner_area(kode_babak: String, nama_area: String, durasi_tahan: float = 2.6) -> void:
 	if tween_banner_area and tween_banner_area.is_running():
 		tween_banner_area.kill()
+	AudioManager.play_sfx(SFX_BANNER_AREA, 0.02, -3.0)
 		
 	label_kode_area.text = kode_babak.to_upper()
 	label_kode_area.visible = (kode_babak.strip_edges() != "")

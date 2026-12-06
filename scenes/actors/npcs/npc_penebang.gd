@@ -4,6 +4,7 @@ extends NpcDasar
 @export var daftar_slime: Array[Node2D] = []
 @export var jembatan_target: Node2D
 @export var hadiah_koin: int = 20
+@export var sfx_palu: AudioStream = preload("res://assets/audio/sfx/hammering.wav")
 
 @export var dialog_minta_tolong: Array[DialogBaris] = []
 @export var dialog_masih_ada_slime: Array[DialogBaris] = []
@@ -16,18 +17,19 @@ func _siapkan_npc() -> void:
 	if nama_npc == "Warga":
 		nama_npc = "Pak Jati"
 	await get_tree().process_frame
+	if jembatan_target == null and get_tree().current_scene:
+		jembatan_target = get_tree().current_scene.find_child("JembatanHutan", true, false) as Node2D
+		
 	if daftar_slime.is_empty():
+		var batas_x: float = jembatan_target.global_position.x - 16.0 if jembatan_target else 1050.0
 		for musuh in get_tree().get_nodes_in_group("enemy"):
-			if musuh is Node2D and is_instance_valid(musuh):
+			if musuh is Node2D and is_instance_valid(musuh) and musuh.global_position.x < batas_x:
 				daftar_slime.append(musuh)
 	total_slime_awal = daftar_slime.size()
 	for s in daftar_slime:
 		if s != null and is_instance_valid(s) and s.has_signal("slime_mati"):
 			if not s.slime_mati.is_connected(_on_slime_mati):
 				s.slime_mati.connect(_on_slime_mati)
-	
-	if jembatan_target == null and get_tree().current_scene:
-		jembatan_target = get_tree().current_scene.find_child("JembatanHutan", true, false) as Node2D
 
 func _on_slime_mati() -> void:
 	var status: int = GameManager.quest_status.get(id_quest, 0)
@@ -61,10 +63,10 @@ func mulai_bicara() -> void:
 			var baris: Array[DialogBaris] = dialog_minta_tolong
 			if baris.is_empty():
 				baris = [
-					DialogBaris.buat("self", "Waduh, akhirnya ada orang bawa pedang lewat! Mas, tolong saya dong, Slime di timur pondok lagi pada ngamuk.", nama_npc),
-					DialogBaris.buat("self", "Jembatan sungai di bawah ambruk, tapi saya nggak berani ambil papan gara-gara mereka.", nama_npc),
-					DialogBaris.buat("player", "Saya memang mau nyeberang ke kuil. Biar saya bereskan Slime-nya.", "Baskara"),
-					DialogBaris.buat("self", "Serius nih?! Ada %d ekor di timur pondok. Kalau sudah aman, langsung balik sini ya!" % jml_target, nama_npc)
+					DialogBaris.buat("self", "Waduh, akhirnya ada orang bawa pedang lewat sini! Mas, tolong saya dong, monster di timur pondok lagi pada ngamuk sejak kabut turun.", nama_npc),
+					DialogBaris.buat("self", "Jembatan sungai di tenggara ambruk semalam, tapi saya nggak berani ambil papan gara-gara kawanan Slime liar itu.", nama_npc),
+					DialogBaris.buat("player", "Saya memang mau menyeberang menuju altar kuno. Biar saya bersihkan jalan di timur pondok dulu, Pak.", "Baskara"),
+					DialogBaris.buat("self", "Serius nih, Mas?! Masih ada %d ekor berkeliaran di sana. Begitu aman, langsung balik sini ya, biar langsung saya sambung jembatannya!" % jml_target, nama_npc)
 				]
 			GameManager.quest_status[id_quest] = 1
 			DialogManager.mulai_dialog(baris, self)
@@ -110,6 +112,7 @@ func _selesaikan_misi(langsung_bersih: bool) -> void:
 	await DialogManager.dialog_selesai
 	
 	await DialogManager.fade_layar("Pak Jati menyambung kembali jembatan sungai...", 1.15, func():
+		AudioManager.play_sfx(sfx_palu, 0.04, -2.0)
 		GameManager.quest_status[id_quest] = 2
 		if hadiah_koin > 0:
 			GameManager.tambah_koin(hadiah_koin)
@@ -118,8 +121,8 @@ func _selesaikan_misi(langsung_bersih: bool) -> void:
 	)
 	
 	var baris_penutup: Array[DialogBaris] = [
-		DialogBaris.buat("self", "Nah, kuat lagi! Lewat jembatan di tenggara itu langsung nyambung ke sisi seberang.", nama_npc),
-		DialogBaris.buat("self", "Kalau butuh ramuan, mampir dulu ke lapaknya Ki Dagang di seberang sana, Mas.", nama_npc)
+		DialogBaris.buat("self", "Nah, kuat lagi! Lewat jembatan di tenggara itu langsung tembus ke sisi seberang tempat dua altar kuno berdiri.", nama_npc),
+		DialogBaris.buat("self", "Kalau butuh ramuan atau asah pedang, mampir dulu ke lapaknya Ki Dagang di kemah seberang. Aneh juga sih, di hutan sesepi ini dia masih sempat buka warung.", nama_npc)
 	]
 	DialogManager.mulai_dialog(baris_penutup, self)
 	await DialogManager.dialog_selesai

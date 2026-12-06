@@ -5,9 +5,9 @@ const TEX_IKON_RESOURCE: Texture2D = preload("res://assets/sprites/Icons/Outline
 
 @export var bgm_tenang: AudioStream = preload("res://assets/audio/bgm/Sedih/Sedih Pilihan 1.mp3")
 @export var bgm_serangan: AudioStream = preload("res://assets/audio/bgm/Boss/Final Boss.mp3")
-@export var sfx_ledakan_liontin: AudioStream = preload("res://assets/audio/sfx/Slime Jump Land.MP3")
-@export var sfx_serang: AudioStream = preload("res://assets/audio/sfx/Player Slash.MP3")
-@export var sfx_luka: AudioStream = preload("res://assets/audio/sfx/Player Hurt.MP3")
+@export var sfx_ledakan_liontin: AudioStream = preload("res://assets/audio/sfx/shockwave.wav")
+@export var sfx_serang: AudioStream = preload("res://assets/audio/sfx/player_slash.wav")
+@export var sfx_luka: AudioStream = preload("res://assets/audio/sfx/player_hurt.wav")
 
 @onready var modulasi_layar: CanvasModulate = $CanvasModulate
 @onready var baskara = $entitas/baskara
@@ -114,11 +114,11 @@ func _susun_semua_cutscene() -> void:
 	var t2: CutsceneStep = CutsceneStep.new()
 	t2.tipe = CutsceneStep.TipeStep.DIALOG
 	t2.daftar_baris = [
-		DialogBaris.buat("npc_mira", "Anginnya makin kencang, Ra. Masuk sebentar lagi ya, kalungnya jangan sampai jatuh.", "Mira"),
-		DialogBaris.buat("player", "Nggak bakal jatuh, Bu! Lagi pula hangat terus kok.", "Baskara Kecil"),
-		DialogBaris.buat("npc_darma", "Tuh dengar. Anakmu sudah pintar jaga barangnya sendiri.", "Darma"),
-		DialogBaris.buat("npc_mira", "Kamu juga, Darma. Zirahmu ditaruh dulu, makan malam sudah dingin.", "Mira"),
-		DialogBaris.buat("npc_darma", "Bentar lagi. Habis ngecek pagar barat, aku langsung masuk.", "Darma")
+		DialogBaris.buat("npc_mira", "Angin malamnya mulai menusuk, Ra. Masuk sebentar lagi ya, kalungnya jangan sampai lepas dari tanganmu.", "Mira"),
+		DialogBaris.buat("player", "Nggak bakal lepas, Bu! Aneh deh, tiap kali dipegang rasanya selalu hangat kayak perapian.", "Baskara Kecil"),
+		DialogBaris.buat("npc_darma", "Tuh dengar. Baru sebesar ini saja dia sudah pintar menjaga pusaka ibunya.", "Darma"),
+		DialogBaris.buat("npc_mira", "Kamu juga, Darma. Zirah Kavaca itu berat, lepas dulu sebelum supnya dingin. Desa ini sudah lama tenang.", "Mira"),
+		DialogBaris.buat("npc_darma", "Bentar lagi, Mir. Firasatku nggak enak dari sore tadi. Habis ngecek pagar barat, aku langsung masuk.", "Darma")
 	]
 	cutscene_tenang.daftar_step = [t1, t2]
 	
@@ -153,11 +153,11 @@ func _susun_semua_cutscene() -> void:
 	var s4: CutsceneStep = CutsceneStep.new()
 	s4.tipe = CutsceneStep.TipeStep.DIALOG
 	s4.daftar_baris = [
-		DialogBaris.buat("pasukan_1", "Darma. Lepas zirahmu, dan serahkan liontin di tangan istrimu.", "Komandan Varkas"),
-		DialogBaris.buat("npc_darma", "Orang-orang Varkas... Mira! Bawa Baskara ke belakang, sekarang!", "Darma"),
-		DialogBaris.buat("npc_mira", "Darma, rumah sebelah sudah terbakar! Mereka banyak sekali!", "Mira"),
-		DialogBaris.buat("npc_darma", "Aku tahan di sini. Jangan lihat belakang, bawa dia keluar dari desa!", "Darma"),
-		DialogBaris.buat("pasukan_1", "Terserah. Ambil paksa.", "Komandan Varkas")
+		DialogBaris.buat("pasukan_1", "Darma sang penjaga Kavaca. Lepas zirahmu, dan serahkan liontin di tangan istrimu. Tuan Varkas tidak suka menunggu.", "Komandan Varkas"),
+		DialogBaris.buat("npc_darma", "Pasukan Varkas... jadi kalian masih memburu kami sampai ke desa sekecil ini?! Mira, bawa Baskara ke belakang sekarang!", "Darma"),
+		DialogBaris.buat("npc_mira", "Darma, atap tetangga sudah dilahap api! Jalan barat sudah mereka kepung!", "Mira"),
+		DialogBaris.buat("npc_darma", "Aku tahan mereka di sini. Jangan menoleh ke belakang, bawa Baskara keluar lewat gerbang timur!", "Darma"),
+		DialogBaris.buat("pasukan_1", "Keras kepala. Kalau begitu kita ambil paksa di atas abu rumahmu.", "Komandan Varkas")
 	]
 	
 	var s5: CutsceneStep = CutsceneStep.new()
@@ -179,9 +179,9 @@ func _susun_semua_cutscene() -> void:
 	var b1: CutsceneStep = CutsceneStep.new()
 	b1.tipe = CutsceneStep.TipeStep.DIALOG
 	b1.daftar_baris = [
-		DialogBaris.buat("npc_darma", "Kh... kakiku... Mira, jangan diam di situ! Lari!", "Darma"),
-		DialogBaris.buat("player", "Ayah?! Ayah bangun!!", "Baskara Kecil"),
-		DialogBaris.buat("pasukan_1", "Sudah cukup. Ambil liontinnya.", "Komandan Varkas")
+		DialogBaris.buat("npc_darma", "Kh... kakiku kena tebas... Mira, jangan berdiri di situ! Bawa anak kita lari!", "Darma"),
+		DialogBaris.buat("player", "Ayah?! Ayah bangun!! Jangan tinggalin kami!", "Baskara Kecil"),
+		DialogBaris.buat("pasukan_1", "Satu penghalang tumbang. Sekarang serahkan liontin itu, atau kalian menyusulnya.", "Komandan Varkas")
 	]
 	
 	var b2: CutsceneStep = CutsceneStep.new()
@@ -194,10 +194,10 @@ func _susun_semua_cutscene() -> void:
 	var b3: CutsceneStep = CutsceneStep.new()
 	b3.tipe = CutsceneStep.TipeStep.DIALOG
 	b3.daftar_baris = [
-		DialogBaris.buat("npc_mira", "Jangan mendekat!", "Mira"),
-		DialogBaris.buat("npc_mira", "Baskara... pegang kalung Ibu. Lari lurus ke gerbang timur, jangan menoleh.", "Mira"),
-		DialogBaris.buat("player", "Bu... Ibu ikut, kan?! Aku nggak mau sendiri!", "Baskara Kecil"),
-		DialogBaris.buat("npc_mira", "Dengar Ibu, Ra. Hidup terus buat Ayah sama Ibu... LARI SEKARANG!", "Mira")
+		DialogBaris.buat("npc_mira", "Jangan selangkah pun mendekati anakku!", "Mira"),
+		DialogBaris.buat("npc_mira", "Baskara... genggam kalung Ibu erat-erat. Lari lurus ke gerbang timur, jangan pernah menoleh ke belakang.", "Mira"),
+		DialogBaris.buat("player", "Bu... Ibu ikut lari juga, kan?! Aku nggak mau sendiri di luar sana!", "Baskara Kecil"),
+		DialogBaris.buat("npc_mira", "Dengar Ibu, Ra. Selama kamu masih hidup, cahaya Ayah dan Ibu nggak akan pernah padam... LARI SEKARANG!", "Mira")
 	]
 	
 	cutscene_2.daftar_step = [b1, b2, b3]
@@ -278,7 +278,6 @@ func _efek_darma_tumbang() -> void:
 
 func _efek_ledakan_mira() -> void:
 	GameManager.sedang_cutscene = true
-	# Mira melempar/menyerahkan Liontin bercahaya cyan ke Baskara Kecil sebelum ledakan!
 	if npc_mira and baskara:
 		EfekIkonTerbang.lempar_ikon(
 			self,

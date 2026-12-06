@@ -13,6 +13,18 @@ extends CanvasLayer
 @onready var label_cd_helm: Label = $MarginContainer/TengahBawah/SlotHelm/LabelCdHelm
 @onready var bingkai_aktif_helm: ReferenceRect = $MarginContainer/TengahBawah/SlotHelm/BingkaiAktifHelm
 @onready var label_tombol_helm: Label = $MarginContainer/TengahBawah/SlotHelm/LabelTombolHelm
+@onready var overlay_cd_chest: ColorRect = get_node_or_null("MarginContainer/TengahBawah/SlotChest/OverlayCdChest")
+@onready var label_cd_chest: Label = get_node_or_null("MarginContainer/TengahBawah/SlotChest/LabelCdChest")
+@onready var bingkai_aktif_chest: ReferenceRect = get_node_or_null("MarginContainer/TengahBawah/SlotChest/BingkaiAktifChest")
+@onready var label_tombol_chest: Label = get_node_or_null("MarginContainer/TengahBawah/SlotChest/LabelTombolChest")
+@onready var overlay_cd_legs: ColorRect = get_node_or_null("MarginContainer/TengahBawah/SlotLegs/OverlayCdLegs")
+@onready var label_cd_legs: Label = get_node_or_null("MarginContainer/TengahBawah/SlotLegs/LabelCdLegs")
+@onready var bingkai_aktif_legs: ReferenceRect = get_node_or_null("MarginContainer/TengahBawah/SlotLegs/BingkaiAktifLegs")
+@onready var label_tombol_legs: Label = get_node_or_null("MarginContainer/TengahBawah/SlotLegs/LabelTombolLegs")
+@onready var overlay_cd_boots: ColorRect = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/OverlayCdBoots")
+@onready var label_cd_boots: Label = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/LabelCdBoots")
+@onready var bingkai_aktif_boots: ReferenceRect = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/BingkaiAktifBoots")
+@onready var label_tombol_boots: Label = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/LabelTombolBoots")
 @onready var boss_bar_container = get_node_or_null("MarginContainer/BossBarContainer")
 @onready var label_nama_boss = get_node_or_null("MarginContainer/BossBarContainer/LabelNamaBoss")
 @onready var bar_hp_boss = get_node_or_null("MarginContainer/BossBarContainer/BossHPBar")
@@ -46,7 +58,17 @@ func _ready() -> void:
 		slot.focus_mode = Control.FOCUS_NONE
 		
 	label_tombol_helm.visible = GameManager.armor_dimiliki["helm"]
+	if label_tombol_chest:
+		label_tombol_chest.visible = GameManager.armor_dimiliki["chest"]
+	if label_tombol_legs:
+		label_tombol_legs.visible = GameManager.armor_dimiliki["leg"]
+	if label_tombol_boots:
+		label_tombol_boots.visible = GameManager.armor_dimiliki["boots"]
+
 	slot_helm.pressed.connect(func(): GlobalSignal.pakai_skill_armor.emit("helm"))
+	slot_chest.pressed.connect(func(): GlobalSignal.pakai_skill_armor.emit("chest"))
+	slot_legs.pressed.connect(func(): GlobalSignal.pakai_skill_armor.emit("leg"))
+	slot_boots.pressed.connect(func(): GlobalSignal.pakai_skill_armor.emit("boots"))
 	
 	if boss_bar_container:
 		boss_bar_container.visible = false
@@ -108,33 +130,59 @@ func update_armor(nama_armor: String) -> void:
 		"helm":
 			slot_helm.disabled = false
 			label_tombol_helm.visible = true
-		"chest": slot_chest.disabled = false
-		"leg": slot_legs.disabled = false
-		"boots": slot_boots.disabled = false
+		"chest":
+			slot_chest.disabled = false
+			if label_tombol_chest:
+				label_tombol_chest.visible = true
+		"leg":
+			slot_legs.disabled = false
+			if label_tombol_legs:
+				label_tombol_legs.visible = true
+		"boots":
+			slot_boots.disabled = false
+			if label_tombol_boots:
+				label_tombol_boots.visible = true
 
 func update_stamina(stamina_sekarang: float, stamina_maks: float) -> void:
 	bar_dash.max_value = stamina_maks
 	bar_dash.value = stamina_sekarang
 
+func _ambil_ui_skill(nama_armor: String) -> Dictionary:
+	match nama_armor:
+		"helm":
+			return {"overlay": overlay_cd_helm, "label": label_cd_helm, "bingkai": bingkai_aktif_helm}
+		"chest":
+			return {"overlay": overlay_cd_chest, "label": label_cd_chest, "bingkai": bingkai_aktif_chest}
+		"leg":
+			return {"overlay": overlay_cd_legs, "label": label_cd_legs, "bingkai": bingkai_aktif_legs}
+		"boots":
+			return {"overlay": overlay_cd_boots, "label": label_cd_boots, "bingkai": bingkai_aktif_boots}
+	return {}
+
 func update_cooldown_skill(nama_armor: String, sisa_waktu: float, total_waktu: float) -> void:
-	if nama_armor != "helm" or overlay_cd_helm == null:
+	var ui: Dictionary = _ambil_ui_skill(nama_armor)
+	var overlay: ColorRect = ui.get("overlay", null) as ColorRect
+	var lbl: Label = ui.get("label", null) as Label
+	if overlay == null or lbl == null:
 		return
 	if sisa_waktu > 0.0 and total_waktu > 0.0:
 		var rasio: float = clampf(sisa_waktu / total_waktu, 0.0, 1.0)
-		overlay_cd_helm.visible = true
-		overlay_cd_helm.anchor_top = 1.0 - rasio
-		overlay_cd_helm.anchor_bottom = 1.0
-		overlay_cd_helm.offset_top = 0.0
-		overlay_cd_helm.offset_bottom = 0.0
-		label_cd_helm.visible = true
-		label_cd_helm.text = str(int(ceilf(sisa_waktu)))
+		overlay.visible = true
+		overlay.anchor_top = 1.0 - rasio
+		overlay.anchor_bottom = 1.0
+		overlay.offset_top = 0.0
+		overlay.offset_bottom = 0.0
+		lbl.visible = true
+		lbl.text = str(int(ceilf(sisa_waktu)))
 	else:
-		overlay_cd_helm.visible = false
-		label_cd_helm.visible = false
+		overlay.visible = false
+		lbl.visible = false
 
 func update_status_skill(nama_armor: String, sedang_aktif: bool) -> void:
-	if nama_armor == "helm" and bingkai_aktif_helm:
-		bingkai_aktif_helm.visible = sedang_aktif
+	var ui: Dictionary = _ambil_ui_skill(nama_armor)
+	var bingkai: ReferenceRect = ui.get("bingkai", null) as ReferenceRect
+	if bingkai:
+		bingkai.visible = sedang_aktif
 
 func tampilkan_boss_bar(nama_boss: String, hp_sekarang: int, hp_maks: int) -> void:
 	if boss_bar_container == null:

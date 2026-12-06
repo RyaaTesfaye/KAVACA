@@ -113,7 +113,8 @@ func hadap_ke_posisi(target_pos: Vector2) -> void:
 	var selisih = target_pos - global_position
 	if absf(selisih.x) > absf(selisih.y):
 		arah_sekarang = "horizon"
-		sprite.flip_h = (selisih.x < 0.0)
+		if sprite:
+			sprite.flip_h = (selisih.x < 0.0)
 	elif selisih.y < 0.0:
 		arah_sekarang = "atas"
 	else:
@@ -124,7 +125,8 @@ func gerak_autopilot(arah: Vector2, kec: float) -> void:
 	velocity = arah * kec
 	if absf(arah.x) > absf(arah.y):
 		arah_sekarang = "horizon"
-		sprite.flip_h = (arah.x < 0.0)
+		if sprite:
+			sprite.flip_h = (arah.x < 0.0)
 	elif arah.y < 0.0:
 		arah_sekarang = "atas"
 	else:
@@ -138,10 +140,12 @@ func berhenti_autopilot(arah_hadap: String = "") -> void:
 		"bawah": arah_sekarang = "bawah"
 		"kiri":
 			arah_sekarang = "horizon"
-			sprite.flip_h = true
+			if sprite:
+				sprite.flip_h = true
 		"kanan":
 			arah_sekarang = "horizon"
-			sprite.flip_h = false
+			if sprite:
+				sprite.flip_h = false
 
 func _on_area_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):

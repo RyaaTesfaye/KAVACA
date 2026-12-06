@@ -9,14 +9,14 @@ const TEX_BASKARA_HELM_CHEST_LEGS: Texture2D = preload("res://assets/sprites/cha
 const TEX_BASKARA_FULL_ARMOR: Texture2D = preload("res://assets/sprites/characters/baskara_fullarmor.png")
 
 @export var speed: float = 100.0
-@export var kecepatan_dash: float = 6.0
-@export var durasi_dash: float = 0.17
-@export var dash_cooldown: float = 0.28
+@export var kecepatan_dash: float = 2.0
+@export var durasi_dash: float = 0.47
+@export var dash_cooldown: float = 0.2
 @export var kebal : bool = false
 @export var max_stamina: float = 100.0
 @export var biaya_dash: float = 38.0
 @export var regen_stamina: float = 36.0
-@export var stamina_regen_delay: float = 0.8
+@export var stamina_regen_delay: float = 0.9
 @export var damage_dasar: int = 1
 @export var mode_kontrol: ModeKontrol = ModeKontrol.NORMAL
 @export var tampilan_kecil: bool = false
@@ -27,13 +27,14 @@ const TEX_BASKARA_FULL_ARMOR: Texture2D = preload("res://assets/sprites/characte
 @export var cooldown_resonance: float = 8.0
 @export var radius_resonance: float = 340.0
 
-@export var sfx_hurt: AudioStream = preload("res://assets/audio/sfx/Player Hurt.MP3")
-@export var sfx_heal: AudioStream
-@export var sfx_skill_helm: AudioStream = preload("res://assets/audio/sfx/Player Dash.MP3")
+@export var sfx_hurt: AudioStream = preload("res://assets/audio/sfx/player_hurt.wav")
+@export var sfx_heal: AudioStream = preload("res://assets/audio/sfx/drink_potion.wav")
+@export var sfx_skill_helm: AudioStream = preload("res://assets/audio/sfx/skill_helm.wav")
 
 var last_dir: Vector2 = Vector2.DOWN  
 var stamina: float = 100.0
 var sedang_dash: bool = false
+var sedang_terjang: bool = false
 var sisa_delay_stamina: float = 0.0
 var sisa_cd_dash: float = 0.0
 var is_dead: bool = false
@@ -62,10 +63,12 @@ var sisa_guncang: float = 0.0
 @onready var timer_kebal = $TimerKebal
 @onready var hurtbox = $Hurtbox
 @onready var kamera: Camera2D = get_node_or_null("Camera2D")
+@onready var skill_armor: SkillArmor = get_node_or_null("SkillArmor") as SkillArmor
 
 var last_anim_dir = "_bawah"
 
 func _ready() -> void:
+	set_collision_mask_value(6, true)
 	if has_node("hud"):
 		$hud.visible = true
 	if GameManager.pakai_posisi_checkpoint:
@@ -85,6 +88,8 @@ func _ready() -> void:
 	update_stat_player()
 	
 	state_machine.inisialisasi(self)
+	if skill_armor:
+		skill_armor.inisialisasi(self)
 	set_mode_kontrol(mode_kontrol)
 	set_tampilan_kecil(tampilan_kecil)
 	update_tampilan_armor(false)
@@ -108,6 +113,8 @@ func set_mode_kontrol(mode_baru: ModeKontrol) -> void:
 			izin_potion = false
 			izin_skill = false
 			_matikan_resonance_sight()
+			if skill_armor:
+				skill_armor.reset_semua_skill()
 			if has_node("hud") and $hud.has_method("set_mode_hud_combat"):
 				$hud.set_mode_hud_combat(false)
 		ModeKontrol.TUTORIAL:
@@ -183,6 +190,8 @@ func update_tampilan_armor(dengan_kilau: bool = false) -> void:
 func update_stat_player() -> void:
 	if hitbox:
 		var dmg: int = damage_dasar + GameManager.bonus_damage
+		if skill_armor:
+			dmg += skill_armor.ambil_bonus_damage()
 		if resonance_aktif:
 			dmg *= 2
 		hitbox.damage = dmg
@@ -224,6 +233,8 @@ func _physics_process(delta: float) -> void:
 		sisa_durasi_helm -= delta
 		if sisa_durasi_helm <= 0.0:
 			_matikan_resonance_sight()
+			if skill_armor:
+				skill_armor.reset_semua_skill()
 			
 	if sisa_cd_helm > 0.0:
 		sisa_cd_helm = maxf(0.0, sisa_cd_helm - delta)
@@ -294,7 +305,9 @@ func set_hud_tampil(tampil: bool) -> void:
 
 
 func _on_hurtbox_kena_hit(damage_masuk: int, _posisi_penyerang: Vector2) -> void:
-	if kebal or sedang_dash or is_dead or GameManager.sedang_cutscene or DialogManager.sedang_fade:
+	if kebal or sedang_dash or sedang_terjang or is_dead or GameManager.sedang_cutscene or DialogManager.sedang_fade:
+		return
+	if skill_armor and skill_armor.serap_damage_tameng(_posisi_penyerang):
 		return
 	GameManager.ubah_hp(-damage_masuk)
 	AudioManager.play_sfx(sfx_hurt, 0.08)
@@ -303,6 +316,8 @@ func _on_hurtbox_kena_hit(damage_masuk: int, _posisi_penyerang: Vector2) -> void
 	
 	if GameManager.hp <= 0:
 		_matikan_resonance_sight()
+		if skill_armor:
+			skill_armor.reset_semua_skill()
 		state_machine.ganti_state("dead")
 		return
 		
@@ -330,11 +345,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("skill_helm"):
 		if izin_skill:
 			aktifkan_resonance_sight()
+	elif event.is_action_pressed("skill_chest"):
+		if izin_skill and skill_armor:
+			skill_armor.coba_aktifkan("chest")
+	elif event.is_action_pressed("skill_leg"):
+		if izin_skill and skill_armor:
+			skill_armor.coba_aktifkan("leg")
+	elif event.is_action_pressed("skill_boots"):
+		if izin_skill and skill_armor:
+			skill_armor.coba_aktifkan("boots")
 
 
 func _on_pakai_skill_armor(nama_armor: String) -> void:
-	if nama_armor == "helm" and izin_skill and not is_dead and GameManager.boleh_kontrol_player():
+	if not izin_skill or is_dead or not GameManager.boleh_kontrol_player():
+		return
+	if nama_armor == "helm":
 		aktifkan_resonance_sight()
+	elif skill_armor:
+		skill_armor.coba_aktifkan(nama_armor)
 
 
 func aktifkan_resonance_sight() -> void:
@@ -441,12 +469,12 @@ func catat_dash_dipakai() -> void:
 	sisa_cd_dash = dash_cooldown
 
 func boleh_dash() -> bool:
-	if not izin_dash or is_dead or mode_autopilot or sedang_dash or sisa_cd_dash > 0.0 or not GameManager.boleh_kontrol_player():
+	if not izin_dash or is_dead or mode_autopilot or sedang_dash or sedang_terjang or sisa_cd_dash > 0.0 or not GameManager.boleh_kontrol_player():
 		return false
 	return stamina >= biaya_dash
 
 func boleh_serang() -> bool:
-	if not izin_attack or is_dead or mode_autopilot or not GameManager.boleh_kontrol_player():
+	if not izin_attack or is_dead or mode_autopilot or sedang_terjang or not GameManager.boleh_kontrol_player():
 		return false
 	var kontrol_hover = get_viewport().gui_get_hovered_control()
 	if kontrol_hover != null:

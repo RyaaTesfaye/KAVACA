@@ -19,7 +19,7 @@ func mulai_bicara() -> void:
 			]
 		4:
 			baris = [
-				DialogBaris.buat("self", "Lewat gerbang timur itu langsung tembus ke Hutan Aksa. Helm Kavaca ada di sana.", "Darma"),
+				DialogBaris.buat("self", "Lewat gerbang timur itu langsung tembus ke Rimba Aksa. Helm Kavaca ada di sana.", "Darma"),
 				DialogBaris.buat("self", "Jangan cuma mikir menang, Ra. Pulang hidup-hidup.", "Darma")
 			]
 		_:

@@ -6,7 +6,7 @@ func masuk():
 		aktor.anim.play("idle" + aktor.last_anim_dir)
 	
 func update_physics(_delta: float):
-	if aktor.mode_autopilot:
+	if aktor.mode_autopilot or aktor.sedang_terjang:
 		return
 	if not GameManager.boleh_kontrol_player():
 		aktor.velocity = Vector2.ZERO

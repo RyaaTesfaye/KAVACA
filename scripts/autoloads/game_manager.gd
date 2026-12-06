@@ -2,8 +2,11 @@ extends Node
 
 const SCENE_MENU_PRASASTI = "res://scenes/ui/menus/menu_prasasti.tscn"
 const PATH_KATALOG_LEVEL = "res://resources/levels/katalog_level.tres"
+const PATH_MEMORI_PEDAGANG = "user://kavaca_merchant_mem.cfg"
+const MAKS_LEVEL_BATU_ASAH: int = 5
+const MAKS_LEVEL_JIMAT: int = 5
 
-var max_hp: int = 99999999
+var max_hp: int = 100
 var hp: int = 100
 var koin: int = 0
 var max_potion: int = 5
@@ -17,16 +20,22 @@ var armor_dimiliki: Dictionary = {
 	"leg": false,
 	"boots": false
 }
+var liontin_diambil: bool = false
+var boss_aktif_id: String = "aksa"
 
 var sedang_dialog: bool = false
 var sedang_cutscene: bool = false
+var sedang_sorot_altar: bool = false
 var objektif_aktif: String = ""
+var merchant_visited_zones: Array[String] = []
 var cutscene_selesai: Dictionary = {}
 var quest_status: Dictionary = {}
 var upgrade_dibeli: Dictionary = {
 	"batu_asah": false,
 	"jimat_vitalitas": false
 }
+var level_batu_asah: int = 0
+var level_jimat: int = 0
 
 var daftar_level: Array[LevelData] = []
 var level_selesai: Dictionary = {}
@@ -45,6 +54,23 @@ var sedang_hitstop: bool = false
 
 func _ready() -> void:
 	_siapkan_daftar_level()
+	_muat_memori_pedagang()
+
+func _muat_memori_pedagang() -> void:
+	var cfg: ConfigFile = ConfigFile.new()
+	if cfg.load(PATH_MEMORI_PEDAGANG) == OK:
+		var data = cfg.get_value("pedagang", "visited_zones", [])
+		merchant_visited_zones.clear()
+		if data is Array:
+			for item in data:
+				var s: String = str(item).strip_edges()
+				if s != "" and not merchant_visited_zones.has(s):
+					merchant_visited_zones.append(s)
+
+func _simpan_memori_pedagang() -> void:
+	var cfg: ConfigFile = ConfigFile.new()
+	cfg.set_value("pedagang", "visited_zones", merchant_visited_zones)
+	cfg.save(PATH_MEMORI_PEDAGANG)
 
 func _siapkan_daftar_level() -> void:
 	daftar_level.clear()
@@ -74,11 +100,25 @@ func set_objektif(teks: String) -> void:
 	objektif_aktif = teks.strip_edges()
 	GlobalSignal.objektif_berubah.emit(objektif_aktif)
 
+func catat_kunjungan_pedagang(zone_id: String) -> void:
+	var kunci: String = zone_id.strip_edges().to_lower()
+	if kunci != "" and not merchant_visited_zones.has(kunci):
+		merchant_visited_zones.append(kunci)
+		_simpan_memori_pedagang()
+
+func sudah_bertemu_pedagang_sebelumnya(zone_id_sekarang: String) -> bool:
+	var kunci: String = zone_id_sekarang.strip_edges().to_lower()
+	for z in merchant_visited_zones:
+		if z.to_lower() != kunci:
+			return true
+	return false
+
 func bersihkan_state_transisi() -> void:
 	Engine.time_scale = 1.0
 	sedang_hitstop = false
 	sedang_dialog = false
 	sedang_cutscene = false
+	sedang_sorot_altar = false
 	set_objektif("")
 	DialogManager.paksa_henti_dialog()
 	DialogManager.tutup_gumam()
@@ -102,6 +142,17 @@ func mulai_level(id_level: String, teks_fade: String = "") -> void:
 	bersihkan_state_transisi()
 	level_aktif_id = data.level_id
 	sedang_replay = apakah_level_selesai(data.level_id)
+	match data.level_id:
+		"babak_1":
+			boss_aktif_id = "aksa"
+		"babak_2":
+			boss_aktif_id = "karang"
+		"babak_3":
+			boss_aktif_id = "sura"
+		"babak_4":
+			boss_aktif_id = "maruta"
+		"babak_akhir":
+			boss_aktif_id = "varkas"
 	
 	# Anti-softlock: selalu mulai level dengan HP penuh & minimal 3 Potion
 	pulihkan_penuh()
@@ -164,7 +215,7 @@ func apakah_input_terkunci() -> bool:
 	return Time.get_ticks_msec() < waktu_buka_input_ms
 
 func boleh_kontrol_player() -> bool:
-	return not sedang_dialog and not sedang_cutscene and not DialogManager.sedang_fade and not apakah_input_terkunci()
+	return not sedang_dialog and not sedang_cutscene and not sedang_sorot_altar and not DialogManager.sedang_fade and not apakah_input_terkunci()
 
 func ubah_hp(jumlah: int) -> void:
 	hp = clamp(hp + jumlah, 0, max_hp)
@@ -175,9 +226,171 @@ func tambah_koin(jumlah: int) -> void:
 	GlobalSignal.koin_berubah.emit(koin)
 
 func buka_armor(nama_armor: String) -> void:
+	if nama_armor == "liontin":
+		liontin_diambil = true
+		GlobalSignal.armor_dibuka.emit("liontin")
+		return
 	if armor_dimiliki.has(nama_armor):
 		armor_dimiliki[nama_armor] = true
 		GlobalSignal.armor_dibuka.emit(nama_armor)
+
+func sudah_punya_hadiah(reward_id: String) -> bool:
+	if reward_id == "liontin":
+		return liontin_diambil
+	return armor_dimiliki.get(reward_id, false)
+
+func ambil_konfig_boss(id_boss: String = "") -> Dictionary:
+	var kunci: String = id_boss.strip_edges().to_lower()
+	if kunci == "":
+		kunci = boss_aktif_id.strip_edges().to_lower()
+	if kunci == "":
+		kunci = "aksa"
+	match kunci:
+		"karang":
+			return {
+				"id": "karang",
+				"level_id": "babak_2",
+				"nama_boss": "KARANG, THE BASTION",
+				"subjudul_boss": "Perisai Batu Benteng",
+				"max_hp": 34,
+				"speed": 48.0,
+				"damage_kontak": 18,
+				"damage_proyektil": 16,
+				"damage_slam": 28,
+				"skala": Vector2(2.45, 2.45),
+				"texture_path": "res://assets/sprites/enemies/Enemies/Slime/Slime_Big/Slime_Big_Blue.png",
+				"self_modulate": Color(0.9, 0.96, 1.0, 1.0),
+				"warna_dasar": Color.WHITE,
+				"warna_fase2": Color(0.95, 0.72, 0.58, 1.0),
+				"canvas_tint": Color(0.88, 0.9, 0.96, 1.0),
+				"bgm_path": "res://assets/audio/bgm/Boss/Karang, The Bastion.mp3",
+				"reward_id": "chest",
+				"reward_nama": "Zirah Dada Kavaca",
+				"reward_region": Rect2(57, 0, 56, 56),
+				"pesan_ambil": "Zirah Dada Kavaca pulih! Skill Baru: Tameng Karang [2]",
+				"dialog_ambil": [
+					"Zirah dada ini masih menyimpan bekas hantaman Malam Bara... akhirnya kembali.",
+					"Tinggal Zirah Kaki dan Sepatu lagi sebelum zirah Ayah utuh sepenuhnya."
+				],
+				"judul_victory": "BABAK II SELESAI: ZIRAH DADA PULIH",
+				"sub_victory": "Karang, The Bastion tumbang!\nZirah Dada Kavaca kembali ke tangan Baskara."
+			}
+		"sura":
+			return {
+				"id": "sura",
+				"level_id": "babak_3",
+				"nama_boss": "SURA, THE FANG",
+				"subjudul_boss": "Pemburu Lembah Taring",
+				"max_hp": 38,
+				"speed": 68.0,
+				"damage_kontak": 18,
+				"damage_proyektil": 18,
+				"damage_slam": 26,
+				"skala": Vector2(2.3, 2.3),
+				"texture_path": "res://assets/sprites/enemies/Enemies/Slime/Slime_Big/Slime_Big_Red.png",
+				"self_modulate": Color.WHITE,
+				"warna_dasar": Color.WHITE,
+				"warna_fase2": Color(1.0, 0.44, 0.42, 1.0),
+				"canvas_tint": Color(0.96, 0.9, 0.88, 1.0),
+				"bgm_path": "res://assets/audio/bgm/Boss/Sura, The Fang.mp3",
+				"reward_id": "leg",
+				"reward_nama": "Zirah Kaki Kavaca",
+				"reward_region": Rect2(114, 0, 56, 56),
+				"pesan_ambil": "Zirah Kaki Kavaca pulih! Skill Baru: Terjang Maruta [3]",
+				"dialog_ambil": [
+					"Zirah Kaki Kavaca sudah di tanganku. Langkahku terasa jauh lebih mantap sekarang.",
+					"Satu kepingan terakhir menungguku di Lintasan Maruta."
+				],
+				"judul_victory": "BABAK III SELESAI: ZIRAH KAKI PULIH",
+				"sub_victory": "Sura, The Fang tumbang!\nZirah Kaki Kavaca kembali ke tangan Baskara."
+			}
+		"maruta":
+			return {
+				"id": "maruta",
+				"level_id": "babak_4",
+				"nama_boss": "MARUTA, THE TEMPEST",
+				"subjudul_boss": "Penjaga Jalur Badai",
+				"max_hp": 42,
+				"speed": 74.0,
+				"damage_kontak": 18,
+				"damage_proyektil": 18,
+				"damage_slam": 26,
+				"skala": Vector2(2.25, 2.25),
+				"texture_path": "res://assets/sprites/enemies/Enemies/Slime/Slime_Big/Slime_Big_Yellow.png",
+				"self_modulate": Color.WHITE,
+				"warna_dasar": Color.WHITE,
+				"warna_fase2": Color(0.86, 0.72, 1.0, 1.0),
+				"canvas_tint": Color(0.86, 0.94, 1.0, 1.0),
+				"bgm_path": "res://assets/audio/bgm/Boss/Sura, The Fang.mp3",
+				"reward_id": "boots",
+				"reward_nama": "Sepatu Kavaca",
+				"reward_region": Rect2(171, 0, 56, 56),
+				"pesan_ambil": "Zirah Kavaca utuh! Skill Pamungkas: Resonansi Kavaca [4]",
+				"dialog_ambil": [
+					"Sepatu Kavaca... akhirnya keempat kepingan zirah Ayah bersatu lagi.",
+					"Tidak ada alasan menunda lagi. Aku siap menembus Markas Varkas."
+				],
+				"judul_victory": "BABAK IV SELESAI: ZIRAH KAVACA UTUH",
+				"sub_victory": "Maruta, The Tempest tumbang!\nKeempat bagian Zirah Kavaca telah kembali utuh."
+			}
+		"varkas":
+			return {
+				"id": "varkas",
+				"level_id": "babak_akhir",
+				"nama_boss": "VARKAS, PENGUASA BARA",
+				"subjudul_boss": "Dalang Malam Bara",
+				"max_hp": 54,
+				"speed": 66.0,
+				"damage_kontak": 20,
+				"damage_proyektil": 20,
+				"damage_slam": 30,
+				"skala": Vector2(2.55, 2.55),
+				"texture_path": "res://assets/sprites/enemies/Enemies/Slime/Slime_Big/Slime_Big_Pink.png",
+				"self_modulate": Color(0.92, 0.45, 0.58, 1.0),
+				"warna_dasar": Color.WHITE,
+				"warna_fase2": Color(1.0, 0.28, 0.38, 1.0),
+				"canvas_tint": Color(0.88, 0.78, 0.84, 1.0),
+				"bgm_path": "res://assets/audio/bgm/Boss/Final Boss.mp3",
+				"reward_id": "liontin",
+				"reward_nama": "Liontin Mira",
+				"reward_region": Rect2(0, 0, 0, 0),
+				"pesan_ambil": "Liontin Mira akhirnya kembali ke tangan Baskara!",
+				"dialog_ambil": [
+					"Liontin Ibu... akhirnya benar-benar kembali, dan Malam Bara berakhir malam ini.",
+					"Yah, Bu... warisan kalian sudah aman."
+				],
+				"judul_victory": "TAMAT: LIONTIN MIRA & KAVACA UTUH",
+				"sub_victory": "Varkas tumbang di tahtanya!\nLiontin Mira dan Zirah Kavaca akhirnya kembali."
+			}
+		_:
+			return {
+				"id": "aksa",
+				"level_id": "babak_1",
+				"nama_boss": "AKSA, THE WATCHER",
+				"subjudul_boss": "Penjaga Rimba Kuno",
+				"max_hp": 25,
+				"speed": 56.0,
+				"damage_kontak": 15,
+				"damage_proyektil": 15,
+				"damage_slam": 25,
+				"skala": Vector2(2.2, 2.2),
+				"texture_path": "res://assets/sprites/enemies/Enemies/Slime/Slime_Big/Slime_Big_Green.png",
+				"self_modulate": Color(0.75, 0.65, 1.0, 1.0),
+				"warna_dasar": Color.WHITE,
+				"warna_fase2": Color(1.0, 0.72, 0.88, 1.0),
+				"canvas_tint": Color(0.95, 0.95, 0.98, 1.0),
+				"bgm_path": "res://assets/audio/bgm/Boss/Aksa, The Watcher.mp3",
+				"reward_id": "helm",
+				"reward_nama": "Helm Kavaca",
+				"reward_region": Rect2(0, 0, 56, 56),
+				"pesan_ambil": "Helm Kavaca pulih! Skill Aktif: Resonance Sight [1]",
+				"dialog_ambil": [
+					"Helm milik Ayah... akhirnya satu bagian balik ke tangan kita.",
+					"Masih ada tiga lagi. Tunggu saja, Varkas."
+				],
+				"judul_victory": "BABAK I SELESAI: HELM KAVACA PULIH",
+				"sub_victory": "Aksa, The Watcher tumbang!\nHelm Kavaca milik Darma kembali ke tangan Baskara."
+			}
 
 func pakai_potion() -> bool:
 	if potion > 0 and hp < max_hp and hp > 0:
@@ -195,20 +408,28 @@ func beli_potion_toko(harga: int) -> bool:
 	GlobalSignal.potion_berubah.emit(potion)
 	return true
 
+func ambil_harga_batu_asah(harga_dasar: int = 25, kenaikan: int = 20) -> int:
+	return harga_dasar + (level_batu_asah * kenaikan)
+
+func ambil_harga_jimat_hp(harga_dasar: int = 20, kenaikan: int = 15) -> int:
+	return harga_dasar + (level_jimat * kenaikan)
+
 func beli_batu_asah(harga: int) -> bool:
-	if upgrade_dibeli.get("batu_asah", false) or koin < harga:
+	if level_batu_asah >= MAKS_LEVEL_BATU_ASAH or koin < harga:
 		return false
 	tambah_koin(-harga)
-	upgrade_dibeli["batu_asah"] = true
+	level_batu_asah += 1
+	upgrade_dibeli["batu_asah"] = (level_batu_asah >= MAKS_LEVEL_BATU_ASAH)
 	bonus_damage += 1
 	GlobalSignal.stat_player_berubah.emit()
 	return true
 
 func beli_jimat_hp(harga: int, tambahan_hp: int = 25) -> bool:
-	if upgrade_dibeli.get("jimat_vitalitas", false) or koin < harga:
+	if level_jimat >= MAKS_LEVEL_JIMAT or koin < harga:
 		return false
 	tambah_koin(-harga)
-	upgrade_dibeli["jimat_vitalitas"] = true
+	level_jimat += 1
+	upgrade_dibeli["jimat_vitalitas"] = (level_jimat >= MAKS_LEVEL_JIMAT)
 	max_hp += tambahan_hp
 	hp = min(hp + tambahan_hp, max_hp)
 	GlobalSignal.hp_berubah.emit(hp, max_hp)
@@ -255,12 +476,6 @@ func pindah_ke_zona(scene_tujuan: String, pos_spawn: Vector2 = Vector2.ZERO, tek
 		get_tree().change_scene_to_file(path_tujuan)
 	, "", 0.8)
 
-func mulai_petualangan_baru(scene_mulai: String = "") -> void:
-	if scene_mulai != "":
-		scene_awal_default = scene_mulai
-	reset_game_baru()
-	get_tree().change_scene_to_file(scene_awal_default)
-
 func reset_game_baru() -> void:
 	bersihkan_state_transisi()
 	max_hp = 100
@@ -274,10 +489,16 @@ func reset_game_baru() -> void:
 	level_selesai.clear()
 	cutscene_selesai.clear()
 	quest_status.clear()
+	merchant_visited_zones.clear()
+	_simpan_memori_pedagang()
 	for kunci_u in upgrade_dibeli.keys():
 		upgrade_dibeli[kunci_u] = false
+	level_batu_asah = 0
+	level_jimat = 0
 	for kunci in armor_dimiliki.keys():
 		armor_dimiliki[kunci] = false
+	liontin_diambil = false
+	boss_aktif_id = "aksa"
 	checkpoint_scene = scene_awal_default
 	checkpoint_posisi = Vector2.ZERO
 	pakai_posisi_checkpoint = false

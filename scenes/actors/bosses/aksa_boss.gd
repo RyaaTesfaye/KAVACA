@@ -12,11 +12,11 @@ extends CharacterBody2D
 @export var tampilkan_helm_placeholder: bool = true
 @export var scene_drop_helm: PackedScene = preload("res://scenes/objects/interactables/item_helm.tscn")
 
-@export var sfx_hurt: AudioStream = preload("res://assets/audio/sfx/Slime Hurt.MP3")
-@export var sfx_shoot: AudioStream = preload("res://assets/audio/sfx/Player Dash.MP3")
-@export var sfx_slam: AudioStream = preload("res://assets/audio/sfx/Slime Jump Land.MP3")
-@export var sfx_mati: AudioStream = preload("res://assets/audio/sfx/Slime Hurt.MP3")
-@export var sfx_intro_boss: AudioStream = preload("res://assets/audio/sfx/Slime Jump Land.MP3")
+@export var sfx_hurt: AudioStream = preload("res://assets/audio/sfx/slime_hurt.wav")
+@export var sfx_shoot: AudioStream = preload("res://assets/audio/sfx/player_dash.wav")
+@export var sfx_slam: AudioStream = preload("res://assets/audio/sfx/slime_jump_land.wav")
+@export var sfx_mati: AudioStream = preload("res://assets/audio/sfx/boss_kalah.wav")
+@export var sfx_intro_boss: AudioStream = preload("res://assets/audio/sfx/slime_jump_land.wav")
 
 var hp: int
 var is_dead: bool = false
@@ -28,9 +28,11 @@ var target: Node2D = null
 var giliran_serang: int = 0
 
 var warna_dasar: Color = Color.WHITE
+var warna_fase_dua: Color = Color(1.0, 0.72, 0.88, 1.0)
+var konfig_boss: Dictionary = {}
 var posisi_sprite_awal: Vector2 = Vector2.ZERO
 var skala_sprite_awal: Vector2 = Vector2(2.2, 2.2)
-var helm_visual: Sprite2D = null
+var helm_visual: Node2D = null
 var tween_flash: Tween
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
@@ -43,9 +45,10 @@ var tween_flash: Tween
 @onready var navagent: NavigationAgent2D = $navagent
 
 func _ready() -> void:
+	konfig_boss = GameManager.ambil_konfig_boss()
+	_terapkan_konfig_boss()
 	hp = max_hp
 	hitbox.damage = damage_kontak
-	warna_dasar = sprite.modulate
 	posisi_sprite_awal = sprite.position
 	skala_sprite_awal = sprite.scale
 	
@@ -62,20 +65,65 @@ func _ready() -> void:
 		if p and global_position.distance_to(p.global_position) <= 450.0:
 			_mulai_pertarungan(p)
 
+func _terapkan_konfig_boss() -> void:
+	if konfig_boss.is_empty():
+		warna_dasar = sprite.modulate
+		return
+	nama_boss = str(konfig_boss.get("nama_boss", nama_boss))
+	subjudul_boss = str(konfig_boss.get("subjudul_boss", subjudul_boss))
+	max_hp = int(konfig_boss.get("max_hp", max_hp))
+	speed = float(konfig_boss.get("speed", speed))
+	damage_kontak = int(konfig_boss.get("damage_kontak", damage_kontak))
+	damage_proyektil = int(konfig_boss.get("damage_proyektil", damage_proyektil))
+	damage_slam = int(konfig_boss.get("damage_slam", damage_slam))
+	warna_dasar = konfig_boss.get("warna_dasar", Color.WHITE)
+	warna_fase_dua = konfig_boss.get("warna_fase2", Color(1.0, 0.72, 0.88, 1.0))
+	var tex_path: String = str(konfig_boss.get("texture_path", ""))
+	if tex_path != "" and ResourceLoader.exists(tex_path):
+		var tex_boss: Texture2D = load(tex_path) as Texture2D
+		if tex_boss:
+			sprite.texture = tex_boss
+	sprite.self_modulate = konfig_boss.get("self_modulate", sprite.self_modulate)
+	sprite.scale = konfig_boss.get("skala", Vector2(2.2, 2.2))
+	sprite.modulate = warna_dasar
+	if get_tree().current_scene:
+		var cm: CanvasModulate = get_tree().current_scene.find_child("CanvasModulate", true, false) as CanvasModulate
+		if cm and konfig_boss.has("canvas_tint"):
+			cm.color = konfig_boss["canvas_tint"]
+	call_deferred("_putar_bgm_boss")
+
+func _putar_bgm_boss() -> void:
+	var bgm_path: String = str(konfig_boss.get("bgm_path", ""))
+	if bgm_path != "" and ResourceLoader.exists(bgm_path):
+		var stream: AudioStream = load(bgm_path) as AudioStream
+		if stream:
+			AudioManager.play_bgm(stream, 0.7)
+
 func _pasang_visual_helm() -> void:
+	var reward_id: String = str(konfig_boss.get("reward_id", "helm"))
+	if reward_id == "liontin":
+		var permata: Polygon2D = Polygon2D.new()
+		permata.name = "HelmVisual"
+		permata.polygon = PackedVector2Array([Vector2(0, -6), Vector2(4, 0), Vector2(0, 6), Vector2(-4, 0)])
+		permata.color = Color(0.42, 0.86, 1.0, 0.95)
+		permata.position = Vector2(0, -18)
+		sprite.add_child(permata)
+		helm_visual = permata
+		return
 	var tex_armor = load("res://assets/sprites/ui/armor enable.png") as Texture2D
 	if tex_armor == null:
 		return
 	var atlas = AtlasTexture.new()
 	atlas.atlas = tex_armor
-	atlas.region = Rect2(0, 0, 56, 56)
+	atlas.region = konfig_boss.get("reward_region", Rect2(0, 0, 56, 56))
 	
-	helm_visual = Sprite2D.new()
-	helm_visual.name = "HelmVisual"
-	helm_visual.texture = atlas
-	helm_visual.scale = Vector2(0.22, 0.22)
-	helm_visual.position = Vector2(0, -17)
-	sprite.add_child(helm_visual)
+	var ikon: Sprite2D = Sprite2D.new()
+	ikon.name = "HelmVisual"
+	ikon.texture = atlas
+	ikon.scale = Vector2(0.22, 0.22)
+	ikon.position = Vector2(0, -17)
+	sprite.add_child(ikon)
+	helm_visual = ikon
 
 func _mulai_pertarungan(player_node: Node2D) -> void:
 	target = player_node
@@ -87,7 +135,7 @@ func _mulai_pertarungan(player_node: Node2D) -> void:
 			return
 		sedang_intro = false
 		timer_rute.start(0.2)
-		GameManager.set_objektif("Kalahkan Aksa, The Watcher")
+		GameManager.set_objektif("Kalahkan %s" % nama_boss)
 		GlobalSignal.boss_muncul.emit(nama_boss, hp, max_hp)
 
 func sedang_fase_dua() -> bool:
@@ -130,8 +178,8 @@ func _on_hurtbox_kena_hit(damage_masuk: int, _posisi_penyerang: Vector2) -> void
 	
 	if not sudah_masuk_fase_dua and hp > 0 and sedang_fase_dua():
 		sudah_masuk_fase_dua = true
-		warna_dasar = Color(1.0, 0.72, 0.88, 1.0)
-		GlobalSignal.tampilkan_pesan.emit("Aksa, The Watcher Mengamuk!")
+		warna_dasar = warna_fase_dua
+		GlobalSignal.tampilkan_pesan.emit("%s Mengamuk!" % nama_boss)
 		
 	_efek_hit_flash()
 	
@@ -174,14 +222,18 @@ func mati() -> void:
 	anim.play("collapse")
 	await anim.animation_finished
 	
-	if (not GameManager.sedang_replay) and (not GameManager.armor_dimiliki.get("helm", false)) and scene_drop_helm and get_parent():
+	var reward_id: String = str(konfig_boss.get("reward_id", "helm"))
+	var reward_nama: String = str(konfig_boss.get("reward_nama", "Helm Kavaca"))
+	if (not GameManager.sedang_replay) and (not GameManager.sudah_punya_hadiah(reward_id)) and scene_drop_helm and get_parent():
 		var drop = scene_drop_helm.instantiate() as Node2D
+		if drop.has_method("atur_hadiah"):
+			drop.atur_hadiah(konfig_boss)
 		drop.global_position = global_position
 		get_parent().add_child(drop)
-		GameManager.set_objektif("Ambil Helm Kavaca")
+		GameManager.set_objektif("Ambil %s" % reward_nama)
 	else:
 		GameManager.set_objektif("Masuk Portal Kemenangan")
-		GlobalSignal.tampilkan_pesan.emit("Aksa, The Watcher Ditumbangkan! Portal Menuju Prasasti Kavaca Terbuka!")
+		GlobalSignal.tampilkan_pesan.emit("%s Ditumbangkan! Portal Menuju Prasasti Kavaca Terbuka!" % nama_boss)
 		
 	queue_free()
 
