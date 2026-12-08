@@ -17,6 +17,8 @@ func _siapkan_npc() -> void:
 	if nama_npc == "Warga":
 		nama_npc = "Pak Jati"
 	await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	if jembatan_target == null and get_tree().current_scene:
 		jembatan_target = get_tree().current_scene.find_child("JembatanHutan", true, false) as Node2D
 		
@@ -30,6 +32,15 @@ func _siapkan_npc() -> void:
 		if s != null and is_instance_valid(s) and s.has_signal("slime_mati"):
 			if not s.slime_mati.is_connected(_on_slime_mati):
 				s.slime_mati.connect(_on_slime_mati)
+	if not GameManager.sedang_replay and GameManager.quest_status.get(id_quest, 0) == 1:
+		sinkronkan_objektif_quest()
+
+func sinkronkan_objektif_quest() -> void:
+	var sisa: int = hitung_sisa_slime()
+	if sisa > 0:
+		GameManager.set_objektif("Kalahkan Slime di timur pondok (%d tersisa)" % sisa)
+	else:
+		GameManager.set_objektif("Lapor kembali ke Pak Jati")
 
 func _on_slime_mati() -> void:
 	var status: int = GameManager.quest_status.get(id_quest, 0)
@@ -69,8 +80,11 @@ func mulai_bicara() -> void:
 					DialogBaris.buat("self", "Serius nih, Mas?! Masih ada %d ekor berkeliaran di sana. Begitu aman, langsung balik sini ya, biar langsung saya sambung jembatannya!" % jml_target, nama_npc)
 				]
 			GameManager.quest_status[id_quest] = 1
+			GameManager.simpan_progres()
 			DialogManager.mulai_dialog(baris, self)
 			await DialogManager.dialog_selesai
+			if not is_inside_tree():
+				return
 			GameManager.set_objektif("Kalahkan Slime di timur pondok (%d tersisa)" % jml_target)
 			GlobalSignal.tampilkan_pesan.emit("Misi Aktif: Kalahkan %d Slime di Timur Pondok!" % jml_target)
 			
@@ -110,15 +124,20 @@ func _selesaikan_misi(langsung_bersih: bool) -> void:
 			
 	DialogManager.mulai_dialog(baris_lapor, self)
 	await DialogManager.dialog_selesai
+	if not is_inside_tree():
+		return
 	
 	await DialogManager.fade_layar("Pak Jati menyambung kembali jembatan sungai...", 1.15, func():
 		AudioManager.play_sfx(sfx_palu, 0.04, -2.0)
 		GameManager.quest_status[id_quest] = 2
+		GameManager.simpan_progres()
 		if hadiah_koin > 0:
 			GameManager.tambah_koin(hadiah_koin)
 		if jembatan_target and jembatan_target.has_method("perbaiki_jembatan"):
 			jembatan_target.perbaiki_jembatan()
 	)
+	if not is_inside_tree():
+		return
 	
 	var baris_penutup: Array[DialogBaris] = [
 		DialogBaris.buat("self", "Nah, kuat lagi! Lewat jembatan di tenggara itu langsung tembus ke sisi seberang tempat dua altar kuno berdiri.", nama_npc),
@@ -126,5 +145,14 @@ func _selesaikan_misi(langsung_bersih: bool) -> void:
 	]
 	DialogManager.mulai_dialog(baris_penutup, self)
 	await DialogManager.dialog_selesai
-	GameManager.set_objektif("Nyalakan Altar Kuno (0/2)")
+	if not is_inside_tree():
+		return
+	var teks_altar: String = "Nyalakan Altar Kuno (0/2)"
+	if get_tree().current_scene:
+		var portal = get_tree().current_scene.find_child("PortalBoss", true, false)
+		if portal and portal.has_method("ambil_teks_objektif_altar"):
+			var teks_portal: String = portal.ambil_teks_objektif_altar()
+			if teks_portal != "":
+				teks_altar = teks_portal
+	GameManager.set_objektif(teks_altar)
 	GlobalSignal.tampilkan_pesan.emit("Jembatan Diperbaiki! (+%d Koin)" % hadiah_koin)

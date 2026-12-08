@@ -1,7 +1,7 @@
 extends Node2D
 
 const PlayerScript = preload("res://scripts/controllers/player_controllers.gd")
-const TEX_IKON_RESOURCE: Texture2D = preload("res://assets/sprites/Icons/Outline/Resources_Icons_Outline.png")
+const TEX_LIONTIN_MIRA: Texture2D = preload("res://assets/sprites/Other/liontin_mira.png")
 
 @export var bgm_tenang: AudioStream = preload("res://assets/audio/bgm/cozy/Cozy Pilihan 1.mp3")
 @export var bgm_sergap: AudioStream = preload("res://assets/audio/bgm/Boss/Final Boss.mp3")
@@ -44,19 +44,30 @@ func _ready() -> void:
 		baskara.berhenti_autopilot("kanan")
 		
 	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
 	await DialogManager.tunggu_fade_selesai()
+	if not is_inside_tree():
+		return
 	DialogManager.tampilkan_banner_area("PROLOG II", "SUAKA YANG RETAK", 2.5)
 	_jalankan_monolog_awal()
 
+func _exit_tree() -> void:
+	cutscene_diskip = true
+	sedang_cutscene_prolog = false
+
 func _tunggu_efek(durasi: float) -> void:
 	var sisa: float = durasi
-	while sisa > 0.0 and not cutscene_diskip:
+	while sisa > 0.0 and not cutscene_diskip and is_inside_tree():
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 		sisa -= get_process_delta_time()
 
 func _input(event: InputEvent) -> void:
 	if sedang_cutscene_prolog and not get_tree().paused:
-		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
+		if (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB) \
+			or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_BACK):
 			cutscene_diskip = true
 
 func _process(delta: float) -> void:
@@ -67,15 +78,12 @@ func _process(delta: float) -> void:
 		air_mancur.frame = int(waktu_visual * 8.0) % air_mancur.hframes
 
 func _jalankan_monolog_awal() -> void:
-	await get_tree().create_timer(0.65).timeout
-	var baris_awal: Array[DialogBaris] = [
-		DialogBaris.buat("player", "Aneh... sejak fajar tadi kalung Ibu terus berdenyut hangat. Padahal sepuluh tahun ini tenang-tenang saja.", "Baskara"),
-		DialogBaris.buat("player", "Semoga cuma perasaanku saja. Aku mampir sapa warga dulu sebelum ke alun-alun timur.", "Baskara")
-	]
-	DialogManager.mulai_dialog(baris_awal, baskara)
-	await DialogManager.dialog_selesai
-	GameManager.set_objektif("Sapa warga atau menuju Alun-Alun Timur")
-	GlobalSignal.tampilkan_pesan.emit("Sapa warga desa [E] atau menuju Alun-Alun Timur [WASD]")
+	await get_tree().create_timer(0.45).timeout
+	if not is_inside_tree() or not is_instance_valid(baskara):
+		return
+	DialogManager.tampilkan_gumam_berjalan(baskara, "Baskara", "Aneh... sejak fajar tadi kalung Ibu terus berdenyut hangat. Aku ke alun-alun timur sebentar.", 3.2)
+	GameManager.set_objektif("Menuju Alun-Alun Timur (atau sapa warga)")
+	GlobalSignal.tampilkan_pesan.emit("Menuju Alun-Alun Timur [WASD] atau sapa warga desa [E]")
 
 func _on_area_penyergapan_entered(body: Node2D) -> void:
 	if penyergapan_dimulai or not body.is_in_group("player"):
@@ -142,15 +150,13 @@ func _susun_cutscene_sergap(pos_player: Vector2) -> void:
 	var s4: CutsceneStep = CutsceneStep.new()
 	s4.tipe = CutsceneStep.TipeStep.DIALOG
 	s4.daftar_baris = [
-		DialogBaris.buat("pasukan_1", "Akhirnya ketemu juga. Sepuluh tahun bersembunyi di desa pengasingan sekecil ini, anak Darma?", "Komandan Varkas"),
-		DialogBaris.buat("player", "Jubah gelap dan lambang tulang itu... kalian pasukan Varkas dari Malam Bara?!", "Baskara"),
-		DialogBaris.buat("pasukan_1", "Begitu Tuan Varkas memaksa membuka segel Zirah Kavaca, liontin di lehermu langsung membalas. Bodoh sekali kau masih memakainya tiap hari.", "Komandan Varkas"),
-		DialogBaris.buat("player", "Ini satu-satunya peninggalan Ibuku! Langkahin dulu mayatku kalau mau bawa lari!", "Baskara"),
-		DialogBaris.buat("pasukan_1", "Tangan kosong melawan baja? Jangan buang waktuku. Bereskan dia.", "Komandan Varkas")
+		DialogBaris.buat("pasukan_1", "Akhirnya ketemu juga, anak Darma. Begitu kupaksa segel Zirah Kavaca, liontin di lehermu langsung membalas.", "Varkas"),
+		DialogBaris.buat("player", "Varkas?! Ini satu-satunya peninggalan Ibuku, jangan harap bisa kau bawa lari!", "Baskara"),
+		DialogBaris.buat("pasukan_1", "Tangan kosong melawan sihir dan baja? Bereskan dia.", "Varkas")
 	]
 	cutscene_1.daftar_step = [s1a, s1b, s2a, s2b, s3a, s3b, s4]
 	
-	# Bagian 2: Liontin dirampas & pasukan mundur mengitari sisi selatan AirMancurAlun
+	# Bagian 2: Liontin dirampas & dialog akhir Varkas sebelum mundur serentak
 	cutscene_2.id_cutscene = ""
 	cutscene_2.auto_mulai = false
 	cutscene_2.bisa_skip = true
@@ -160,54 +166,12 @@ func _susun_cutscene_sergap(pos_player: Vector2) -> void:
 	var b1: CutsceneStep = CutsceneStep.new()
 	b1.tipe = CutsceneStep.TipeStep.DIALOG
 	b1.daftar_baris = [
-		DialogBaris.buat("pasukan_1", "Kuncinya sudah di tangan kita. Tinggal lapor ke Tuan Varkas.", "Komandan Varkas"),
+		DialogBaris.buat("pasukan_1", "Kuncinya akhirnya di tanganku. Zirah Kavaca akan segera tunduk sepenuhnya.", "Varkas"),
 		DialogBaris.buat("player", "Kh... jangan... balikin...", "Baskara"),
-		DialogBaris.buat("pasukan_1", "Biarkan saja. Orang tak terlatih seperti dia tak bakal bisa apa-apa. Kita pergi.", "Komandan Varkas")
+		DialogBaris.buat("pasukan_1", "Biarkan saja. Orang tak terlatih seperti dia tak bakal bisa apa-apa. Kita pergi.", "Varkas")
 	]
 	
-	var b2a: CutsceneStep = CutsceneStep.new()
-	b2a.tipe = CutsceneStep.TipeStep.GERAK_KE
-	b2a.target_aktor = "pasukan_1"
-	b2a.posisi_tujuan = Vector2(822.0, 26.0)
-	b2a.speed_jalan = 152.0
-	b2a.arah_akhir = "kanan"
-	
-	var b2b: CutsceneStep = CutsceneStep.new()
-	b2b.tipe = CutsceneStep.TipeStep.GERAK_KE
-	b2b.target_aktor = "pasukan_1"
-	b2b.posisi_tujuan = Vector2(990.0, 26.0)
-	b2b.speed_jalan = 158.0
-	b2b.arah_akhir = "kanan"
-	
-	var b3a: CutsceneStep = CutsceneStep.new()
-	b3a.tipe = CutsceneStep.TipeStep.GERAK_KE
-	b3a.target_aktor = "pasukan_2"
-	b3a.posisi_tujuan = Vector2(826.0, 16.0)
-	b3a.speed_jalan = 152.0
-	b3a.arah_akhir = "kanan"
-	
-	var b3b: CutsceneStep = CutsceneStep.new()
-	b3b.tipe = CutsceneStep.TipeStep.GERAK_KE
-	b3b.target_aktor = "pasukan_2"
-	b3b.posisi_tujuan = Vector2(996.0, 16.0)
-	b3b.speed_jalan = 158.0
-	b3b.arah_akhir = "kanan"
-	
-	var b4a: CutsceneStep = CutsceneStep.new()
-	b4a.tipe = CutsceneStep.TipeStep.GERAK_KE
-	b4a.target_aktor = "pasukan_3"
-	b4a.posisi_tujuan = Vector2(826.0, 42.0)
-	b4a.speed_jalan = 152.0
-	b4a.arah_akhir = "kanan"
-	
-	var b4b: CutsceneStep = CutsceneStep.new()
-	b4b.tipe = CutsceneStep.TipeStep.GERAK_KE
-	b4b.target_aktor = "pasukan_3"
-	b4b.posisi_tujuan = Vector2(996.0, 42.0)
-	b4b.speed_jalan = 158.0
-	b4b.arah_akhir = "kanan"
-	
-	cutscene_2.daftar_step = [b1, b2a, b2b, b3a, b3b, b4a, b4b]
+	cutscene_2.daftar_step = [b1]
 	
 	# Bagian 3: Pak Karto menolong & tekad pulang ke Desa Asal
 	cutscene_3.id_cutscene = ""
@@ -238,10 +202,9 @@ func _susun_cutscene_sergap(pos_player: Vector2) -> void:
 	var p4: CutsceneStep = CutsceneStep.new()
 	p4.tipe = CutsceneStep.TipeStep.DIALOG
 	p4.daftar_baris = [
-		DialogBaris.buat("player", "Saya nggak apa-apa, Pak... cuma kalung Ibu. Mereka merampasnya tepat di depan mata saya.", "Baskara"),
-		DialogBaris.buat("npc_warga_1", "Tarik napas dulu, Ra. Mereka bersenjata lengkap, kamu cuma bakal cari mati kalau nekat mengejar dengan tangan kosong.", "Pak Karto"),
-		DialogBaris.buat("player", "Saya tahu, Pak. Sepuluh tahun saya menunduk dan sembunyi... sampai peninggalan terakhir Ibu pun nggak sanggup saya pertahankan.", "Baskara"),
-		DialogBaris.buat("player", "Cukup sudah saya lari. Saya mau pulang ke Desa Asal, melihat apa yang tersisa di sana, lalu mulai belajar memegang pedang.", "Baskara")
+		DialogBaris.buat("player", "Kalung Ibu direbut tepat di depan mataku, Pak... tangan kosong nggak sanggup menahan satu tebasan pun.", "Baskara"),
+		DialogBaris.buat("npc_warga_1", "Mereka bersenjata lengkap, Ra. Jangan nekat mengejar tanpa persiapan.", "Pak Karto"),
+		DialogBaris.buat("player", "Cukup sepuluh tahun aku lari. Aku mau pulang ke Desa Asal dan mulai belajar memegang pedang.", "Baskara")
 	]
 	
 	cutscene_3.daftar_step = [p1, p2, p3, p4]
@@ -256,26 +219,42 @@ func _mulai_penyergapan() -> void:
 	if baskara:
 		baskara.berhenti_autopilot("kanan")
 	if pasukan_1:
-		pasukan_1.global_position = Vector2(maxf(pos_p.x + 215.0, 968.0), 26.0)
+		pasukan_1.global_position = Vector2(maxf(pos_p.x + 260.0, 1020.0), 26.0)
+		pasukan_1.modulate = Color.WHITE
 		pasukan_1.visible = true
 	if pasukan_2:
-		pasukan_2.global_position = Vector2(maxf(pos_p.x + 230.0, 984.0), 16.0)
+		pasukan_2.global_position = Vector2(maxf(pos_p.x + 275.0, 1036.0), 16.0)
+		pasukan_2.modulate = Color.WHITE
 		pasukan_2.visible = true
 	if pasukan_3:
-		pasukan_3.global_position = Vector2(maxf(pos_p.x + 230.0, 984.0), 42.0)
+		pasukan_3.global_position = Vector2(maxf(pos_p.x + 275.0, 1036.0), 42.0)
+		pasukan_3.modulate = Color.WHITE
 		pasukan_3.visible = true
 		
 	_susun_cutscene_sergap(pos_p)
 	
 	cutscene_1.mulai_cutscene()
 	await cutscene_1.cutscene_berakhir
+	if not is_inside_tree():
+		return
 	
 	if not cutscene_diskip:
 		await _efek_baskara_kalah(pos_p)
+		if not is_inside_tree():
+			return
 		
 	if not cutscene_diskip:
 		cutscene_2.mulai_cutscene()
 		await cutscene_2.cutscene_berakhir
+		if not is_inside_tree():
+			return
+		
+	if not cutscene_diskip:
+		await _mundurkan_dan_hilangkan_pasukan(pos_p)
+		if not is_inside_tree():
+			return
+	else:
+		_sembunyikan_pasukan()
 		
 	if not cutscene_diskip:
 		AudioManager.play_bgm(bgm_sedih, 0.5)
@@ -284,9 +263,56 @@ func _mulai_penyergapan() -> void:
 			npc_warga_1.global_position = Vector2(pos_p.x - 245.0, pos_p.y + 4.0)
 		cutscene_3.mulai_cutscene()
 		await cutscene_3.cutscene_berakhir
+		if not is_inside_tree():
+			return
 		
 	sedang_cutscene_prolog = false
 	await _akhiri_prolog_2()
+
+func _sembunyikan_pasukan() -> void:
+	for p in [pasukan_1, pasukan_2, pasukan_3]:
+		if p and is_instance_valid(p):
+			p.visible = false
+			p.modulate.a = 0.0
+
+func _mundurkan_dan_hilangkan_pasukan(pos_p: Vector2) -> void:
+	var x_kabur: float = maxf(pos_p.x + 290.0, 1060.0)
+	var pasangan: Array = [
+		[pasukan_1, Vector2(maxf(822.0, pos_p.x + 60.0), 26.0), Vector2(x_kabur, 26.0)],
+		[pasukan_2, Vector2(maxf(826.0, pos_p.x + 70.0), 16.0), Vector2(x_kabur + 12.0, 16.0)],
+		[pasukan_3, Vector2(maxf(826.0, pos_p.x + 70.0), 42.0), Vector2(x_kabur + 12.0, 42.0)],
+	]
+	var tahap: Array[int] = [0, 0, 0]
+	var selesai_semua: bool = false
+	var timer_maks: float = 2.6
+	while not selesai_semua and not cutscene_diskip and timer_maks > 0.0 and is_inside_tree():
+		var dt: float = get_physics_process_delta_time()
+		timer_maks -= dt
+		selesai_semua = true
+		for i in range(pasangan.size()):
+			var aktor_p: NpcDasar = pasangan[i][0]
+			if aktor_p == null or not is_instance_valid(aktor_p) or not aktor_p.visible:
+				continue
+			var target_pos: Vector2 = pasangan[i][1] if tahap[i] == 0 else pasangan[i][2]
+			var jarak: float = aktor_p.global_position.distance_to(target_pos)
+			if jarak <= 4.0:
+				if tahap[i] == 0:
+					tahap[i] = 1
+					selesai_semua = false
+				else:
+					aktor_p.visible = false
+			else:
+				selesai_semua = false
+				var arah: Vector2 = aktor_p.global_position.direction_to(target_pos)
+				aktor_p.gerak_autopilot(arah, 165.0)
+				if tahap[i] == 1 and aktor_p.global_position.x > pos_p.x + 150.0:
+					aktor_p.modulate.a = maxf(0.0, aktor_p.modulate.a - dt * 2.4)
+					if aktor_p.modulate.a <= 0.02:
+						aktor_p.visible = false
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
+	_sembunyikan_pasukan()
 
 func _efek_baskara_kalah(pos_p: Vector2) -> void:
 	GameManager.sedang_cutscene = true
@@ -316,8 +342,8 @@ func _efek_baskara_kalah(pos_p: Vector2) -> void:
 	if baskara and pasukan_1:
 		EfekIkonTerbang.lempar_ikon(
 			self,
-			TEX_IKON_RESOURCE,
-			Rect2(64, 0, 16, 16),
+			TEX_LIONTIN_MIRA,
+			Rect2(),
 			baskara.global_position + Vector2(0, -10),
 			pasukan_1.global_position + Vector2(0, -14),
 			0.48,

@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://cbowt05trs3d1"]
+[gd_scene load_steps=10 format=3 uid="uid://cbowt05trs3d1"]
 
 [ext_resource type="Script" uid="uid://b3xulptymqyki" path="res://scenes/objects/interactables/portal_boss.gd" id="1_4f8tn"]
 [ext_resource type="Texture2D" uid="uid://bl0g8atan3eer" path="res://assets/sprites/environment/Ruins/portal_on.png" id="1_qrjw7"]
 [ext_resource type="Texture2D" uid="uid://bb8ft3144nq6o" path="res://assets/sprites/environment/Ruins/portal_off.png" id="2_4f8tn"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/portal_sound.wav" id="3_portal_sfx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_alloc"]
 atlas = ExtResource("1_qrjw7")
@@ -34,6 +35,12 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_nrr6j"]
 radius = 45.0444
 
+[sub_resource type="LabelSettings" id="LabelSettings_info"]
+font_size = 9
+font_color = Color(0.98, 0.92, 0.58, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
+
 [node name="PortalBoss" type="Area2D"]
 y_sort_enabled = true
 collision_mask = 2
@@ -50,6 +57,26 @@ offset = Vector2(0, 36.6667)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -45)
 shape = SubResource("CircleShape2D_nrr6j")
+
+[node name="LabelInfo" type="Label" parent="."]
+visible = false
+z_index = 20
+z_as_relative = false
+offset_left = -75.0
+offset_top = -88.0
+offset_right = 75.0
+offset_bottom = -70.0
+text = "[E] Masuk Portal"
+label_settings = SubResource("LabelSettings_info")
+horizontal_alignment = 1
+
+[node name="AudioPortalLoop" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
+stream = ExtResource("3_portal_sfx")
+volume_db = -8.0
+max_distance = 195.0
+attenuation = 1.5
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

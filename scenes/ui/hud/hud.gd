@@ -2,9 +2,12 @@ extends CanvasLayer
 
 @onready var bar_hp = $MarginContainer/KiriAtas/HPbar
 @onready var bar_dash = $MarginContainer/KiriAtas/MarginContainer/Dashbar
+@onready var label_tombol_dash: Label = get_node_or_null("MarginContainer/KiriAtas/MarginContainer/Dashbar/LabelTombolDash")
 @onready var koin_label = $MarginContainer/KananAtas/KoinLabel
 @onready var pause_butt = $MarginContainer/KananAtas/PauseButton
+@onready var label_tombol_pause: Label = get_node_or_null("MarginContainer/KananAtas/PauseButton/LabelTombolPause")
 @onready var potion_label = $MarginContainer/KiriBawah/LabelPotion
+@onready var label_tombol_potion: Label = get_node_or_null("MarginContainer/KiriBawah/LabelTombolPotion")
 @onready var slot_helm = $MarginContainer/TengahBawah/SlotHelm
 @onready var slot_chest = $MarginContainer/TengahBawah/SlotChest
 @onready var slot_legs = $MarginContainer/TengahBawah/SlotLegs
@@ -25,11 +28,20 @@ extends CanvasLayer
 @onready var label_cd_boots: Label = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/LabelCdBoots")
 @onready var bingkai_aktif_boots: ReferenceRect = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/BingkaiAktifBoots")
 @onready var label_tombol_boots: Label = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/LabelTombolBoots")
+@onready var panel_panduan_skill4: PanelContainer = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/PanelPanduanSkill4")
+@onready var label_panduan_skill4: Label = get_node_or_null("MarginContainer/TengahBawah/SlotBoots/PanelPanduanSkill4/LabelPanduanSkill4")
 @onready var boss_bar_container = get_node_or_null("MarginContainer/BossBarContainer")
 @onready var label_nama_boss = get_node_or_null("MarginContainer/BossBarContainer/LabelNamaBoss")
 @onready var bar_hp_boss = get_node_or_null("MarginContainer/BossBarContainer/BossHPBar")
 @onready var panel_objektif: PanelContainer = get_node_or_null("MarginContainer/KiriAtas/MarginObjektif/PanelObjektif")
 @onready var label_objektif: Label = get_node_or_null("MarginContainer/KiriAtas/MarginObjektif/PanelObjektif/HBoxObjektif/LabelObjektif")
+@onready var panel_status_sementara: PanelContainer = get_node_or_null("MarginContainer/KiriAtas/MarginStatusSementara/PanelStatusSementara")
+@onready var label_status_sementara: Label = get_node_or_null("MarginContainer/KiriAtas/MarginStatusSementara/PanelStatusSementara/HBoxStatus/LabelStatusSementara")
+
+var teks_objektif_mentah: String = ""
+var teks_status_mentah: String = ""
+var tween_status_sementara: Tween = null
+var tween_sorot_skill4: Tween = null
 
 func _ready() -> void:
 	GlobalSignal.hp_berubah.connect(update_hp)
@@ -43,27 +55,18 @@ func _ready() -> void:
 	GlobalSignal.skill_cooldown_berubah.connect(update_cooldown_skill)
 	GlobalSignal.status_skill_aktif.connect(update_status_skill)
 	GlobalSignal.objektif_berubah.connect(update_objektif)
+	GlobalSignal.status_objektif_sementara.connect(tampilkan_status_sementara)
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
 	
 	update_hp(GameManager.hp, GameManager.max_hp)
 	update_koin(GameManager.koin)
 	update_potion(GameManager.potion)
-	update_objektif(GameManager.objektif_aktif)
-	
-	slot_helm.disabled = not GameManager.armor_dimiliki["helm"]
-	slot_chest.disabled = not GameManager.armor_dimiliki["chest"]
-	slot_legs.disabled = not GameManager.armor_dimiliki["leg"]
-	slot_boots.disabled = not GameManager.armor_dimiliki["boots"]
+	update_objektif(GameManager.objektif_utama)
+	_perbarui_label_tombol_hud()
+	sinkronkan_slot_armor()
 	
 	for slot in [slot_helm, slot_chest, slot_legs, slot_boots]:
 		slot.focus_mode = Control.FOCUS_NONE
-		
-	label_tombol_helm.visible = GameManager.armor_dimiliki["helm"]
-	if label_tombol_chest:
-		label_tombol_chest.visible = GameManager.armor_dimiliki["chest"]
-	if label_tombol_legs:
-		label_tombol_legs.visible = GameManager.armor_dimiliki["leg"]
-	if label_tombol_boots:
-		label_tombol_boots.visible = GameManager.armor_dimiliki["boots"]
 
 	slot_helm.pressed.connect(func(): GlobalSignal.pakai_skill_armor.emit("helm"))
 	slot_chest.pressed.connect(func(): GlobalSignal.pakai_skill_armor.emit("chest"))
@@ -105,15 +108,90 @@ func set_mode_hud_combat(tampil: bool) -> void:
 	if pause_butt:
 		pause_butt.visible = true
 
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	_perbarui_label_tombol_hud()
+	_segar_teks_objektif()
+
+func _perbarui_label_tombol_hud() -> void:
+	if label_tombol_helm:
+		label_tombol_helm.text = GameManager.ambil_label_tombol("skill_helm", false)
+	if label_tombol_chest:
+		label_tombol_chest.text = GameManager.ambil_label_tombol("skill_chest", false)
+	if label_tombol_legs:
+		label_tombol_legs.text = GameManager.ambil_label_tombol("skill_leg", false)
+	if label_tombol_boots:
+		label_tombol_boots.text = GameManager.ambil_label_tombol("skill_boots", false)
+	if label_panduan_skill4:
+		label_panduan_skill4.text = "Tekan %s!" % GameManager.ambil_label_tombol("skill_boots", true)
+	if label_tombol_potion:
+		label_tombol_potion.text = GameManager.ambil_label_tombol("pakai_potion", true)
+		label_tombol_potion.visible = true
+	if label_tombol_dash:
+		label_tombol_dash.visible = false
+	if label_tombol_pause:
+		label_tombol_pause.visible = false
+
+func sinkronkan_slot_armor() -> void:
+	slot_helm.disabled = not GameManager.armor_dimiliki["helm"]
+	slot_chest.disabled = not GameManager.armor_dimiliki["chest"]
+	slot_legs.disabled = not GameManager.armor_dimiliki["leg"]
+	slot_boots.disabled = not GameManager.armor_dimiliki["boots"]
+	label_tombol_helm.visible = GameManager.armor_dimiliki["helm"]
+	if label_tombol_chest:
+		label_tombol_chest.visible = GameManager.armor_dimiliki["chest"]
+	if label_tombol_legs:
+		label_tombol_legs.visible = GameManager.armor_dimiliki["leg"]
+	if label_tombol_boots:
+		label_tombol_boots.visible = GameManager.armor_dimiliki["boots"]
+
+func set_sorot_skill_4(aktif: bool) -> void:
+	if tween_sorot_skill4 and tween_sorot_skill4.is_running():
+		tween_sorot_skill4.kill()
+		tween_sorot_skill4 = null
+	if panel_panduan_skill4:
+		panel_panduan_skill4.visible = aktif
+		panel_panduan_skill4.modulate = Color.WHITE
+	if bingkai_aktif_boots:
+		bingkai_aktif_boots.visible = aktif
+	if aktif:
+		_perbarui_label_tombol_hud()
+		if panel_panduan_skill4:
+			tween_sorot_skill4 = create_tween().set_loops()
+			tween_sorot_skill4.tween_property(panel_panduan_skill4, "modulate", Color(1.0, 1.0, 0.72, 1.0), 0.32)
+			tween_sorot_skill4.tween_property(panel_panduan_skill4, "modulate", Color(0.75, 0.75, 0.75, 0.85), 0.32)
+
+func _segar_teks_objektif() -> void:
+	if panel_objektif != null and label_objektif != null:
+		if teks_objektif_mentah == "":
+			panel_objektif.visible = false
+		else:
+			label_objektif.text = GameManager.format_teks_tombol(teks_objektif_mentah)
+			panel_objektif.visible = true
+	if panel_status_sementara != null and label_status_sementara != null and panel_status_sementara.visible:
+		label_status_sementara.text = GameManager.format_teks_tombol(teks_status_mentah)
+
 func update_objektif(teks: String) -> void:
-	if panel_objektif == null or label_objektif == null:
+	teks_objektif_mentah = teks.strip_edges()
+	_segar_teks_objektif()
+
+func tampilkan_status_sementara(teks: String, durasi: float = 2.6) -> void:
+	if panel_status_sementara == null or label_status_sementara == null:
 		return
 	var bersih: String = teks.strip_edges()
 	if bersih == "":
-		panel_objektif.visible = false
-	else:
-		label_objektif.text = bersih
-		panel_objektif.visible = true
+		return
+	teks_status_mentah = bersih
+	label_status_sementara.text = GameManager.format_teks_tombol(teks_status_mentah)
+	if tween_status_sementara and tween_status_sementara.is_running():
+		tween_status_sementara.kill()
+	panel_status_sementara.modulate.a = 0.0
+	panel_status_sementara.visible = true
+	tween_status_sementara = create_tween()
+	tween_status_sementara.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween_status_sementara.tween_property(panel_status_sementara, "modulate:a", 1.0, 0.18)
+	tween_status_sementara.tween_interval(maxf(1.2, durasi))
+	tween_status_sementara.tween_property(panel_status_sementara, "modulate:a", 0.0, 0.35)
+	tween_status_sementara.tween_callback(func(): panel_status_sementara.visible = false)
 
 func update_hp(hp_sekarang: int, hp_maks: int) -> void:
 	bar_hp.max_value = hp_maks

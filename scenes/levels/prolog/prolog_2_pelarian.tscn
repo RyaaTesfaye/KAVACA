@@ -310,7 +310,7 @@ horizontal_alignment = 1
 visible = false
 position = Vector2(946, 8)
 script = ExtResource("3_npc")
-nama_npc = "Komandan Varkas"
+nama_npc = "Varkas"
 arah_awal = "kiri"
 bisa_interaksi = false
 

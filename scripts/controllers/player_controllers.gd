@@ -17,11 +17,15 @@ const TEX_BASKARA_FULL_ARMOR: Texture2D = preload("res://assets/sprites/characte
 @export var biaya_dash: float = 38.0
 @export var regen_stamina: float = 36.0
 @export var stamina_regen_delay: float = 0.9
-@export var damage_dasar: int = 1
+@export var damage_dasar: int = 10
 @export var mode_kontrol: ModeKontrol = ModeKontrol.NORMAL
 @export var tampilan_kecil: bool = false
 @export var tekstur_kecil_custom: Texture2D
 @export var tampilkan_armor_visual: bool = true
+
+var mode_darma_prolog: bool = false
+var tekstur_override: Texture2D = null
+var warna_sprite_override: Color = Color.WHITE
 
 @export var durasi_resonance: float = 4.0
 @export var cooldown_resonance: float = 8.0
@@ -44,18 +48,20 @@ var izin_attack: bool = true
 var izin_dash: bool = true
 var izin_potion: bool = true
 var izin_skill: bool = true
+var pengali_serang_aktif: float = 1.0
+var tipe_serang_aktif: String = "normal"
 
 var resonance_aktif: bool = false
 var sisa_durasi_helm: float = 0.0
 var sisa_cd_helm: float = 0.0
 var daftar_tanda_resonansi: Array[Node2D] = []
-var aura_player: Polygon2D = null
 
 var kekuatan_guncang: float = 0.0
 var durasi_guncang: float = 0.0
 var sisa_guncang: float = 0.0
 
 @onready var sprite = $Sprite2D
+@onready var aura_player: Polygon2D = $AuraResonance
 @onready var anim = $AnimationPlayer
 @onready var dash_timer = $DashTimer
 @onready var state_machine = $StateMachine
@@ -145,13 +151,33 @@ func set_tampilan_kecil(kecil: bool) -> void:
 func _on_armor_dibuka(_nama_armor: String) -> void:
 	update_tampilan_armor(true)
 
+func set_mode_darma_prolog(aktif: bool, tex: Texture2D = null, tint: Color = Color.WHITE) -> void:
+	mode_darma_prolog = aktif
+	tekstur_override = tex if aktif else null
+	warna_sprite_override = tint if aktif else Color.WHITE
+	if sprite:
+		sprite.self_modulate = warna_sprite_override
+	if not aktif:
+		_matikan_resonance_sight()
+		if skill_armor:
+			skill_armor.reset_semua_skill()
+	update_tampilan_armor(false)
+	if has_node("hud") and $hud.has_method("sinkronkan_slot_armor"):
+		$hud.sinkronkan_slot_armor()
+
+func set_sorot_skill_4(aktif: bool) -> void:
+	if has_node("hud") and $hud.has_method("set_sorot_skill_4"):
+		$hud.set_sorot_skill_4(aktif)
+
 func update_tampilan_armor(dengan_kilau: bool = false) -> void:
 	if sprite == null:
 		return
 	var tex_target: Texture2D = TEX_BASKARA_POLOS
 	var di_prolog: bool = GameManager.level_aktif_id.begins_with("prolog_")
 	
-	if tampilan_kecil and tekstur_kecil_custom:
+	if tekstur_override != null:
+		tex_target = tekstur_override
+	elif tampilan_kecil and tekstur_kecil_custom:
 		tex_target = tekstur_kecil_custom
 	elif tampilkan_armor_visual and not tampilan_kecil and not di_prolog:
 		var ada_helm: bool = GameManager.armor_dimiliki.get("helm", false)
@@ -187,14 +213,21 @@ func update_tampilan_armor(dengan_kilau: bool = false) -> void:
 		tw.tween_property(sprite, "modulate", warna_normal, 0.35)
 
 
+func set_pengali_serang(pengali: float, tipe: String = "normal") -> void:
+	pengali_serang_aktif = maxf(0.1, pengali)
+	tipe_serang_aktif = tipe
+	update_stat_player()
+
 func update_stat_player() -> void:
 	if hitbox:
-		var dmg: int = damage_dasar + GameManager.bonus_damage
+		var dmg_f: float = float(damage_dasar + GameManager.bonus_damage)
 		if skill_armor:
-			dmg += skill_armor.ambil_bonus_damage()
+			dmg_f += float(skill_armor.ambil_bonus_damage())
 		if resonance_aktif:
-			dmg *= 2
-		hitbox.damage = dmg
+			dmg_f *= 1.5
+		if pengali_serang_aktif != 1.0:
+			dmg_f *= pengali_serang_aktif
+		hitbox.damage = maxi(1, int(round(dmg_f)))
 
 
 func _process(delta: float) -> void:
@@ -207,7 +240,7 @@ func _process(delta: float) -> void:
 		else:
 			kamera.offset = Vector2.ZERO
 			
-	if aura_player and is_instance_valid(aura_player):
+	if aura_player and aura_player.visible:
 		aura_player.rotation += delta * 2.5
 		
 	for tanda in daftar_tanda_resonansi:
@@ -233,8 +266,6 @@ func _physics_process(delta: float) -> void:
 		sisa_durasi_helm -= delta
 		if sisa_durasi_helm <= 0.0:
 			_matikan_resonance_sight()
-			if skill_armor:
-				skill_armor.reset_semua_skill()
 			
 	if sisa_cd_helm > 0.0:
 		sisa_cd_helm = maxf(0.0, sisa_cd_helm - delta)
@@ -309,7 +340,12 @@ func _on_hurtbox_kena_hit(damage_masuk: int, _posisi_penyerang: Vector2) -> void
 		return
 	if skill_armor and skill_armor.serap_damage_tameng(_posisi_penyerang):
 		return
-	GameManager.ubah_hp(-damage_masuk)
+	if mode_darma_prolog:
+		var pengurangan: int = mini(damage_masuk, maxi(0, GameManager.hp - 25))
+		if pengurangan > 0:
+			GameManager.ubah_hp(-pengurangan)
+	else:
+		GameManager.ubah_hp(-damage_masuk)
 	AudioManager.play_sfx(sfx_hurt, 0.08)
 	GlobalSignal.kamera_guncang.emit(4.5, 0.18)
 	GameManager.efek_hitstop(0.06, 0.06)
@@ -379,7 +415,7 @@ func aktifkan_resonance_sight() -> void:
 	GlobalSignal.skill_cooldown_berubah.emit("helm", sisa_cd_helm, cooldown_resonance)
 	GlobalSignal.status_skill_aktif.emit("helm", true)
 	GlobalSignal.kamera_guncang.emit(2.6, 0.14)
-	GlobalSignal.tampilkan_pesan.emit("Resonance Sight Aktif! (2x Damage)")
+	GlobalSignal.tampilkan_pesan.emit("Resonance Sight Aktif! (1.5x Damage)")
 	AudioManager.play_sfx(sfx_skill_helm, 0.05)
 	
 	if get_parent():
@@ -393,19 +429,9 @@ func aktifkan_resonance_sight() -> void:
 
 
 func _pasang_aura_player() -> void:
-	if aura_player and is_instance_valid(aura_player):
-		aura_player.queue_free()
-	aura_player = Polygon2D.new()
-	var titik = PackedVector2Array()
-	for i in range(12):
-		var sudut = TAU * float(i) / 12.0
-		var r = 14.0 if i % 2 == 0 else 10.0
-		titik.append(Vector2.RIGHT.rotated(sudut) * r)
-	aura_player.polygon = titik
-	aura_player.color = Color(0.28, 0.9, 1.0, 0.25)
-	aura_player.position = Vector2(0, -5)
-	aura_player.z_index = -1
-	add_child(aura_player)
+	if aura_player:
+		aura_player.rotation = 0.0
+		aura_player.visible = true
 	if not kebal:
 		sprite.modulate = Color(0.82, 0.96, 1.0, 1.0)
 
@@ -456,9 +482,8 @@ func _matikan_resonance_sight() -> void:
 	sisa_durasi_helm = 0.0
 	update_stat_player()
 	_bersihkan_tanda_resonansi()
-	if aura_player and is_instance_valid(aura_player):
-		aura_player.queue_free()
-	aura_player = null
+	if aura_player:
+		aura_player.visible = false
 	if not kebal and not is_dead:
 		sprite.modulate = Color.WHITE
 	GlobalSignal.status_skill_aktif.emit("helm", false)
@@ -476,9 +501,10 @@ func boleh_dash() -> bool:
 func boleh_serang() -> bool:
 	if not izin_attack or is_dead or mode_autopilot or sedang_terjang or not GameManager.boleh_kontrol_player():
 		return false
-	var kontrol_hover = get_viewport().gui_get_hovered_control()
-	if kontrol_hover != null:
-		return false
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		var kontrol_hover: Control = get_viewport().gui_get_hovered_control()
+		if kontrol_hover != null and kontrol_hover is BaseButton:
+			return false
 	return true
 
 func efek_heal() -> void:

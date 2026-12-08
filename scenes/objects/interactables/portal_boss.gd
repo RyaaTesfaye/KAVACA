@@ -13,21 +13,30 @@ extends Area2D
 @export var sfx_teleport: AudioStream = preload("res://assets/audio/sfx/teleport_next_world.wav")
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var label_info: Label = $LabelInfo
+@onready var audio_portal: AudioStreamPlayer2D = $AudioPortalLoop
 
 var jumlah_nyala: int = 0
 var portal_aktif: bool = false
 var player_di_portal: bool = false
 var sedang_pindah: bool = false
 var sedang_sorot_lokal: bool = false
-var label_info: Label
-var audio_portal: AudioStreamPlayer2D = null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	anim.process_mode = Node.PROCESS_MODE_ALWAYS
 	anim.play("mati")
-	_siapkan_audio_portal()
-	_buat_label_info()
+	if audio_portal:
+		if sfx_portal_loop != null:
+			audio_portal.stream = sfx_portal_loop
+		if not audio_portal.finished.is_connected(_on_audio_portal_finished):
+			audio_portal.finished.connect(_on_audio_portal_finished)
+	if label_info:
+		var teks_default: String = "[E] Selesaikan Babak" if mode_victory else "[E] Masuk Portal"
+		var teks_mentah: String = teks_interaksi if teks_interaksi.strip_edges() != "" else teks_default
+		label_info.text = GameManager.format_teks_tombol(teks_mentah)
+		label_info.visible = false
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
 	if terkunci_cutscene:
 		visible = false
 
@@ -56,24 +65,6 @@ func _exit_tree() -> void:
 		if get_tree():
 			get_tree().paused = false
 
-func _buat_label_info() -> void:
-	label_info = Label.new()
-	var teks_default: String = "[E] Selesaikan Babak" if mode_victory else "[E] Masuk Portal"
-	label_info.text = teks_interaksi if teks_interaksi.strip_edges() != "" else teks_default
-	var ls: LabelSettings = LabelSettings.new()
-	ls.font_size = 9
-	ls.font_color = Color(0.98, 0.92, 0.58)
-	ls.outline_size = 3
-	ls.outline_color = Color(0, 0, 0, 0.95)
-	label_info.label_settings = ls
-	label_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label_info.position = Vector2(-75, -88)
-	label_info.size = Vector2(150, 18)
-	label_info.z_index = 20
-	label_info.z_as_relative = false
-	label_info.visible = false
-	add_child(label_info)
-
 func set_terkunci_cutscene(terkunci: bool) -> void:
 	terkunci_cutscene = terkunci
 	visible = not terkunci
@@ -93,6 +84,31 @@ func _semua_altar_nyala() -> bool:
 		return true
 	return jumlah_nyala >= daftar_altar.size()
 
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	_perbarui_label_status()
+
+func ambil_teks_objektif_altar() -> String:
+	if daftar_altar.is_empty():
+		return ""
+	if _semua_altar_nyala():
+		if terkunci_cutscene:
+			return "Temui Varkas di Ruang Tahta"
+		return "Masuk Portal yang sudah terbuka"
+	return "Nyalakan Altar Kuno (%d/%d)" % [jumlah_nyala, daftar_altar.size()]
+
+func _ada_objektif_prasyarat_aktif() -> bool:
+	if GameManager.sedang_replay:
+		return false
+	var scene_aktif = get_tree().current_scene
+	if scene_aktif == null:
+		return false
+	var penebang = scene_aktif.find_child("npc_penebang", true, false)
+	if penebang != null:
+		var id_q: String = str(penebang.get("id_quest")) if penebang.get("id_quest") != null else "quest_jembatan_aksa"
+		if GameManager.quest_status.get(id_q, 0) < 2:
+			return true
+	return false
+
 func _perbarui_label_status() -> void:
 	if label_info == null:
 		return
@@ -101,7 +117,8 @@ func _perbarui_label_status() -> void:
 		return
 	if portal_aktif:
 		var teks_default: String = "[E] Selesaikan Babak" if mode_victory else "[E] Masuk Portal"
-		label_info.text = teks_interaksi if teks_interaksi.strip_edges() != "" else teks_default
+		var teks_mentah: String = teks_interaksi if teks_interaksi.strip_edges() != "" else teks_default
+		label_info.text = GameManager.format_teks_tombol(teks_mentah)
 		label_info.visible = player_di_portal
 	elif not daftar_altar.is_empty():
 		var sisa: int = maxi(0, daftar_altar.size() - jumlah_nyala)
@@ -123,10 +140,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		GlobalSignal.tampilkan_pesan.emit("Portal terkunci! Nyalakan %d Altar Kuno lagi." % sisa)
 		return
 	if mode_victory:
+		sedang_pindah = true
 		AudioManager.play_sfx(sfx_teleport, 0.03, -2.0)
 		var cfg_selesai: Dictionary = GameManager.ambil_konfig_boss()
 		var id_lvl: String = str(cfg_selesai.get("level_id", "babak_1"))
 		GameManager.selesaikan_level_aktif(id_lvl, false)
+		if id_lvl == "babak_akhir":
+			await GameManager.pindah_ke_zona("res://scenes/levels/epilog/epilog_fajar.tscn", Vector2.ZERO, "Fajar Menyingsing di Tanah Asal...", true)
+			return
 		GlobalSignal.demo_selesai.emit()
 	elif target_scene != "":
 		sedang_pindah = true
@@ -176,18 +197,25 @@ func _nyalakan_langsung(obor_target: StaticBody2D, semua_nyala: bool, total_alta
 	_perbarui_status_pasca_altar(semua_nyala, total_altar)
 
 func _perbarui_status_pasca_altar(semua_nyala: bool, total_altar: int) -> void:
+	var prasyarat_aktif: bool = _ada_objektif_prasyarat_aktif()
 	if semua_nyala:
 		if not terkunci_cutscene:
 			if not portal_aktif:
 				buka_portal()
-			GameManager.set_objektif("Masuk Portal yang sudah terbuka")
+			GameManager.tampilkan_status_sementara("Semua Altar menyala - Portal terbuka", 2.8)
+			if not prasyarat_aktif:
+				GameManager.set_objektif("Masuk Portal yang sudah terbuka")
 			GlobalSignal.tampilkan_pesan.emit("Semua Altar Menyala! Portal Terbuka!")
 		else:
-			GameManager.set_objektif("Temui Varkas di Ruang Tahta")
+			GameManager.tampilkan_status_sementara("Semua Altar menyala - Segel Ruang Tahta melemah", 2.8)
+			if not prasyarat_aktif:
+				GameManager.set_objektif("Temui Varkas di Ruang Tahta")
 			GlobalSignal.tampilkan_pesan.emit("Semua Altar Menyala! Segel Ruang Tahta melemah!")
 	else:
 		var sisa: int = maxi(0, total_altar - jumlah_nyala)
-		GameManager.set_objektif("Nyalakan Altar Kuno (%d/%d)" % [jumlah_nyala, total_altar])
+		GameManager.tampilkan_status_sementara("Altar Kuno dinyalakan (%d/%d)" % [jumlah_nyala, total_altar], 2.8)
+		if not prasyarat_aktif:
+			GameManager.set_objektif("Nyalakan Altar Kuno (%d/%d)" % [jumlah_nyala, total_altar])
 		GlobalSignal.tampilkan_pesan.emit("Altar Kuno Menyala! (%d/%d, sisa %d)" % [jumlah_nyala, total_altar, sisa])
 	_perbarui_label_status()
 
@@ -253,8 +281,7 @@ func _sorot_kamera_altar(obor_target: StaticBody2D, semua_nyala: bool, total_alt
 		if not is_inside_tree():
 			return
 		buka_portal()
-		GameManager.set_objektif("Masuk Portal yang sudah terbuka")
-		GlobalSignal.tampilkan_pesan.emit("Semua Altar Menyala! Portal Terbuka!")
+		_perbarui_status_pasca_altar(semua_nyala, total_altar)
 		await get_tree().create_timer(0.7, true).timeout
 	else:
 		_perbarui_status_pasca_altar(semua_nyala, total_altar)
@@ -276,20 +303,6 @@ func _sorot_kamera_altar(obor_target: StaticBody2D, semua_nyala: bool, total_alt
 	get_tree().paused = false
 	GameManager.kunci_input_sementara(0.15)
 	_perbarui_label_status()
-
-func _siapkan_audio_portal() -> void:
-	if sfx_portal_loop == null:
-		return
-	audio_portal = AudioStreamPlayer2D.new()
-	audio_portal.name = "AudioPortalLoop"
-	audio_portal.stream = sfx_portal_loop
-	audio_portal.bus = "SFX"
-	audio_portal.volume_db = -8.0
-	audio_portal.max_distance = 195.0
-	audio_portal.attenuation = 1.5
-	audio_portal.process_mode = Node.PROCESS_MODE_ALWAYS
-	audio_portal.finished.connect(_on_audio_portal_finished)
-	add_child(audio_portal)
 
 func _on_audio_portal_finished() -> void:
 	if portal_aktif and visible and is_inside_tree() and audio_portal:

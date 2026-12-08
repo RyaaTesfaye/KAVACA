@@ -28,6 +28,10 @@ var sfx_ketik_aktif: AudioStream = null
 var tween_bubble: Tween
 var tween_banner_area: Tween
 var tween_banner_boss: Tween
+var _tween_fade_aktif: Tween
+var _tween_cam_boss: Tween
+var _token_transisi: int = 0
+var _sedang_di_aksi_tengah: bool = false
 var aktor_gumam: Node2D = null
 var sisa_waktu_gumam: float = 0.0
 
@@ -66,6 +70,17 @@ func _ready() -> void:
 	pita_banner_boss.visible = false
 	label_skip.visible = false
 	layar_fade.visible = false
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
+	_perbarui_hint_input()
+
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	_perbarui_hint_input()
+
+func _perbarui_hint_input() -> void:
+	if label_skip:
+		label_skip.text = GameManager.format_teks_tombol("[Tab] Skip Cutscene")
+	if label_fade_hint:
+		label_fade_hint.text = GameManager.format_teks_tombol("[Spasi / Klik] Lanjutkan")
 
 func mulai_dialog(baris_list: Array[DialogBaris], pemicu: Node2D = null) -> void:
 	if baris_list.is_empty():
@@ -95,16 +110,19 @@ func _tampilkan_baris_sekarang() -> void:
 	else:
 		label_nama.visible = false
 		
-	var font_dipakai = label_teks.get_theme_default_font()
-	var ukuran_teks = font_dipakai.get_string_size(baris.teks, HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
-	if ukuran_teks.x <= LEBAR_MAKS_TEKS and not baris.teks.contains("\n"):
+	var teks_tampil: String = GameManager.format_teks_tombol(baris.teks)
+	var font_dipakai: Font = label_teks.label_settings.font if (label_teks.label_settings and label_teks.label_settings.font) else label_teks.get_theme_default_font()
+	var ukuran_font: int = label_teks.label_settings.font_size if label_teks.label_settings else 18
+	var ukuran_teks: Vector2 = font_dipakai.get_string_size(teks_tampil, HORIZONTAL_ALIGNMENT_LEFT, -1, ukuran_font)
+	if ukuran_teks.x <= LEBAR_MAKS_TEKS and not teks_tampil.contains("\n"):
 		label_teks.autowrap_mode = TextServer.AUTOWRAP_OFF
 		label_teks.custom_minimum_size = Vector2.ZERO
 	else:
 		label_teks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label_teks.custom_minimum_size = Vector2(LEBAR_MAKS_TEKS, 0)
 		
-	label_teks.text = baris.teks
+	label_teks.text = teks_tampil
+	label_teks.size = Vector2.ZERO
 	label_teks.visible_characters = 0
 	progres_karakter = 0.0
 	speed_ketik_aktif = maxf(10.0, baris.speed_ketik)
@@ -114,9 +132,11 @@ func _tampilkan_baris_sekarang() -> void:
 	sedang_ngetik = true
 	label_panah.modulate.a = 0.0
 	
+	panel_bubble.size = Vector2.ZERO
 	panel_bubble.reset_size()
 	wadah_bubble.visible = true
 	_update_posisi_bubble()
+	call_deferred("_rapikan_ukuran_bubble")
 	
 	if tween_bubble and tween_bubble.is_running():
 		tween_bubble.kill()
@@ -124,6 +144,13 @@ func _tampilkan_baris_sekarang() -> void:
 	panel_bubble.scale = Vector2(0.88, 0.88)
 	tween_bubble = create_tween()
 	tween_bubble.tween_property(panel_bubble, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _rapikan_ukuran_bubble() -> void:
+	if not sedang_aktif or panel_bubble == null:
+		return
+	label_teks.reset_size()
+	panel_bubble.size = panel_bubble.get_combined_minimum_size()
+	_update_posisi_bubble()
 
 func _process(delta: float) -> void:
 	if sisa_waktu_gumam > 0.0:
@@ -170,7 +197,9 @@ func _input(event: InputEvent) -> void:
 		elif event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_SPACE or event.keycode == KEY_ENTER):
 			lanjut_inter = true
 		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			lanjut_inter = true
+			var hover_inter = get_viewport().gui_get_hovered_control()
+			if hover_inter == null or not (hover_inter is BaseButton):
+				lanjut_inter = true
 		if lanjut_inter:
 			minta_lanjut_intertitle = true
 			get_viewport().set_input_as_handled()
@@ -202,9 +231,11 @@ func lanjut_baris() -> void:
 	else:
 		_tampilkan_baris_sekarang()
 
-func tutup_dialog() -> void:
+func tutup_dialog(pancarkan_sinyal: bool = true) -> void:
 	if not sedang_aktif:
 		return
+	if tween_bubble and tween_bubble.is_running():
+		tween_bubble.kill()
 	sedang_aktif = false
 	sedang_ngetik = false
 	wadah_bubble.visible = false
@@ -214,11 +245,47 @@ func tutup_dialog() -> void:
 	
 	GameManager.sedang_dialog = false
 	GameManager.kunci_input_sementara(0.18)
-	dialog_selesai.emit()
+	if pancarkan_sinyal:
+		dialog_selesai.emit()
 
-func paksa_henti_dialog() -> void:
+func paksa_henti_dialog(pancarkan_sinyal: bool = true) -> void:
 	if sedang_aktif:
-		tutup_dialog()
+		tutup_dialog(pancarkan_sinyal)
+
+func batalkan_semua_transisi() -> void:
+	if tween_bubble and tween_bubble.is_running():
+		tween_bubble.kill()
+	if tween_banner_area and tween_banner_area.is_running():
+		tween_banner_area.kill()
+	if tween_banner_boss and tween_banner_boss.is_running():
+		tween_banner_boss.kill()
+	if _tween_cam_boss and _tween_cam_boss.is_running():
+		_tween_cam_boss.kill()
+		
+	tutup_dialog(false)
+	tutup_gumam()
+	set_hint_skip(false)
+	
+	if wadah_banner_area:
+		wadah_banner_area.visible = false
+	if pita_banner_boss:
+		pita_banner_boss.visible = false
+		
+	if not _sedang_di_aksi_tengah:
+		_token_transisi += 1
+		if _tween_fade_aktif and _tween_fade_aktif.is_running():
+			_tween_fade_aktif.kill()
+		sedang_fade = false
+		bisa_lanjut_intertitle = false
+		minta_lanjut_intertitle = false
+		if layar_fade:
+			layar_fade.visible = false
+			layar_fade.modulate.a = 0.0
+		if vbox_fade:
+			vbox_fade.modulate.a = 0.0
+		if label_fade_hint:
+			label_fade_hint.visible = false
+			label_fade_hint.modulate.a = 0.0
 
 func set_hint_skip(tampil: bool) -> void:
 	if label_skip:
@@ -278,17 +345,29 @@ func tampilkan_gumam_berjalan(target_aktor: Node2D, nama: String, teks: String, 
 	label_gumam_nama.text = nama
 	label_gumam_nama.visible = (nama.strip_edges() != "")
 	
-	var font_g = label_gumam_teks.get_theme_default_font()
-	var uk_g = font_g.get_string_size(teks, HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
-	if uk_g.x <= 320.0:
+	var teks_gumam: String = GameManager.format_teks_tombol(teks)
+	var font_g: Font = label_gumam_teks.label_settings.font if (label_gumam_teks.label_settings and label_gumam_teks.label_settings.font) else label_gumam_teks.get_theme_default_font()
+	var ukuran_font_g: int = label_gumam_teks.label_settings.font_size if label_gumam_teks.label_settings else 18
+	var uk_g: Vector2 = font_g.get_string_size(teks_gumam, HORIZONTAL_ALIGNMENT_LEFT, -1, ukuran_font_g)
+	if uk_g.x <= 320.0 and not teks_gumam.contains("\n"):
 		label_gumam_teks.autowrap_mode = TextServer.AUTOWRAP_OFF
 		label_gumam_teks.custom_minimum_size = Vector2.ZERO
 	else:
 		label_gumam_teks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label_gumam_teks.custom_minimum_size = Vector2(320.0, 0)
-	label_gumam_teks.text = teks
+	label_gumam_teks.text = teks_gumam
+	label_gumam_teks.size = Vector2.ZERO
+	wadah_gumam.size = Vector2.ZERO
 	wadah_gumam.reset_size()
 	wadah_gumam.visible = true
+	_update_posisi_gumam()
+	call_deferred("_rapikan_ukuran_gumam")
+
+func _rapikan_ukuran_gumam() -> void:
+	if sisa_waktu_gumam <= 0.0 or wadah_gumam == null:
+		return
+	label_gumam_teks.reset_size()
+	wadah_gumam.size = wadah_gumam.get_combined_minimum_size()
 	_update_posisi_gumam()
 
 func tutup_gumam() -> void:
@@ -325,6 +404,10 @@ func fade_layar(
 	izinkan_lanjut_setelah: float = -1.0
 ) -> void:
 	tutup_gumam()
+	_token_transisi += 1
+	var token_ini: int = _token_transisi
+	if _tween_fade_aktif and _tween_fade_aktif.is_running():
+		_tween_fade_aktif.kill()
 	sedang_fade = true
 	bisa_lanjut_intertitle = false
 	minta_lanjut_intertitle = false
@@ -344,21 +427,35 @@ func fade_layar(
 	
 	var waktu_fade: float = maxf(0.15, durasi_fade)
 	var tw_masuk = create_tween()
+	_tween_fade_aktif = tw_masuk
 	tw_masuk.tween_property(layar_fade, "modulate:a", 1.0, waktu_fade).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw_masuk.finished
+	if token_ini != _token_transisi:
+		return
 	
 	if aksi_tengah.is_valid():
+		_sedang_di_aksi_tengah = true
 		aksi_tengah.call()
+		_sedang_di_aksi_tengah = false
+	if token_ini != _token_transisi:
+		return
 		
 	if ada_teks or ada_sub:
 		var tw_teks_masuk = create_tween()
+		_tween_fade_aktif = tw_teks_masuk
 		tw_teks_masuk.tween_property(vbox_fade, "modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		await tw_teks_masuk.finished
+		if token_ini != _token_transisi:
+			return
 		
 	if durasi_gelap > 0.0:
 		var waktu_tahan: float = 0.0
 		while waktu_tahan < durasi_gelap:
 			await get_tree().process_frame
+			if token_ini != _token_transisi:
+				return
+			if get_tree().paused:
+				continue
 			waktu_tahan += get_process_delta_time()
 			if izinkan_lanjut_setelah >= 0.0 and waktu_tahan >= izinkan_lanjut_setelah:
 				if not bisa_lanjut_intertitle:
@@ -372,16 +469,22 @@ func fade_layar(
 	bisa_lanjut_intertitle = false
 	if (ada_teks or ada_sub) and vbox_fade.modulate.a > 0.01:
 		var tw_teks_keluar = create_tween()
+		_tween_fade_aktif = tw_teks_keluar
 		tw_teks_keluar.set_parallel(true)
 		tw_teks_keluar.tween_property(vbox_fade, "modulate:a", 0.0, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		if label_fade_hint.visible:
 			tw_teks_keluar.tween_property(label_fade_hint, "modulate:a", 0.0, 0.25)
 		await tw_teks_keluar.finished
+		if token_ini != _token_transisi:
+			return
 		
 	label_fade_hint.visible = false
 	var tw_keluar = create_tween()
+	_tween_fade_aktif = tw_keluar
 	tw_keluar.tween_property(layar_fade, "modulate:a", 0.0, waktu_fade).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw_keluar.finished
+	if token_ini != _token_transisi:
+		return
 	
 	layar_fade.visible = false
 	sedang_fade = false
@@ -415,7 +518,10 @@ func tampilkan_banner_area(kode_babak: String, nama_area: String, durasi_tahan: 
 func tampilkan_banner_boss(nama_boss: String, subjudul_boss: String = "", node_boss: Node2D = null, sfx_stinger: AudioStream = null) -> void:
 	if tween_banner_boss and tween_banner_boss.is_running():
 		tween_banner_boss.kill()
+	if _tween_cam_boss and _tween_cam_boss.is_running():
+		_tween_cam_boss.kill()
 		
+	var token_ini: int = _token_transisi
 	var kunci_sebelumnya = GameManager.sedang_cutscene
 	GameManager.sedang_cutscene = true
 	
@@ -427,8 +533,11 @@ func tampilkan_banner_boss(nama_boss: String, subjudul_boss: String = "", node_b
 	if cam and node_boss and is_instance_valid(node_boss):
 		var offset_bos: Vector2 = (node_boss.global_position - player.global_position).round()
 		var tw_cam = create_tween()
+		_tween_cam_boss = tw_cam
 		tw_cam.tween_property(cam, "position", offset_bos, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		await tw_cam.finished
+		if token_ini != _token_transisi:
+			return
 		
 	AudioManager.play_sfx(sfx_stinger)
 	GlobalSignal.kamera_guncang.emit(4.2, 0.24)
@@ -444,12 +553,17 @@ func tampilkan_banner_boss(nama_boss: String, subjudul_boss: String = "", node_b
 	tween_banner_boss.tween_interval(1.05)
 	tween_banner_boss.tween_property(pita_banner_boss, "modulate:a", 0.0, 0.3)
 	await tween_banner_boss.finished
+	if token_ini != _token_transisi:
+		return
 	pita_banner_boss.visible = false
 	
 	if cam and is_instance_valid(cam):
 		var tw_balik = create_tween()
+		_tween_cam_boss = tw_balik
 		tw_balik.tween_property(cam, "position", Vector2.ZERO, 0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		await tw_balik.finished
+		if token_ini != _token_transisi:
+			return
 		
 	GameManager.sedang_cutscene = kunci_sebelumnya
 	GameManager.kunci_input_sementara(0.1)

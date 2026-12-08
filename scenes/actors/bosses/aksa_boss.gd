@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 @export var nama_boss: String = "AKSA, THE WATCHER"
 @export var subjudul_boss: String = "Penjaga Rimba Kuno"
-@export var max_hp: int = 25
+@export var max_hp: int = 260
 @export var speed: float = 56.0
 @export var akselerasi: float = 6.0
 @export var damage_kontak: int = 15
@@ -25,11 +25,14 @@ var sedang_intro: bool = false
 var sedang_melayang: bool = false
 var sudah_masuk_fase_dua: bool = false
 var target: Node2D = null
+var arah_hadap: Vector2 = Vector2.DOWN
 var giliran_serang: int = 0
 
 var warna_dasar: Color = Color.WHITE
 var warna_fase_dua: Color = Color(1.0, 0.72, 0.88, 1.0)
 var konfig_boss: Dictionary = {}
+var adalah_varkas: bool = false
+var daftar_summon: Array[Node2D] = []
 var posisi_sprite_awal: Vector2 = Vector2.ZERO
 var skala_sprite_awal: Vector2 = Vector2(2.2, 2.2)
 var helm_visual: Node2D = null
@@ -38,6 +41,9 @@ var tween_flash: Tween
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var fsm: StateMachine = $StateMachine
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite_helm: Sprite2D = $Sprite2D/HelmVisual
+@onready var permata_liontin: Sprite2D = $Sprite2D/PermataLiontin
+@onready var visual_cas_nova: Line2D = $VisualCasNova
 @onready var col_fisik: CollisionShape2D = $CollisionShape2D
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var hitbox: Hitbox = $Hitbox
@@ -58,8 +64,14 @@ func _ready() -> void:
 	fsm.inisialisasi(self)
 	
 	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
 	await DialogManager.tunggu_fade_selesai()
+	if not is_inside_tree():
+		return
 	await get_tree().create_timer(0.55).timeout
+	if not is_inside_tree():
+		return
 	if not is_dead and target == null:
 		var p = get_tree().get_first_node_in_group("player")
 		if p and global_position.distance_to(p.global_position) <= 450.0:
@@ -86,6 +98,9 @@ func _terapkan_konfig_boss() -> void:
 	sprite.self_modulate = konfig_boss.get("self_modulate", sprite.self_modulate)
 	sprite.scale = konfig_boss.get("skala", Vector2(2.2, 2.2))
 	sprite.modulate = warna_dasar
+	adalah_varkas = bool(konfig_boss.get("adalah_varkas", false))
+	if adalah_varkas:
+		_siapkan_animasi_varkas()
 	if get_tree().current_scene:
 		var cm: CanvasModulate = get_tree().current_scene.find_child("CanvasModulate", true, false) as CanvasModulate
 		if cm and konfig_boss.has("canvas_tint"):
@@ -102,28 +117,17 @@ func _putar_bgm_boss() -> void:
 func _pasang_visual_helm() -> void:
 	var reward_id: String = str(konfig_boss.get("reward_id", "helm"))
 	if reward_id == "liontin":
-		var permata: Polygon2D = Polygon2D.new()
-		permata.name = "HelmVisual"
-		permata.polygon = PackedVector2Array([Vector2(0, -6), Vector2(4, 0), Vector2(0, 6), Vector2(-4, 0)])
-		permata.color = Color(0.42, 0.86, 1.0, 0.95)
-		permata.position = Vector2(0, -18)
-		sprite.add_child(permata)
-		helm_visual = permata
+		sprite_helm.visible = false
+		permata_liontin.visible = true
+		helm_visual = permata_liontin
 		return
-	var tex_armor = load("res://assets/sprites/ui/armor enable.png") as Texture2D
-	if tex_armor == null:
-		return
-	var atlas = AtlasTexture.new()
-	atlas.atlas = tex_armor
-	atlas.region = konfig_boss.get("reward_region", Rect2(0, 0, 56, 56))
-	
-	var ikon: Sprite2D = Sprite2D.new()
-	ikon.name = "HelmVisual"
-	ikon.texture = atlas
-	ikon.scale = Vector2(0.22, 0.22)
-	ikon.position = Vector2(0, -17)
-	sprite.add_child(ikon)
-	helm_visual = ikon
+	permata_liontin.visible = false
+	if sprite_helm.texture is AtlasTexture:
+		var atlas = (sprite_helm.texture as AtlasTexture).duplicate() as AtlasTexture
+		atlas.region = konfig_boss.get("reward_region", Rect2(0, 0, 41, 35))
+		sprite_helm.texture = atlas
+	sprite_helm.visible = true
+	helm_visual = sprite_helm
 
 func _mulai_pertarungan(player_node: Node2D) -> void:
 	target = player_node
@@ -131,7 +135,7 @@ func _mulai_pertarungan(player_node: Node2D) -> void:
 		boss_aktif = true
 		sedang_intro = true
 		await DialogManager.tampilkan_banner_boss(nama_boss, subjudul_boss, self, sfx_intro_boss)
-		if is_dead:
+		if not is_inside_tree() or is_dead:
 			return
 		sedang_intro = false
 		timer_rute.start(0.2)
@@ -144,17 +148,92 @@ func sedang_fase_dua() -> bool:
 func kecepatan_aktif() -> float:
 	return speed * 1.28 if sedang_fase_dua() else speed
 
+func _siapkan_animasi_varkas() -> void:
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(0, 0, 192, 192)
+	sprite.hframes = 6
+	sprite.vframes = 6
+	sprite.offset = Vector2(0, -10)
+	if anim.has_animation_library(&"varkas"):
+		var lib_v: AnimationLibrary = anim.get_animation_library(&"varkas")
+		anim.remove_animation_library(&"varkas")
+		if anim.has_animation_library(&""):
+			anim.remove_animation_library(&"")
+		anim.add_animation_library(&"", lib_v.duplicate(true) as AnimationLibrary)
+
+func daftarkan_summon(prajurit: Node2D) -> void:
+	if prajurit != null and not daftar_summon.has(prajurit):
+		daftar_summon.append(prajurit)
+
+func hitung_summon_aktif() -> int:
+	var hidup: int = 0
+	var bersih: Array[Node2D] = []
+	for p in daftar_summon:
+		if p != null and is_instance_valid(p) and not bool(p.get("is_dead")):
+			bersih.append(p)
+			hidup += 1
+	daftar_summon = bersih
+	return hidup
+
+func _bersihkan_semua_summon() -> void:
+	for p in daftar_summon:
+		if p != null and is_instance_valid(p) and not bool(p.get("is_dead")):
+			if p.has_method("mati"):
+				p.set("is_dead", true)
+				p.mati()
+			else:
+				p.queue_free()
+	daftar_summon.clear()
+
 func pilih_serangan_berikutnya() -> String:
 	giliran_serang += 1
+	if adalah_varkas:
+		if sedang_fase_dua():
+			match giliran_serang % 4:
+				1: return "varkas_nova"
+				2: return "varkas_blink"
+				3: return "aksa_shoot"
+				_: return "varkas_summon" if hitung_summon_aktif() < 2 else "varkas_nova"
+		else:
+			match giliran_serang % 3:
+				1: return "aksa_shoot"
+				2: return "varkas_blink"
+				_: return "varkas_summon" if hitung_summon_aktif() < 2 else "aksa_shoot"
 	if giliran_serang % 2 == 1:
 		return "aksa_shoot"
 	return "aksa_slam"
 
 func hadap_ke_target() -> void:
 	if target != null and is_instance_valid(target):
-		var dx = target.global_position.x - global_position.x
-		if absf(dx) > 4.0:
-			sprite.flip_h = (dx < 0.0)
+		var delta_pos: Vector2 = target.global_position - global_position
+		if delta_pos.length_squared() > 16.0:
+			perbarui_arah(delta_pos)
+
+func perbarui_arah(arah: Vector2) -> void:
+	if arah.length_squared() < 0.01:
+		return
+	arah_hadap = arah.normalized()
+	if sprite and absf(arah_hadap.x) > 0.12:
+		sprite.flip_h = (arah_hadap.x < 0.0)
+
+func mainkan_anim(dasar: String, arah_opsional: Vector2 = Vector2.ZERO, paksa_ulang: bool = false) -> void:
+	if anim == null:
+		return
+	if arah_opsional.length_squared() > 0.01:
+		perbarui_arah(arah_opsional)
+	var sufiks: String = "_bawah"
+	if absf(arah_hadap.x) >= absf(arah_hadap.y):
+		sufiks = "_horizon"
+	elif arah_hadap.y < 0.0:
+		sufiks = "_atas"
+	else:
+		sufiks = "_bawah"
+	var nama_arah: String = dasar + sufiks
+	var target_anim: String = nama_arah if anim.has_animation(nama_arah) else dasar
+	if not anim.has_animation(target_anim):
+		return
+	if paksa_ulang or anim.current_animation != target_anim or not anim.is_playing():
+		anim.play(target_anim)
 
 func set_mode_udara(aktif: bool) -> void:
 	sedang_melayang = aktif
@@ -171,6 +250,7 @@ func _on_hurtbox_kena_hit(damage_masuk: int, _posisi_penyerang: Vector2) -> void
 			_mulai_pertarungan(p)
 			
 	hp = max(0, hp - damage_masuk)
+	GameManager.munculkan_angka_damage(get_parent(), global_position + Vector2(0.0, -26.0), damage_masuk)
 	GlobalSignal.boss_hp_berubah.emit(hp, max_hp)
 	AudioManager.play_sfx(sfx_hurt, 0.1)
 	GameManager.efek_hitstop(0.08, 0.04)
@@ -198,6 +278,7 @@ func mati() -> void:
 	sedang_melayang = false
 	velocity = Vector2.ZERO
 	timer_rute.stop()
+	_bersihkan_semua_summon()
 	
 	fsm.set_physics_process(false)
 	if fsm.current_state:
@@ -219,8 +300,19 @@ func mati() -> void:
 	GlobalSignal.kamera_guncang.emit(6.5, 0.35)
 	AudioManager.play_sfx(sfx_mati, 0.05)
 	
-	anim.play("collapse")
-	await anim.animation_finished
+	anim.stop()
+	if anim.has_animation("collapse"):
+		anim.play("collapse")
+		await anim.animation_finished
+	else:
+		await get_tree().create_timer(0.55).timeout
+	if not is_inside_tree():
+		return
+	var tw_hilang = create_tween()
+	tw_hilang.tween_property(sprite, "modulate:a", 0.0, 0.35)
+	await tw_hilang.finished
+	if not is_inside_tree():
+		return
 	
 	var reward_id: String = str(konfig_boss.get("reward_id", "helm"))
 	var reward_nama: String = str(konfig_boss.get("reward_nama", "Helm Kavaca"))

@@ -4,7 +4,7 @@ class_name Slime
 signal slime_mati
 
 @export var speed: float = 50.0
-@export var max_hp: int = 3
+@export var max_hp: int = 26
 @export var damage_kontak: int = 0
 @export var warna_dasar: Color = Color.WHITE
 @export var koin_drop: int = 6
@@ -40,11 +40,19 @@ var target : CharacterBody2D = null
 @onready var navagent = $navagent
 
 func _ready():
+	var skala: Dictionary = GameManager.ambil_skala_musuh_zona()
+	var skala_hp: float = float(skala.get("hp", 1.0))
+	var skala_dmg: float = float(skala.get("dmg", 1.0))
+	max_hp = maxi(1, int(round(float(max_hp) * skala_hp)))
 	hp = max_hp
 	if sprite:
 		sprite.modulate = warna_dasar
-	if damage_kontak > 0 and has_node("Hitbox"):
-		$Hitbox.damage = damage_kontak
+	if damage_serangan > 0:
+		damage_serangan = maxi(1, int(round(float(damage_serangan) * skala_dmg)))
+	if has_node("Hitbox"):
+		var dmg_dasar_hb: int = damage_kontak if damage_kontak > 0 else int($Hitbox.damage)
+		if dmg_dasar_hb > 0:
+			$Hitbox.damage = maxi(1, int(round(float(dmg_dasar_hb) * skala_dmg)))
 	fsm.inisialisasi(self)
 	posisi_awal = global_position
 
@@ -80,7 +88,7 @@ func mainkan_anim(dasar: String, arah_opsional: Vector2 = Vector2.ZERO, paksa_ul
 		perbarui_arah(arah_opsional)
 	var sufiks: String = "_bawah"
 	if absf(arah_hadap.x) >= absf(arah_hadap.y):
-		sufiks = "_samping"
+		sufiks = "_horizon"
 	elif arah_hadap.y < 0.0:
 		sufiks = "_atas"
 	else:
@@ -98,6 +106,7 @@ func _on_hurtbox_kena_hit(damage_masuk: int,posisi_penyerang : Vector2) -> void:
 		return
 	
 	hp -= damage_masuk
+	GameManager.munculkan_angka_damage(get_parent(), global_position + Vector2(0.0, -16.0), damage_masuk)
 	AudioManager.play_sfx(sfx_hurt, 0.12)
 	_efek_hit_flash()
 	GameManager.efek_hitstop(0.08, 0.04)

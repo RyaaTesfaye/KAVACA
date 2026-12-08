@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://dnk8q1u05t4sv"]
+[gd_scene load_steps=10 format=3 uid="uid://dnk8q1u05t4sv"]
 
 [ext_resource type="Script" uid="uid://bija8wdj3xdbs" path="res://scenes/objects/interactables/obor_altar.gd" id="1_17rgo"]
 [ext_resource type="Texture2D" uid="uid://bsfevu2vpahme" path="res://assets/sprites/environment/Ruins/obor_altaron.png" id="1_rb7qb"]
 [ext_resource type="Texture2D" uid="uid://i0j07738iqh0" path="res://assets/sprites/environment/Ruins/obor_altaroff.png" id="2_17rgo"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/api.wav" id="3_api_sfx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjh6h"]
 atlas = ExtResource("1_rb7qb")
@@ -52,3 +53,11 @@ shape = SubResource("RectangleShape2D_yveb5")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
 position = Vector2(0, -22)
 shape = SubResource("RectangleShape2D_rb7qb")
+
+[node name="AudioApiLoop" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
+stream = ExtResource("3_api_sfx")
+volume_db = -10.0
+max_distance = 155.0
+attenuation = 1.6
+bus = &"SFX"

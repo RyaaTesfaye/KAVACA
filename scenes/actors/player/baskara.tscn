@@ -828,6 +828,37 @@ hframes = 8
 vframes = 29
 frame = 16
 
+[node name="AuraResonance" type="Polygon2D" parent="."]
+visible = false
+z_index = -1
+position = Vector2(0, -5)
+color = Color(0.28, 0.9, 1, 0.25)
+polygon = PackedVector2Array(14, 0, 8.66, 5, 7, 12.12, 0, 10, -7, 12.12, -8.66, 5, -14, 0, -8.66, -5, -7, -12.12, 0, -10, 7, -12.12, 8.66, -5)
+
+[node name="VisualTameng" type="Node2D" parent="."]
+visible = false
+z_index = 6
+position = Vector2(0, -7)
+
+[node name="IsiTameng" type="Polygon2D" parent="VisualTameng"]
+color = Color(0.55, 0.78, 0.98, 0.24)
+polygon = PackedVector2Array(16, 0, 11.31, 11.31, 0, 16, -11.31, 11.31, -16, 0, -11.31, -11.31, 0, -16, 11.31, -11.31)
+
+[node name="TepiTameng" type="Line2D" parent="VisualTameng"]
+points = PackedVector2Array(16, 0, 11.31, 11.31, 0, 16, -11.31, 11.31, -16, 0, -11.31, -11.31, 0, -16, 11.31, -11.31)
+closed = true
+width = 2.0
+default_color = Color(1, 0.84, 0.38, 0.95)
+
+[node name="VisualCasFull" type="Line2D" parent="."]
+visible = false
+z_index = 7
+position = Vector2(0, -6)
+points = PackedVector2Array(24, 0, 22.83, 7.42, 19.42, 14.11, 14.11, 19.42, 7.42, 22.83, 0, 24, -7.42, 22.83, -14.11, 19.42, -19.42, 14.11, -22.83, 7.42, -24, 0, -22.83, -7.42, -19.42, -14.11, -14.11, -19.42, -7.42, -22.83, 0, -24, 7.42, -22.83, 14.11, -19.42, 19.42, -14.11, 22.83, -7.42)
+closed = true
+width = 2.5
+default_color = Color(1, 0.88, 0.36, 0.95)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 light_mask = 5
 visibility_layer = 2
@@ -907,6 +938,7 @@ metadata/_custom_type_script = "uid://cotofxjlioyiw"
 script = ExtResource("11_skill")
 
 [node name="hud" parent="." instance=ExtResource("10_oigyk")]
+visible = false
 
 [connection signal="timeout" from="TimerKebal" to="." method="_on_timer_kebal_timeout"]
 [connection signal="kena_hit" from="Hurtbox" to="." method="_on_hurtbox_kena_hit"]

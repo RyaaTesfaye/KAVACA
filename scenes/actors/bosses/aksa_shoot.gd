@@ -1,5 +1,7 @@
 extends State
 
+const SCENE_PROYEKTIL_SIHIR: PackedScene = preload("res://scenes/objects/projectiles/proyektil_musuh.tscn")
+
 enum Fase { WINDUP, RECOVERY }
 
 var fase: Fase = Fase.WINDUP
@@ -8,7 +10,10 @@ var timer_fase: float = 0.0
 func masuk() -> void:
 	aktor.velocity = Vector2.ZERO
 	aktor.hadap_ke_target()
-	aktor.anim.play("idle")
+	if aktor.get("adalah_varkas"):
+		aktor.mainkan_anim("attack", Vector2.ZERO, true)
+	else:
+		aktor.mainkan_anim("idle")
 	
 	fase = Fase.WINDUP
 	timer_fase = 0.35 if aktor.sedang_fase_dua() else 0.45
@@ -40,16 +45,23 @@ func _tembak_orb() -> void:
 	var sebar_derajat = 56.0 if aktor.sedang_fase_dua() else 34.0
 	var kec_orb = 185.0 if aktor.sedang_fase_dua() else 155.0
 	
+	var pakai_sihir: bool = bool(aktor.get("adalah_varkas"))
 	for i in range(jumlah_orb):
 		var rasio = 0.0 if jumlah_orb == 1 else (float(i) / float(jumlah_orb - 1)) - 0.5
 		var sudut = deg_to_rad(rasio * sebar_derajat)
-		
-		var orb = ProyektilAksa.new()
-		orb.global_position = aktor.global_position + Vector2(0, -10)
-		orb.arah = arah_utama.rotated(sudut)
-		orb.kecepatan = kec_orb
-		orb.damage = aktor.damage_proyektil
-		aktor.get_parent().add_child(orb)
+		var arah_tembak: Vector2 = arah_utama.rotated(sudut)
+		if pakai_sihir:
+			var proj: Node2D = SCENE_PROYEKTIL_SIHIR.instantiate() as Node2D
+			proj.global_position = aktor.global_position + Vector2(0, -12) + arah_tembak * 12.0
+			proj.setup("sihir", arah_tembak, aktor.damage_proyektil, kec_orb)
+			aktor.get_parent().add_child(proj)
+		else:
+			var orb = ProyektilAksa.new()
+			orb.global_position = aktor.global_position + Vector2(0, -10)
+			orb.arah = arah_tembak
+			orb.kecepatan = kec_orb
+			orb.damage = aktor.damage_proyektil
+			aktor.get_parent().add_child(orb)
 		
 	AudioManager.play_sfx(aktor.sfx_shoot, 0.08)
 

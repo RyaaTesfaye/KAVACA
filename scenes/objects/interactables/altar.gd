@@ -14,8 +14,16 @@ var sudah_nyala: bool = false
 
 func _ready() -> void:
 	anim.play("mati")
-	label_interaksi.text = teks_interaksi
+	_perbarui_label_interaksi()
 	label_interaksi.visible = false
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
+
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	_perbarui_label_interaksi()
+
+func _perbarui_label_interaksi() -> void:
+	if label_interaksi:
+		label_interaksi.text = GameManager.format_teks_tombol(teks_interaksi)
 
 func _physics_process(_delta: float) -> void:
 	if label_interaksi:

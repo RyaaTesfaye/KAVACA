@@ -2,6 +2,8 @@ class_name KartuPrasasti
 extends Button
 
 signal kartu_dipilih(data: LevelData, bunyikan_sfx: bool)
+signal kartu_dikonfirmasi(data: LevelData)
+signal kartu_difokuskan(kartu: KartuPrasasti)
 
 @onready var label_kode: Label = $MarginIsi/VBoxIsi/LabelKode
 @onready var bingkai_gambar: PanelContainer = $MarginIsi/VBoxIsi/BingkaiGambar
@@ -15,8 +17,16 @@ var terbuka_saat_ini: bool = false
 var selesai_saat_ini: bool = false
 
 func _ready() -> void:
+	focus_mode = Control.FOCUS_ALL
 	pressed.connect(_on_ditekan)
 	focus_entered.connect(_on_fokus_masuk)
+
+func _gui_input(event: InputEvent) -> void:
+	if data_level == null:
+		return
+	if event.is_action_pressed("ui_accept"):
+		accept_event()
+		kartu_dikonfirmasi.emit(data_level)
 
 func atur_data(data: LevelData) -> void:
 	data_level = data
@@ -131,3 +141,4 @@ func _on_ditekan() -> void:
 func _on_fokus_masuk() -> void:
 	if data_level:
 		kartu_dipilih.emit(data_level, false)
+	kartu_difokuskan.emit(self)

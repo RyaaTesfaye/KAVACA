@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b2r45jo4vkl3a"]
+[gd_scene load_steps=14 format=3 uid="uid://b2r45jo4vkl3a"]
 
 [ext_resource type="Script" uid="uid://cnhs8it42wcjg" path="res://scenes/ui/popups/layar_akhir.gd" id="1_54tmk"]
 [ext_resource type="Theme" uid="uid://d2o1wbq0gk7st" path="res://resources/ui/kavaca_theme.tres" id="2_theme"]
@@ -36,9 +36,31 @@ font_color = Color(0.98, 0.94, 0.84, 1)
 outline_size = 4
 outline_color = Color(0.05, 0.03, 0.02, 0.95)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kontrol"]
+content_margin_left = 26.0
+content_margin_top = 20.0
+content_margin_right = 26.0
+content_margin_bottom = 20.0
+bg_color = Color(0.11, 0.09, 0.08, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.86, 0.7, 0.36, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_daftar_kontrol"]
+font = ExtResource("6_pixeloid")
+font_color = Color(0.96, 0.94, 0.9, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.9)
+
 [node name="LayarAkhir" type="CanvasLayer"]
 process_mode = 3
-layer = 10
+layer = 25
 script = ExtResource("1_54tmk")
 
 [node name="LabelNotif" type="Label" parent="."]
@@ -72,12 +94,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -360.0
-offset_top = -195.0
+offset_top = -255.0
 offset_right = 360.0
-offset_bottom = 195.0
+offset_bottom = 255.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
+alignment = 1
 
 [node name="LabelJudul" type="Label" parent="PanelGelap/VBoxContainer"]
 layout_mode = 2
@@ -92,7 +115,7 @@ label_settings = SubResource("LabelSettings_sub")
 horizontal_alignment = 1
 
 [node name="TombolUtama" type="TextureButton" parent="PanelGelap/VBoxContainer"]
-custom_minimum_size = Vector2(340, 72)
+custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
@@ -115,8 +138,58 @@ label_settings = SubResource("LabelSettings_tombol")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TombolPengaturan" type="TextureButton" parent="PanelGelap/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelGelap/VBoxContainer/TombolPengaturan"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Pengaturan"
+label_settings = SubResource("LabelSettings_tombol")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolKontrol" type="TextureButton" parent="PanelGelap/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelGelap/VBoxContainer/TombolKontrol"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Panduan Kontrol"
+label_settings = SubResource("LabelSettings_tombol")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="TombolPrasasti" type="TextureButton" parent="PanelGelap/VBoxContainer"]
-custom_minimum_size = Vector2(340, 72)
+custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
@@ -140,7 +213,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TombolMenu" type="TextureButton" parent="PanelGelap/VBoxContainer"]
-custom_minimum_size = Vector2(340, 72)
+custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
@@ -159,6 +232,175 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Menu Utama"
+label_settings = SubResource("LabelSettings_tombol")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelKontrol" type="PanelContainer" parent="PanelGelap"]
+visible = false
+custom_minimum_size = Vector2(600, 440)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -220.0
+offset_right = 300.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kontrol")
+
+[node name="VBoxKontrol" type="VBoxContainer" parent="PanelGelap/PanelKontrol"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LabelJudulKontrol" type="Label" parent="PanelGelap/PanelKontrol/VBoxKontrol"]
+layout_mode = 2
+text = "PANDUAN KONTROL"
+label_settings = SubResource("LabelSettings_notif")
+horizontal_alignment = 1
+
+[node name="GarisKontrol" type="ColorRect" parent="PanelGelap/PanelKontrol/VBoxKontrol"]
+custom_minimum_size = Vector2(420, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.86, 0.7, 0.36, 0.9)
+
+[node name="LabelDaftarKontrol" type="Label" parent="PanelGelap/PanelKontrol/VBoxKontrol"]
+layout_mode = 2
+size_flags_vertical = 3
+label_settings = SubResource("LabelSettings_daftar_kontrol")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolTutupKontrol" type="TextureButton" parent="PanelGelap/PanelKontrol/VBoxKontrol"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelGelap/PanelKontrol/VBoxKontrol/TombolTutupKontrol"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Kembali"
+label_settings = SubResource("LabelSettings_tombol")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelPengaturan" type="PanelContainer" parent="PanelGelap"]
+visible = false
+custom_minimum_size = Vector2(520, 340)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -170.0
+offset_right = 260.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kontrol")
+
+[node name="VBoxPengaturan" type="VBoxContainer" parent="PanelGelap/PanelPengaturan"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LabelJudulPengaturan" type="Label" parent="PanelGelap/PanelPengaturan/VBoxPengaturan"]
+layout_mode = 2
+text = "PENGATURAN AUDIO"
+label_settings = SubResource("LabelSettings_notif")
+horizontal_alignment = 1
+
+[node name="GarisPengaturan" type="ColorRect" parent="PanelGelap/PanelPengaturan/VBoxPengaturan"]
+custom_minimum_size = Vector2(360, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.86, 0.7, 0.36, 0.9)
+
+[node name="HBoxBgm" type="HBoxContainer" parent="PanelGelap/PanelPengaturan/VBoxPengaturan"]
+layout_mode = 2
+
+[node name="LabelBgm" type="Label" parent="PanelGelap/PanelPengaturan/VBoxPengaturan/HBoxBgm"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Musik (BGM)"
+label_settings = SubResource("LabelSettings_daftar_kontrol")
+
+[node name="LabelNilaiBgm" type="Label" parent="PanelGelap/PanelPengaturan/VBoxPengaturan/HBoxBgm"]
+layout_mode = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_daftar_kontrol")
+horizontal_alignment = 2
+
+[node name="SliderBgm" type="HSlider" parent="PanelGelap/PanelPengaturan/VBoxPengaturan"]
+custom_minimum_size = Vector2(380, 28)
+layout_mode = 2
+step = 5.0
+value = 100.0
+
+[node name="HBoxSfx" type="HBoxContainer" parent="PanelGelap/PanelPengaturan/VBoxPengaturan"]
+layout_mode = 2
+
+[node name="LabelSfx" type="Label" parent="PanelGelap/PanelPengaturan/VBoxPengaturan/HBoxSfx"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Efek Suara (SFX)"
+label_settings = SubResource("LabelSettings_daftar_kontrol")
+
+[node name="LabelNilaiSfx" type="Label" parent="PanelGelap/PanelPengaturan/VBoxPengaturan/HBoxSfx"]
+layout_mode = 2
+text = "100%"
+label_settings = SubResource("LabelSettings_daftar_kontrol")
+horizontal_alignment = 2
+
+[node name="SliderSfx" type="HSlider" parent="PanelGelap/PanelPengaturan/VBoxPengaturan"]
+custom_minimum_size = Vector2(380, 28)
+layout_mode = 2
+step = 5.0
+value = 100.0
+
+[node name="SpasiPengaturan" type="Control" parent="PanelGelap/PanelPengaturan/VBoxPengaturan"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="TombolTutupPengaturan" type="TextureButton" parent="PanelGelap/PanelPengaturan/VBoxPengaturan"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_btn_normal")
+texture_pressed = ExtResource("4_btn_hover")
+texture_hover = ExtResource("4_btn_hover")
+texture_focused = ExtResource("4_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="PanelGelap/PanelPengaturan/VBoxPengaturan/TombolTutupPengaturan"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Kembali"
 label_settings = SubResource("LabelSettings_tombol")
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -193,6 +193,7 @@ size_flags_stretch_ratio = 1.9
 
 [node name="ScrollPrasasti" type="ScrollContainer" parent="MarginUtama/VBoxUtama/IsiUtama/PanelKiri"]
 layout_mode = 2
+follow_focus = true
 
 [node name="GridPrasasti" type="GridContainer" parent="MarginUtama/VBoxUtama/IsiUtama/PanelKiri/ScrollPrasasti"]
 layout_mode = 2

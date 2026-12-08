@@ -15,11 +15,28 @@ func _on_intro_selesai() -> void:
 	_sinkronkan_objektif_hutan()
 
 func _sinkronkan_objektif_hutan() -> void:
+	call_deferred("_terapkan_objektif_hutan")
+
+func _terapkan_objektif_hutan() -> void:
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	var status_jembatan: int = GameManager.quest_status.get("quest_jembatan_aksa", 0)
 	if GameManager.sedang_replay or status_jembatan >= 2:
-		GameManager.set_objektif("Nyalakan Altar Kuno (0/2)")
+		var teks_altar: String = "Nyalakan Altar Kuno (0/2)"
+		if get_tree().current_scene:
+			var portal = get_tree().current_scene.find_child("PortalBoss", true, false)
+			if portal and portal.has_method("ambil_teks_objektif_altar"):
+				var teks_portal: String = portal.ambil_teks_objektif_altar()
+				if teks_portal != "":
+					teks_altar = teks_portal
+		GameManager.set_objektif(teks_altar)
 	elif status_jembatan == 1:
-		GameManager.set_objektif("Kalahkan Slime di timur pondok")
+		var penebang = get_tree().current_scene.find_child("npc_penebang", true, false) if get_tree().current_scene else null
+		if penebang and penebang.has_method("sinkronkan_objektif_quest"):
+			penebang.sinkronkan_objektif_quest()
+		else:
+			GameManager.set_objektif("Kalahkan Slime di timur pondok")
 	else:
 		GameManager.set_objektif("Temui Pak Jati di dekat pondok")
 

@@ -128,6 +128,8 @@ func mulai_bicara() -> void:
 	
 	DialogManager.mulai_dialog(baris, self)
 	await DialogManager.dialog_selesai
+	if not is_inside_tree():
+		return
 	
 	if toko_ui and toko_ui.has_method("buka_toko"):
 		toko_ui.buka_toko()

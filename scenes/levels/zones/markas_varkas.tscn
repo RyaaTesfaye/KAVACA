@@ -1,4 +1,4 @@
-[gd_scene load_steps=127 format=4 uid="uid://dv33oyabhhbbf"]
+[gd_scene load_steps=126 format=4 uid="uid://dv33oyabhhbbf"]
 
 [ext_resource type="TileSet" uid="uid://dnaypo352dluq" path="res://assets/markas_varkas/tileset_ground.tres" id="1_ground"]
 [ext_resource type="TileSet" uid="uid://dg4w6lcha13l7" path="res://assets/markas_varkas/tileset_decals.tres" id="2_decals"]
@@ -42,7 +42,6 @@
 [ext_resource type="Script" uid="uid://c6kh4knq26yg" path="res://scripts/utils/objek_baca.gd" id="70_yjjjb"]
 [ext_resource type="Script" uid="uid://b0dfgce2k60uk" path="res://scripts/utils/area_dialog.gd" id="71_9klmg"]
 [ext_resource type="Script" uid="uid://ul0lbhmso5rg" path="res://scenes/actors/npcs/npc_dialog_sederhana.gd" id="72_3eti0"]
-[ext_resource type="PackedScene" path="res://scenes/actors/enemies/skeleton_mage.tscn" id="73_27ow9"]
 [ext_resource type="PackedScene" uid="uid://qoqp2nupoj1w" path="res://scenes/actors/enemies/skeleton_swordman.tscn" id="74_h7gwo"]
 [ext_resource type="Script" uid="uid://cps4bjygt2m6k" path="res://scripts/utils/cutscene_tahta_varkas.gd" id="75_xhfop"]
 [ext_resource type="Texture2D" uid="uid://bugorank7ue04" path="res://assets/sprites/NPCs/Lumberjack_Jack.png" id="76_fay1q"]
@@ -296,6 +295,7 @@ offset_left = -494.0
 offset_top = -289.0
 offset_right = 2034.0
 offset_bottom = 1591.0
+mouse_filter = 2
 color = Color(0.0313726, 0.0313726, 0.0470588, 1)
 
 [node name="GroundLayer" type="TileMapLayer" parent="."]
@@ -1517,7 +1517,7 @@ damage_kontak = 24
 warna_dasar = Color(0.92, 0.48, 0.96, 1)
 koin_drop = 12
 
-[node name="skeleton_mage" parent="Entities" instance=ExtResource("73_27ow9")]
+[node name="skeleton_bowman6" parent="Entities" instance=ExtResource("85_qyi98")]
 position = Vector2(528, 432)
 speed = 56.0
 max_hp = 7
@@ -1608,7 +1608,7 @@ max_hp = 6
 position = Vector2(1008, 720)
 max_hp = 4
 
-[node name="skeleton_mage2" parent="Entities" instance=ExtResource("73_27ow9")]
+[node name="skeleton_bowman7" parent="Entities" instance=ExtResource("85_qyi98")]
 position = Vector2(720, 768)
 max_hp = 6
 
@@ -1632,7 +1632,7 @@ max_hp = 5
 position = Vector2(592, 336)
 max_hp = 5
 
-[node name="skeleton_mage3" parent="Entities" instance=ExtResource("73_27ow9")]
+[node name="skeleton_bowman8" parent="Entities" instance=ExtResource("85_qyi98")]
 position = Vector2(832, 288)
 max_hp = 6
 

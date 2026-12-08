@@ -67,3 +67,26 @@ static func pasang_tombol(tombol: Button, tekstur_normal: Texture2D = null, teks
 	tombol.add_theme_stylebox_override("pressed", hover)
 	tombol.add_theme_stylebox_override("focus", fokus)
 	tombol.add_theme_stylebox_override("disabled", mati)
+
+static func pasang_slider_volume(slider: HSlider) -> void:
+	if slider == null:
+		return
+	slider.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var track: StyleBoxFlat = StyleBoxFlat.new()
+	track.bg_color = Color(0.08, 0.06, 0.06, 0.96)
+	track.border_color = Color(0.55, 0.44, 0.24, 0.9)
+	track.set_border_width_all(2)
+	track.set_corner_radius_all(4)
+	track.content_margin_top = 6
+	track.content_margin_bottom = 6
+
+	var fill: StyleBoxFlat = StyleBoxFlat.new()
+	fill.bg_color = WARNA_BORDER
+	fill.set_corner_radius_all(3)
+
+	var fill_hl: StyleBoxFlat = fill.duplicate() as StyleBoxFlat
+	fill_hl.bg_color = WARNA_BORDER_FOKUS
+
+	slider.add_theme_stylebox_override("slider", track)
+	slider.add_theme_stylebox_override("grabber_area", fill)
+	slider.add_theme_stylebox_override("grabber_area_highlight", fill_hl)

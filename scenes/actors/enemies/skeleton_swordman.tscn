@@ -208,8 +208,8 @@ tracks/4/keys = {
 "values": [0, 1, 2, 3]
 }
 
-[sub_resource type="Animation" id="Animation_attack_samping"]
-resource_name = "attack_samping"
+[sub_resource type="Animation" id="Animation_attack_horizon"]
+resource_name = "attack_horizon"
 length = 0.48
 step = 0.12
 tracks/0/type = "value"
@@ -470,8 +470,8 @@ tracks/4/keys = {
 "values": [0, 1, 2, 3, 4, 5]
 }
 
-[sub_resource type="Animation" id="Animation_idle_samping"]
-resource_name = "idle_samping"
+[sub_resource type="Animation" id="Animation_idle_horizon"]
+resource_name = "idle_horizon"
 length = 0.96
 loop_mode = 1
 step = 0.16
@@ -668,8 +668,8 @@ tracks/4/keys = {
 "values": [18, 19, 20, 21, 22, 23]
 }
 
-[sub_resource type="Animation" id="Animation_move_samping"]
-resource_name = "move_samping"
+[sub_resource type="Animation" id="Animation_move_horizon"]
+resource_name = "move_horizon"
 length = 0.72
 loop_mode = 1
 step = 0.12
@@ -864,8 +864,8 @@ tracks/4/keys = {
 "values": [0, 1, 2, 3]
 }
 
-[sub_resource type="Animation" id="Animation_take_damage_samping"]
-resource_name = "take_damage_samping"
+[sub_resource type="Animation" id="Animation_take_damage_horizon"]
+resource_name = "take_damage_horizon"
 length = 0.36
 step = 0.09
 tracks/0/type = "value"
@@ -934,17 +934,17 @@ _data = {
 &"RESET": SubResource("Animation_reset"),
 &"attack_atas": SubResource("Animation_attack_atas"),
 &"attack_bawah": SubResource("Animation_attack_bawah"),
-&"attack_samping": SubResource("Animation_attack_samping"),
+&"attack_horizon": SubResource("Animation_attack_horizon"),
 &"collapse": SubResource("Animation_collapse"),
 &"idle_atas": SubResource("Animation_idle_atas"),
 &"idle_bawah": SubResource("Animation_idle_bawah"),
-&"idle_samping": SubResource("Animation_idle_samping"),
+&"idle_horizon": SubResource("Animation_idle_horizon"),
 &"move_atas": SubResource("Animation_move_atas"),
 &"move_bawah": SubResource("Animation_move_bawah"),
-&"move_samping": SubResource("Animation_move_samping"),
+&"move_horizon": SubResource("Animation_move_horizon"),
 &"take_damage_atas": SubResource("Animation_take_damage_atas"),
 &"take_damage_bawah": SubResource("Animation_take_damage_bawah"),
-&"take_damage_samping": SubResource("Animation_take_damage_samping")
+&"take_damage_horizon": SubResource("Animation_take_damage_horizon")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_deteksi"]
@@ -967,13 +967,12 @@ collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_base")
 speed = 54.0
-max_hp = 4
+max_hp = 44
 koin_drop = 10
 tipe_serangan = "melee"
 jarak_serang = 28.0
 cooldown_serang = 1.4
 damage_serangan = 18
-sprite_hadap_kiri = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")

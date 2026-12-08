@@ -30,8 +30,9 @@ func _ready() -> void:
 		
 	berhenti_autopilot(arah_awal)
 	if label_interaksi:
-		label_interaksi.text = teks_interaksi
+		_perbarui_label_interaksi()
 		label_interaksi.visible = false
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
 	
 	if not area_interaksi.body_entered.is_connected(_on_area_entered):
 		area_interaksi.body_entered.connect(_on_area_entered)
@@ -42,6 +43,13 @@ func _ready() -> void:
 
 func _siapkan_npc() -> void:
 	pass
+
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	_perbarui_label_interaksi()
+
+func _perbarui_label_interaksi() -> void:
+	if label_interaksi:
+		label_interaksi.text = GameManager.format_teks_tombol(teks_interaksi)
 
 func _physics_process(delta: float) -> void:
 	if not sedang_tumbang:

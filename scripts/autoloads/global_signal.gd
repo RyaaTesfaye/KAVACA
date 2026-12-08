@@ -18,6 +18,7 @@ signal pakai_skill_armor(nama_armor: String)
 signal kamera_guncang(kekuatan: float, durasi: float)
 signal tampilkan_pesan(teks: String)
 signal objektif_berubah(teks: String)
+signal status_objektif_sementara(teks: String, durasi: float)
 signal toggle_pause
 signal stat_player_berubah
 signal player_berhasil_dash

@@ -10,14 +10,12 @@ extends Node
 @export var durasi_terjang: float = 0.22
 @export var jarak_terjang: float = 165.0
 @export var cooldown_terjang: float = 6.5
-@export var damage_terjang: int = 3
+@export var damage_terjang: int = 18
 @export var radius_terjang: float = 22.0
 
 @export var jeda_cas_full: float = 0.15
 @export var radius_full: float = 150.0
-@export var damage_full: int = 5
-@export var durasi_buff_full: float = 5.0
-@export var bonus_damage_full: int = 2
+@export var damage_full: int = 45
 @export var cooldown_full: float = 17.0
 
 @export var sfx_tameng: AudioStream = preload("res://assets/audio/sfx/shockwave.wav")
@@ -50,19 +48,26 @@ var visual_cas_full: Line2D = null
 
 func inisialisasi(p_player: CharacterBody2D) -> void:
 	player = p_player
+	if player:
+		visual_tameng = player.get_node_or_null("VisualTameng") as Node2D
+		visual_cas_full = player.get_node_or_null("VisualCasFull") as Line2D
+		if visual_tameng:
+			visual_tameng.visible = false
+		if visual_cas_full:
+			visual_cas_full.visible = false
 
 func _exit_tree() -> void:
 	reset_semua_skill()
 
 func _process(delta: float) -> void:
-	if visual_tameng and is_instance_valid(visual_tameng):
+	if visual_tameng and visual_tameng.visible:
 		waktu_pulse_tameng += delta * 5.0
 		var skala_p: float = 1.0 + sin(waktu_pulse_tameng) * 0.06
 		visual_tameng.scale = Vector2(skala_p, skala_p)
 		visual_tameng.rotation += delta * 1.4
 	if visual_buff_full and is_instance_valid(visual_buff_full):
 		visual_buff_full.rotation -= delta * 3.0
-	if visual_cas_full and is_instance_valid(visual_cas_full) and jeda_cas_full > 0.0:
+	if visual_cas_full and visual_cas_full.visible and jeda_cas_full > 0.0:
 		var rasio: float = clampf(sisa_cas_full / jeda_cas_full, 0.0, 1.0)
 		visual_cas_full.scale = Vector2(0.35 + rasio * 1.1, 0.35 + rasio * 1.1)
 
@@ -111,7 +116,7 @@ func coba_aktifkan(nama_armor: String) -> void:
 			aktifkan_resonansi_kavaca()
 
 func ambil_bonus_damage() -> int:
-	return bonus_damage_full if buff_full_aktif else 0
+	return 0
 
 func serap_damage_tameng(posisi_penyerang: Vector2) -> bool:
 	if not tameng_aktif or sisa_hit_tameng <= 0:
@@ -164,37 +169,19 @@ func _dorong_musuh_sekitar(radius: float, kuat: float, pusat: Vector2) -> void:
 				musuh.move_and_slide()
 
 func _pasang_visual_tameng() -> void:
-	if visual_tameng and is_instance_valid(visual_tameng):
-		visual_tameng.queue_free()
-	visual_tameng = Node2D.new()
-	visual_tameng.position = Vector2(0.0, -7.0)
-	visual_tameng.z_index = 6
-
-	var isi: Polygon2D = Polygon2D.new()
-	var tepi: Line2D = Line2D.new()
-	tepi.width = 2.0
-	tepi.closed = true
-	tepi.default_color = Color(1.0, 0.84, 0.38, 0.95)
-	var titik: PackedVector2Array = PackedVector2Array()
-	for i in range(8):
-		var sudut: float = TAU * float(i) / 8.0
-		titik.append(Vector2.RIGHT.rotated(sudut) * 16.0)
-	isi.polygon = titik
-	isi.color = Color(0.55, 0.78, 0.98, 0.24)
-	tepi.points = titik
-	visual_tameng.add_child(isi)
-	visual_tameng.add_child(tepi)
-	player.add_child(visual_tameng)
+	if visual_tameng:
+		visual_tameng.scale = Vector2.ONE
+		visual_tameng.rotation = 0.0
+		visual_tameng.visible = true
 
 func _matikan_tameng(dengan_pecah: bool) -> void:
-	if not tameng_aktif and visual_tameng == null:
+	if not tameng_aktif and (visual_tameng == null or not visual_tameng.visible):
 		return
 	tameng_aktif = false
 	sisa_durasi_tameng = 0.0
 	sisa_hit_tameng = 0
-	if visual_tameng and is_instance_valid(visual_tameng):
-		visual_tameng.queue_free()
-	visual_tameng = null
+	if visual_tameng:
+		visual_tameng.visible = false
 	if dengan_pecah and player and is_instance_valid(player):
 		_spawn_cincin(player.global_position + Vector2(0.0, -6.0), 14.0, 38.0, 0.22, Color(1.0, 0.9, 0.55, 0.95), Color(0.85, 0.92, 1.0, 0.7))
 	GlobalSignal.status_skill_aktif.emit("chest", false)
@@ -245,9 +232,9 @@ func _proses_terjang(delta: float) -> void:
 		timer_afterimage = 0.055
 		_spawn_afterimage()
 
-	var dmg_total: int = damage_terjang + GameManager.bonus_damage + ambil_bonus_damage()
+	var dmg_total: int = damage_terjang + GameManager.bonus_damage
 	if player.resonance_aktif:
-		dmg_total *= 2
+		dmg_total = int(round(float(dmg_total) * 1.5))
 
 	for musuh in get_tree().get_nodes_in_group("enemy"):
 		if musuh is Node2D and is_instance_valid(musuh) and not musuh.get("is_dead"):
@@ -333,25 +320,13 @@ func aktifkan_resonansi_kavaca() -> void:
 	_pasang_visual_cas_full()
 
 func _pasang_visual_cas_full() -> void:
-	if visual_cas_full and is_instance_valid(visual_cas_full):
-		visual_cas_full.queue_free()
-	visual_cas_full = Line2D.new()
-	visual_cas_full.width = 2.5
-	visual_cas_full.closed = true
-	visual_cas_full.default_color = Color(1.0, 0.88, 0.36, 0.95)
-	visual_cas_full.position = Vector2(0.0, -6.0)
-	visual_cas_full.z_index = 7
-	var titik: PackedVector2Array = PackedVector2Array()
-	for i in range(20):
-		var s: float = TAU * float(i) / 20.0
-		titik.append(Vector2.RIGHT.rotated(s) * 24.0)
-	visual_cas_full.points = titik
-	player.add_child(visual_cas_full)
+	if visual_cas_full:
+		visual_cas_full.scale = Vector2(1.45, 1.45)
+		visual_cas_full.visible = true
 
 func _lepas_ledakan_resonansi_kavaca() -> void:
-	if visual_cas_full and is_instance_valid(visual_cas_full):
-		visual_cas_full.queue_free()
-	visual_cas_full = null
+	if visual_cas_full:
+		visual_cas_full.visible = false
 	if player == null or not is_instance_valid(player) or player.is_dead:
 		GlobalSignal.status_skill_aktif.emit("boots", false)
 		return
@@ -369,9 +344,9 @@ func _lepas_ledakan_resonansi_kavaca() -> void:
 		var tw_f: Tween = player.create_tween()
 		tw_f.tween_property(player.sprite, "modulate", _warna_normal_player(), 0.26)
 
-	var dmg_aoe: int = damage_full + GameManager.bonus_damage * 2
+	var dmg_aoe: int = damage_full + GameManager.bonus_damage
 	if player.resonance_aktif:
-		dmg_aoe *= 2
+		dmg_aoe = int(round(float(dmg_aoe) * 1.5))
 
 	for musuh in get_tree().get_nodes_in_group("enemy"):
 		if musuh is Node2D and is_instance_valid(musuh) and not musuh.get("is_dead"):
@@ -385,7 +360,8 @@ func _lepas_ledakan_resonansi_kavaca() -> void:
 					musuh.velocity = arah_k * 260.0
 
 	_hancurkan_proyektil_dan_gas(pusat, radius_full)
-	_aktifkan_buff_full()
+	GlobalSignal.tampilkan_pesan.emit("Resonansi Kavaca! Gelombang Zirah Dilepaskan!")
+	GlobalSignal.status_skill_aktif.emit("boots", false)
 
 func _hancurkan_proyektil_dan_gas(pusat: Vector2, radius: float) -> void:
 	var daftar_hapus: Array[Node] = []
@@ -405,36 +381,12 @@ func _hancurkan_proyektil_dan_gas(pusat: Vector2, radius: float) -> void:
 			_spawn_cincin(target.global_position, 4.0, 16.0, 0.18, Color(1.0, 0.9, 0.45, 0.95), Color(0.5, 0.9, 1.0, 0.7))
 			target.queue_free()
 
-func _aktifkan_buff_full() -> void:
-	buff_full_aktif = true
-	sisa_buff_full = durasi_buff_full
-	if player.has_method("update_stat_player"):
-		player.update_stat_player()
-	if visual_buff_full and is_instance_valid(visual_buff_full):
-		visual_buff_full.queue_free()
-	visual_buff_full = Polygon2D.new()
-	var titik: PackedVector2Array = PackedVector2Array()
-	for i in range(16):
-		var s: float = TAU * float(i) / 16.0
-		var r: float = 15.0 if i % 2 == 0 else 11.5
-		titik.append(Vector2.RIGHT.rotated(s) * r)
-	visual_buff_full.polygon = titik
-	visual_buff_full.color = Color(1.0, 0.86, 0.35, 0.24)
-	visual_buff_full.position = Vector2(0.0, -5.0)
-	visual_buff_full.z_index = -1
-	player.add_child(visual_buff_full)
-	GlobalSignal.tampilkan_pesan.emit("Resonansi Kavaca! (+%d Damage selama %ds)" % [bonus_damage_full, int(durasi_buff_full)])
-
 func _matikan_buff_full() -> void:
-	if not buff_full_aktif and visual_buff_full == null:
-		return
 	buff_full_aktif = false
 	sisa_buff_full = 0.0
 	if visual_buff_full and is_instance_valid(visual_buff_full):
 		visual_buff_full.queue_free()
 	visual_buff_full = null
-	if player and is_instance_valid(player) and player.has_method("update_stat_player"):
-		player.update_stat_player()
 	GlobalSignal.status_skill_aktif.emit("boots", false)
 
 func _warna_normal_player() -> Color:
@@ -461,9 +413,8 @@ func reset_semua_skill() -> void:
 	_akhiri_terjang()
 	sedang_cas_full = false
 	sisa_cas_full = 0.0
-	if visual_cas_full and is_instance_valid(visual_cas_full):
-		visual_cas_full.queue_free()
-	visual_cas_full = null
+	if visual_cas_full:
+		visual_cas_full.visible = false
 	_matikan_buff_full()
 	sisa_cd_tameng = 0.0
 	sisa_cd_terjang = 0.0

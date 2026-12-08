@@ -16,6 +16,8 @@ func _ready() -> void:
 	collision_mask = 2
 	if id_monolog != "" and GameManager.cutscene_selesai.get(id_monolog, false):
 		sudah_terpicu = true
+		if objektif_baru.strip_edges() != "":
+			call_deferred("_pulihkan_objektif_jika_kosong")
 		return
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
@@ -25,6 +27,8 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if id_monolog != "" and GameManager.cutscene_selesai.get(id_monolog, false):
 		sudah_terpicu = true
+		if objektif_baru.strip_edges() != "":
+			call_deferred("_pulihkan_objektif_jika_kosong")
 		return
 		
 	sudah_terpicu = true
@@ -32,11 +36,17 @@ func _on_body_entered(body: Node2D) -> void:
 		GameManager.cutscene_selesai[id_monolog] = true
 		
 	await DialogManager.tunggu_fade_selesai()
+	if not is_inside_tree():
+		return
 	while GameManager.sedang_dialog or GameManager.sedang_cutscene:
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 		
 	if jeda_awal > 0.0:
 		await get_tree().create_timer(jeda_awal).timeout
+		if not is_inside_tree():
+			return
 		
 	if not is_instance_valid(body):
 		return
@@ -51,6 +61,29 @@ func _on_body_entered(body: Node2D) -> void:
 		if not antrean.is_empty():
 			DialogManager.mulai_dialog(antrean, body)
 			await DialogManager.dialog_selesai
+			if not is_inside_tree():
+				return
 			
 	if objektif_baru.strip_edges() != "":
-		GameManager.set_objektif(objektif_baru)
+		_terapkan_objektif_sinkron()
+
+func _pulihkan_objektif_jika_kosong() -> void:
+	if not is_inside_tree():
+		return
+	if GameManager.objektif_utama == "":
+		_terapkan_objektif_sinkron()
+
+func _terapkan_objektif_sinkron() -> void:
+	if not is_inside_tree():
+		return
+	if get_tree().current_scene:
+		var portal = get_tree().current_scene.find_child("PortalBoss", true, false)
+		if portal and portal.has_method("ambil_teks_objektif_altar"):
+			var jumlah_nyala: int = int(portal.get("jumlah_nyala"))
+			var portal_aktif: bool = bool(portal.get("portal_aktif"))
+			if jumlah_nyala > 0 or portal_aktif:
+				var teks_portal: String = portal.ambil_teks_objektif_altar()
+				if teks_portal != "":
+					GameManager.set_objektif(teks_portal)
+					return
+	GameManager.set_objektif(objektif_baru)

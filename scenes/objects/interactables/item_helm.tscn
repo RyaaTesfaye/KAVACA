@@ -1,24 +1,50 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/objects/interactables/item_helm.gd" id="1_ihelm"]
-[ext_resource type="Texture2D" uid="uid://brex0p52hmuwe" path="res://assets/sprites/ui/armor enable.png" id="2_armor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/armor.png" id="2_armor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Other/liontin_mira.png" id="3_liontin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_helm"]
 atlas = ExtResource("2_armor")
-region = Rect2(0, 0, 56, 56)
+region = Rect2(0, 0, 41, 35)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_helm"]
 radius = 14.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_hadiah"]
+font_size = 9
+font_color = Color(1, 0.92, 0.5, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
 
 [node name="ItemHelm" type="Area2D"]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_ihelm")
 
+[node name="Cahaya" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(1, 0.88, 0.35, 0.35)
+polygon = PackedVector2Array(14, 0, 12.93, 5.36, 9.9, 9.9, 5.36, 12.93, 0, 14, -5.36, 12.93, -9.9, 9.9, -12.93, 5.36, -14, 0, -12.93, -5.36, -9.9, -9.9, -5.36, -12.93, 0, -14, 5.36, -12.93, 9.9, -9.9, 12.93, -5.36)
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -6)
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.52, 0.52)
 texture = SubResource("AtlasTexture_helm")
+
+[node name="PermataLiontin" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -6)
+texture = ExtResource("3_liontin")
+
+[node name="LabelHadiah" type="Label" parent="."]
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 48.0
+offset_bottom = -16.0
+text = "Helm Kavaca"
+label_settings = SubResource("LabelSettings_hadiah")
+horizontal_alignment = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)

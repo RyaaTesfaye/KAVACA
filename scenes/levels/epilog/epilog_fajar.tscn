@@ -1,0 +1,192 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/epilog/epilog_controller.gd" id="1_ctrl"]
+[ext_resource type="FontFile" uid="uid://cfg6curt7h4ej" path="res://assets/fonts/alagard.ttf" id="2_alagard"]
+[ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="3_pixeloid"]
+[ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="4_pixeloid_bold"]
+[ext_resource type="Texture2D" uid="uid://bp54rdjhcfow4" path="res://assets/sprites/ui/all button_biasa.png" id="5_btn_normal"]
+[ext_resource type="Texture2D" uid="uid://drf4ov5ra7nbs" path="res://assets/sprites/ui/allbutton_hover.png" id="6_btn_hover"]
+[ext_resource type="PackedScene" uid="uid://cofjp7pkya1dg" path="res://scenes/actors/npcs/npc_pedagang.tscn" id="7_pedagang"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kredit_epilog"]
+content_margin_left = 30.0
+content_margin_top = 24.0
+content_margin_right = 30.0
+content_margin_bottom = 24.0
+bg_color = Color(0.11, 0.09, 0.08, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.86, 0.7, 0.36, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul_ep"]
+font = ExtResource("2_alagard")
+font_size = 42
+font_color = Color(0.96, 0.82, 0.42, 1)
+outline_size = 6
+outline_color = Color(0.03, 0.02, 0.02, 0.96)
+
+[sub_resource type="LabelSettings" id="LabelSettings_baris_ep"]
+font = ExtResource("3_pixeloid")
+font_size = 18
+font_color = Color(0.96, 0.94, 0.9, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="LabelSettings" id="LabelSettings_btn_ep"]
+font = ExtResource("4_pixeloid_bold")
+font_size = 18
+font_color = Color(0.98, 0.94, 0.84, 1)
+outline_size = 4
+outline_color = Color(0.05, 0.03, 0.02, 0.95)
+
+[node name="EpilogFajar" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="WadahDunia" type="Node2D" parent="."]
+
+[node name="CanvasModulateFajar" type="CanvasModulate" parent="WadahDunia"]
+color = Color(1.06, 0.94, 0.8, 1)
+
+[node name="PanggungPostCredit" type="Node2D" parent="."]
+visible = false
+
+[node name="LatarGelapPost" type="Polygon2D" parent="PanggungPostCredit"]
+z_index = -5
+color = Color(0.05, 0.04, 0.04, 1)
+polygon = PackedVector2Array(-400, -300, 400, -300, 400, 300, -400, 300)
+
+[node name="LantaiLapak" type="Polygon2D" parent="PanggungPostCredit"]
+z_index = -3
+color = Color(0.16, 0.12, 0.09, 1)
+polygon = PackedVector2Array(-110, 6, 110, 6, 128, 42, -128, 42)
+
+[node name="NpcKiDagang" parent="PanggungPostCredit" instance=ExtResource("7_pedagang")]
+position = Vector2(0, 12)
+bisa_interaksi = false
+
+[node name="KameraPost" type="Camera2D" parent="PanggungPostCredit"]
+position = Vector2(0, -10)
+zoom = Vector2(3, 3)
+
+[node name="LayarKreditEpilog" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="OverlayKredit" type="ColorRect" parent="LayarKreditEpilog"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.03, 0.96)
+
+[node name="PanelKredit" type="PanelContainer" parent="LayarKreditEpilog/OverlayKredit"]
+custom_minimum_size = Vector2(600, 460)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -230.0
+offset_right = 300.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kredit_epilog")
+
+[node name="VBoxKredit" type="VBoxContainer" parent="LayarKreditEpilog/OverlayKredit/PanelKredit"]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 1
+
+[node name="LabelTamat" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+layout_mode = 2
+text = "TAMAT - KREDIT"
+label_settings = SubResource("LabelSettings_judul_ep")
+horizontal_alignment = 1
+
+[node name="LabelSubTamat" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+layout_mode = 2
+text = "Warisan Zirah Kavaca & Liontin Mira telah kembali utuh."
+label_settings = SubResource("LabelSettings_baris_ep")
+horizontal_alignment = 1
+
+[node name="GarisKredit" type="ColorRect" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+custom_minimum_size = Vector2(420, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.86, 0.7, 0.36, 0.92)
+
+[node name="LabelKredit1" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+layout_mode = 2
+text = "Aditiya Rifky Arya Putra - Lead Developer"
+label_settings = SubResource("LabelSettings_baris_ep")
+horizontal_alignment = 1
+
+[node name="LabelKredit2" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+layout_mode = 2
+text = "Agung Kurniawan - Environment Designer"
+label_settings = SubResource("LabelSettings_baris_ep")
+horizontal_alignment = 1
+
+[node name="LabelKredit3" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+layout_mode = 2
+text = "Kaysa Rafa Aditya - Audio & Sound Designer"
+label_settings = SubResource("LabelSettings_baris_ep")
+horizontal_alignment = 1
+
+[node name="LabelKredit4" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+layout_mode = 2
+text = "Adjastya Budi Adjie - Level Designer"
+label_settings = SubResource("LabelSettings_baris_ep")
+horizontal_alignment = 1
+
+[node name="LabelKredit5" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+layout_mode = 2
+text = "Bramudya Melvan - Level Designer"
+label_settings = SubResource("LabelSettings_baris_ep")
+horizontal_alignment = 1
+
+[node name="LabelKredit6" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+layout_mode = 2
+text = "Achmad Nuhan T - Tester"
+label_settings = SubResource("LabelSettings_baris_ep")
+horizontal_alignment = 1
+
+[node name="Spasi" type="Control" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="TombolLanjut" type="TextureButton" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit"]
+texture_filter = 1
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_btn_normal")
+texture_pressed = ExtResource("6_btn_hover")
+texture_hover = ExtResource("6_btn_hover")
+texture_focused = ExtResource("6_btn_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LayarKreditEpilog/OverlayKredit/PanelKredit/VBoxKredit/TombolLanjut"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Lanjutkan"
+label_settings = SubResource("LabelSettings_btn_ep")
+horizontal_alignment = 1
+vertical_alignment = 1

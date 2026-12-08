@@ -4,7 +4,8 @@ var waktu_tunggu: float = 0.0
 
 func masuk() -> void:
 	aktor.velocity = Vector2.ZERO
-	aktor.anim.play("idle")
+	aktor.hadap_ke_target()
+	aktor.mainkan_anim("idle")
 	waktu_tunggu = 0.55 if aktor.sedang_fase_dua() else 0.9
 
 func update_physics(delta: float) -> void:
@@ -18,6 +19,7 @@ func update_physics(delta: float) -> void:
 		return
 		
 	aktor.hadap_ke_target()
+	aktor.mainkan_anim("idle")
 	waktu_tunggu -= delta
 	if waktu_tunggu <= 0.0:
 		pindah_state.emit("aksa_move")

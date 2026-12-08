@@ -21,18 +21,3 @@ export_presets.cfg
 desktop.ini
 Thumbs.db
 .DS_Store
-
-# Local AI tool configs & skills
-.antigravity/
-.agent/
-.agents/
-skills-lock.json
-.cursor/
-.cursorrules
-.windsurf/
-.windsurfrules
-.claude/
-.codex/
-CLAUDE.md
-GEMINI.md
-AGENTS.md

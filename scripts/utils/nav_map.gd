@@ -12,6 +12,8 @@ func _bake_tertunda() -> void:
 	if not is_inside_tree() or navigation_polygon == null:
 		return
 	await get_tree().physics_frame
+	if not is_inside_tree() or navigation_polygon == null:
+		return
 	await get_tree().physics_frame
 	if not is_inside_tree() or navigation_polygon == null:
 		return

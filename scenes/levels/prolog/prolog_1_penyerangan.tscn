@@ -365,7 +365,7 @@ offset_bottom = 1.0
 visible = false
 position = Vector2(-24, 6)
 script = ExtResource("3_npc")
-nama_npc = "Komandan Varkas"
+nama_npc = "Varkas"
 arah_awal = "kanan"
 bisa_interaksi = false
 

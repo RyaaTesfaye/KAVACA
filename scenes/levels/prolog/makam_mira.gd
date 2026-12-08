@@ -8,15 +8,27 @@ const TEX_IKON_BUNGA: Texture2D = preload("res://assets/sprites/Icons/Outline/Ot
 var player_dekat: bool = false
 var player_ref: Node2D = null
 var sudah_ziarah: bool = false
+var teks_interaksi_mentah: String = "[E] Ziarah Makam Ibu"
 
 func _ready() -> void:
 	if label_interaksi:
+		if label_interaksi.text.strip_edges() != "":
+			teks_interaksi_mentah = label_interaksi.text
+		_perbarui_label_interaksi()
 		label_interaksi.visible = false
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
 	if area_interaksi:
 		if not area_interaksi.body_entered.is_connected(_on_entered):
 			area_interaksi.body_entered.connect(_on_entered)
 		if not area_interaksi.body_exited.is_connected(_on_exited):
 			area_interaksi.body_exited.connect(_on_exited)
+
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	_perbarui_label_interaksi()
+
+func _perbarui_label_interaksi() -> void:
+	if label_interaksi:
+		label_interaksi.text = GameManager.format_teks_tombol(teks_interaksi_mentah)
 
 func _physics_process(_delta: float) -> void:
 	if label_interaksi:

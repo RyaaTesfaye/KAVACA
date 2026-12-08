@@ -27,6 +27,6 @@ func update_physics(delta: float) -> void:
 	var kemudi: Vector2 = kec_target - aktor.velocity
 	aktor.velocity += kemudi * aktor.akselerasi * delta
 	
-	aktor.hadap_ke_target()
-	aktor.anim.play("move")
+	aktor.perbarui_arah(arah)
+	aktor.mainkan_anim("move", arah)
 	aktor.move_and_slide()

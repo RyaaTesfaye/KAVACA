@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://b6ovtmkonv71k"]
+[gd_scene load_steps=37 format=3 uid="uid://b6ovtmkonv71k"]
 
 [ext_resource type="Texture2D" uid="uid://cth6ddm01nybe" path="res://assets/sprites/ui/bar hp kavaca.png" id="1_a660p"]
 [ext_resource type="Script" uid="uid://dwkuctd7ew1ba" path="res://scenes/ui/hud/hud.gd" id="1_m7evv"]
@@ -17,6 +17,13 @@
 [ext_resource type="FontFile" uid="uid://cfg6curt7h4ej" path="res://assets/fonts/alagard.ttf" id="14_alagard"]
 [ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="15_pixeloid_bold"]
 [ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="16_pixeloid"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_key_hud"]
+font = ExtResource("15_pixeloid_bold")
+font_size = 13
+font_color = Color(1, 0.92, 0.55, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_objektif"]
 content_margin_left = 10.0
@@ -38,6 +45,29 @@ corner_radius_bottom_left = 4
 font = ExtResource("16_pixeloid")
 font_size = 18
 font_color = Color(0.97, 0.95, 0.9, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.92)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status_sementara"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07, 0.13, 0.14, 0.86)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.88, 0.82, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_status_sementara"]
+font = ExtResource("16_pixeloid")
+font_size = 15
+font_color = Color(0.84, 0.98, 0.95, 1)
 outline_size = 3
 outline_color = Color(0, 0, 0, 0.92)
 
@@ -99,6 +129,22 @@ region = Rect2(171, 0, 56, 56)
 atlas = ExtResource("10_qd53f")
 region = Rect2(171, 0, 56, 56)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panduan_skill4"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14, 0.1, 0.05, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.86, 0.36, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="LabelSettings" id="LabelSettings_boss"]
 font = ExtResource("14_alagard")
 font_size = 32
@@ -142,11 +188,21 @@ layout_mode = 2
 texture_under = ExtResource("3_7kkr4")
 texture_progress = ExtResource("4_o6s6k")
 
+[node name="LabelTombolDash" type="Label" parent="MarginContainer/KiriAtas/MarginContainer/Dashbar"]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 16.0
+offset_right = 92.0
+offset_bottom = 34.0
+text = "[Shift]"
+label_settings = SubResource("LabelSettings_key_hud")
+
 [node name="MarginObjektif" type="MarginContainer" parent="MarginContainer/KiriAtas"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 12
 
 [node name="PanelObjektif" type="PanelContainer" parent="MarginContainer/KiriAtas/MarginObjektif"]
 visible = false
@@ -167,6 +223,32 @@ color = Color(0.96, 0.82, 0.44, 1)
 [node name="LabelObjektif" type="Label" parent="MarginContainer/KiriAtas/MarginObjektif/PanelObjektif/HBoxObjektif"]
 layout_mode = 2
 label_settings = SubResource("LabelSettings_objektif")
+
+[node name="MarginStatusSementara" type="MarginContainer" parent="MarginContainer/KiriAtas"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 6
+
+[node name="PanelStatusSementara" type="PanelContainer" parent="MarginContainer/KiriAtas/MarginStatusSementara"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_status_sementara")
+
+[node name="HBoxStatus" type="HBoxContainer" parent="MarginContainer/KiriAtas/MarginStatusSementara/PanelStatusSementara"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TandaStatus" type="ColorRect" parent="MarginContainer/KiriAtas/MarginStatusSementara/PanelStatusSementara/HBoxStatus"]
+custom_minimum_size = Vector2(6, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.45, 0.94, 0.86, 1)
+
+[node name="LabelStatusSementara" type="Label" parent="MarginContainer/KiriAtas/MarginStatusSementara/PanelStatusSementara/HBoxStatus"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_status_sementara")
 
 [node name="KananAtas" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2
@@ -194,6 +276,17 @@ texture_normal = ExtResource("6_devq0")
 texture_hover = ExtResource("7_a3iiw")
 stretch_mode = 5
 
+[node name="LabelTombolPause" type="Label" parent="MarginContainer/KananAtas/PauseButton"]
+visible = false
+layout_mode = 0
+offset_left = -16.0
+offset_top = 48.0
+offset_right = 72.0
+offset_bottom = 66.0
+text = "[Esc]"
+label_settings = SubResource("LabelSettings_key_hud")
+horizontal_alignment = 1
+
 [node name="KiriBawah" type="Control" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
@@ -214,6 +307,15 @@ offset_right = 85.0
 offset_bottom = 47.0
 text = "x3"
 label_settings = SubResource("LabelSettings_7kkr4")
+
+[node name="LabelTombolPotion" type="Label" parent="MarginContainer/KiriBawah"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 56.0
+offset_right = 72.0
+offset_bottom = 74.0
+text = "[Q]"
+label_settings = SubResource("LabelSettings_key_hud")
 
 [node name="TengahBawah" type="HBoxContainer" parent="MarginContainer"]
 custom_minimum_size = Vector2(60, 60)
@@ -273,7 +375,7 @@ visible = false
 layout_mode = 0
 offset_left = 6.0
 offset_top = 4.0
-offset_right = 24.0
+offset_right = 46.0
 offset_bottom = 26.0
 text = "1"
 label_settings = SubResource("LabelSettings_key_helm")
@@ -329,7 +431,7 @@ visible = false
 layout_mode = 0
 offset_left = 6.0
 offset_top = 4.0
-offset_right = 24.0
+offset_right = 46.0
 offset_bottom = 26.0
 text = "2"
 label_settings = SubResource("LabelSettings_key_helm")
@@ -385,7 +487,7 @@ visible = false
 layout_mode = 0
 offset_left = 6.0
 offset_top = 4.0
-offset_right = 24.0
+offset_right = 46.0
 offset_bottom = 26.0
 text = "3"
 label_settings = SubResource("LabelSettings_key_helm")
@@ -441,10 +543,27 @@ visible = false
 layout_mode = 0
 offset_left = 6.0
 offset_top = 4.0
-offset_right = 24.0
+offset_right = 46.0
 offset_bottom = 26.0
 text = "4"
 label_settings = SubResource("LabelSettings_key_helm")
+
+[node name="PanelPanduanSkill4" type="PanelContainer" parent="MarginContainer/TengahBawah/SlotBoots"]
+visible = false
+layout_mode = 0
+offset_left = -38.0
+offset_top = -42.0
+offset_right = 122.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panduan_skill4")
+
+[node name="LabelPanduanSkill4" type="Label" parent="MarginContainer/TengahBawah/SlotBoots/PanelPanduanSkill4"]
+layout_mode = 2
+text = "Tekan [4]!"
+label_settings = SubResource("LabelSettings_key_hud")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BossBarContainer" type="VBoxContainer" parent="MarginContainer"]
 visible = false

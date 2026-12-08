@@ -15,6 +15,7 @@ const TEX_IKON_FOOD: Texture2D = preload("res://assets/sprites/Icons/Outline/Foo
 @onready var area_reuni: Area2D = $AreaReuniDarma
 @onready var visual_arah_darma: Node2D = $AreaReuniDarma/VisualArahDarma
 @onready var zona_dash: Node2D = $LingkunganMap/ZonaLatihanDash
+@onready var label_zona_dash: Label = get_node_or_null("LingkunganMap/ZonaLatihanDash/LabelDash") as Label
 @onready var gerbang_desa: Area2D = $GerbangDesa
 @onready var visual_gerbang: Node2D = $GerbangDesa/VisualGerbang
 
@@ -33,6 +34,8 @@ func _ready() -> void:
 		visual_gerbang.visible = false
 	if zona_dash:
 		zona_dash.visible = false
+	_perbarui_label_zona_dash()
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
 	if npc_darma:
 		npc_darma.bisa_interaksi = false
 		
@@ -56,9 +59,20 @@ func _ready() -> void:
 	_susun_cutscene_reuni()
 	
 	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
 	await DialogManager.tunggu_fade_selesai()
+	if not is_inside_tree():
+		return
 	DialogManager.tampilkan_banner_area("PROLOG III", "SUMPAH DI ATAS ABU", 2.5)
 	_jalankan_kedatangan()
+
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	_perbarui_label_zona_dash()
+
+func _perbarui_label_zona_dash() -> void:
+	if label_zona_dash:
+		label_zona_dash.text = GameManager.format_teks_tombol("ZONA DASH [SHIFT]")
 
 func _process(delta: float) -> void:
 	if cooldown_pesan_gerbang > 0.0:
@@ -72,13 +86,10 @@ func _process(delta: float) -> void:
 		zona_dash.modulate.a = 0.72 + 0.25 * sin(waktu_visual * 5.0)
 
 func _jalankan_kedatangan() -> void:
-	await get_tree().create_timer(0.65).timeout
-	var baris_masuk: Array[DialogBaris] = [
-		DialogBaris.buat("player", "Sunyi sekali... bau abu dan kayu hangus seolah masih menempel di udara sejak sepuluh tahun lalu.", "Baskara"),
-		DialogBaris.buat("player", "Ada batu nisan kecil di pinggir kebun lama... itu pasti pusara Ibu. Aku harus mampir sebentar.", "Baskara")
-	]
-	DialogManager.mulai_dialog(baris_masuk, baskara)
-	await DialogManager.dialog_selesai
+	await get_tree().create_timer(0.45).timeout
+	if not is_inside_tree() or not is_instance_valid(baskara):
+		return
+	DialogManager.tampilkan_gumam_berjalan(baskara, "Baskara", "Bau abu sejak sepuluh tahun lalu masih terasa... ada pusara Ibu di pinggir kebun lama.", 3.2)
 	GameManager.set_objektif("Ziarah ke Makam Ibu atau temui Darma di Timur")
 	GlobalSignal.tampilkan_pesan.emit("Ziarah ke Makam Mira [E] atau menuju rumah lama di Timur [WASD]")
 
@@ -126,6 +137,8 @@ func _susun_cutscene_reuni() -> void:
 func _jalankan_reuni() -> void:
 	cutscene_reuni.mulai_cutscene()
 	await cutscene_reuni.cutscene_berakhir
+	if not is_inside_tree():
+		return
 	if npc_darma and baskara:
 		AudioManager.play_sfx(sfx_lempar_pedang, 0.06)
 		EfekIkonTerbang.lempar_ikon(
@@ -142,6 +155,8 @@ func _jalankan_reuni() -> void:
 			1.1
 		)
 		await get_tree().create_timer(0.52).timeout
+		if not is_inside_tree() or not is_instance_valid(baskara):
+			return
 		baskara.sprite.modulate = Color(2.0, 1.9, 1.4, 1.0)
 		var tw_tangkap = create_tween()
 		tw_tangkap.tween_property(baskara.sprite, "modulate", Color.WHITE, 0.25)
@@ -184,13 +199,10 @@ func _on_dummy_terpukul(_total: int) -> void:
 		sedang_transisi_tahap = false
 
 func _mulai_tahap_2_dash() -> void:
-	await get_tree().create_timer(0.35).timeout
-	var baris: Array[DialogBaris] = [
-		DialogBaris.buat("npc_darma", "Lumayan. Peganganmu nggak gemetar, tapi langkahmu masih kaku.", "Darma"),
-		DialogBaris.buat("npc_darma", "Musuh di luar sana nggak bakal diam nunggu ditebas. Coba melesat menghindar di halaman depan, cari celah sebelum pukulannya jatuh.", "Darma")
-	]
-	DialogManager.mulai_dialog(baris, npc_darma)
-	await DialogManager.dialog_selesai
+	await get_tree().create_timer(0.2).timeout
+	if not is_inside_tree():
+		return
+	DialogManager.tampilkan_gumam_berjalan(npc_darma, "Darma", "Lumayan! Sekarang coba melesat menghindar di halaman depan!", 2.8)
 	
 	_set_tahap(2)
 	hitung_dash = 0
@@ -217,13 +229,10 @@ func _on_player_dash() -> void:
 		sedang_transisi_tahap = false
 
 func _mulai_tahap_3_potion() -> void:
-	await get_tree().create_timer(0.35).timeout
-	var baris: Array[DialogBaris] = [
-		DialogBaris.buat("npc_darma", "Nah, gitu baru enak dilihat. Cepat, nggak banyak gerak sia-sia.", "Darma"),
-		DialogBaris.buat("npc_darma", "Satu lagi. Di luar sana kamu pasti kena pukul juga. Jangan sok kuat, begitu napas mulai habis, langsung teguk ramuan ini.", "Darma")
-	]
-	DialogManager.mulai_dialog(baris, npc_darma)
-	await DialogManager.dialog_selesai
+	await get_tree().create_timer(0.2).timeout
+	if not is_inside_tree():
+		return
+	DialogManager.tampilkan_gumam_berjalan(npc_darma, "Darma", "Bagus! Satu lagi, jangan sok kuat kalau luka, langsung teguk ramuan ini!", 3.0)
 	
 	if npc_darma and baskara:
 		EfekIkonTerbang.lempar_ikon(
@@ -240,6 +249,8 @@ func _mulai_tahap_3_potion() -> void:
 			1.0
 		)
 		await get_tree().create_timer(0.46).timeout
+		if not is_inside_tree():
+			return
 	
 	# Pastikan stok Potion minimal 3 dan HP berkurang sedikit agar latihan [Q] pasti bisa dipakai
 	GameManager.potion = maxi(GameManager.potion, 3)
@@ -264,6 +275,8 @@ func _on_player_potion() -> void:
 
 func _selesaikan_latihan() -> void:
 	await get_tree().create_timer(0.4).timeout
+	if not is_inside_tree():
+		return
 	GameManager.pulihkan_penuh()
 	if baskara:
 		baskara.set_mode_kontrol(PlayerScript.ModeKontrol.NORMAL)
@@ -276,6 +289,8 @@ func _selesaikan_latihan() -> void:
 	]
 	DialogManager.mulai_dialog(baris, npc_darma)
 	await DialogManager.dialog_selesai
+	if not is_inside_tree():
+		return
 	
 	_set_tahap(4)
 	if visual_gerbang:

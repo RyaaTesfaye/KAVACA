@@ -1,4 +1,4 @@
-[gd_scene load_steps=85 format=4 uid="uid://cp2l3jc328ivh"]
+[gd_scene load_steps=84 format=4 uid="uid://cp2l3jc328ivh"]
 
 [ext_resource type="Texture2D" uid="uid://cr0ba17yxp58l" path="res://assets/tilesets/Tiles/Grass/Grass_2_Middle.png" id="1_grass_mid"]
 [ext_resource type="Texture2D" uid="uid://b2royg8ni0m8h" path="res://assets/tilesets/Tiles/Grass/Grass_Tiles_2.png" id="2_grass_tiles"]
@@ -42,7 +42,6 @@
 [ext_resource type="Script" uid="uid://d3mj5kowjqo5d" path="res://scripts/utils/batas_kamera.gd" id="64_4wjv4"]
 [ext_resource type="PackedScene" uid="uid://dla71xjxxneuf" path="res://scenes/objects/interactables/shrine.tscn" id="81_vxheo"]
 [ext_resource type="PackedScene" uid="uid://bqbvr0mcw8sc" path="res://scenes/actors/enemies/slime_ijogede.tscn" id="85_kpuya"]
-[ext_resource type="PackedScene" path="res://scenes/actors/enemies/skeleton_mage.tscn" id="85_kxh4e"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas_grass_mid"]
 texture = ExtResource("1_grass_mid")
@@ -623,10 +622,10 @@ max_hp = 4
 position = Vector2(688, 176)
 max_hp = 4
 
-[node name="skeleton_mage" parent="entitas" instance=ExtResource("85_kxh4e")]
+[node name="skeleton_bowman4" parent="entitas" instance=ExtResource("26_skel_bw")]
 position = Vector2(436, 176)
 
-[node name="skeleton_mage2" parent="entitas" instance=ExtResource("85_kxh4e")]
+[node name="skeleton_bowman5" parent="entitas" instance=ExtResource("26_skel_bw")]
 position = Vector2(756, 232)
 
 [node name="bombschroom2" parent="entitas" instance=ExtResource("24_bomb")]

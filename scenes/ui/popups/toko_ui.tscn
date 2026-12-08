@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/popups/toko_ui.gd" id="1_toko"]
 [ext_resource type="Texture2D" uid="uid://ckhntqv86djfe" path="res://assets/sprites/ui/koin kavaca.png" id="2_koin"]
@@ -8,6 +8,17 @@
 [ext_resource type="FontFile" uid="uid://cfg6curt7h4ej" path="res://assets/fonts/alagard.ttf" id="6_alagard"]
 [ext_resource type="FontFile" uid="uid://f2fehq3avpe1" path="res://assets/fonts/PixeloidSans.ttf" id="7_pixeloid"]
 [ext_resource type="FontFile" uid="uid://dlbmpju85x3mn" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="8_pixeloid_bold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/potion kavaca.png" id="9_potion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Icons/Outline/Tool_Icons_Outline.png" id="10_tool"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Icons/Outline/Resources_Icons_Outline.png" id="11_res"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_batu_asah"]
+atlas = ExtResource("10_tool")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jimat_hp"]
+atlas = ExtResource("11_res")
+region = Rect2(64, 32, 16, 16)
 
 [sub_resource type="LabelSettings" id="LabelSettings_judul"]
 font = ExtResource("6_alagard")
@@ -107,6 +118,7 @@ theme_override_constants/separation = 12
 [node name="Ikon" type="TextureRect" parent="LatarGelap/PanelToko/VBoxUtama/BarisPotion"]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
+texture = ExtResource("9_potion")
 expand_mode = 1
 stretch_mode = 5
 
@@ -148,6 +160,7 @@ theme_override_constants/separation = 12
 [node name="Ikon" type="TextureRect" parent="LatarGelap/PanelToko/VBoxUtama/BarisDamage"]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
+texture = SubResource("AtlasTexture_batu_asah")
 expand_mode = 1
 stretch_mode = 5
 
@@ -189,6 +202,7 @@ theme_override_constants/separation = 12
 [node name="Ikon" type="TextureRect" parent="LatarGelap/PanelToko/VBoxUtama/BarisHP"]
 custom_minimum_size = Vector2(42, 42)
 layout_mode = 2
+texture = SubResource("AtlasTexture_jimat_hp")
 expand_mode = 1
 stretch_mode = 5
 

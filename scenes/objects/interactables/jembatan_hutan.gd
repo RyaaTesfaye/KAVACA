@@ -13,6 +13,7 @@ extends StaticBody2D
 
 var sudah_utuh: bool = false
 var player_dekat: bool = false
+var teks_periksa_mentah: String = "[E] Jembatan Runtuh"
 
 func _ready() -> void:
 	if tekstur_rusak_custom and visual_rusak.has_node("SpriteCustomRusak"):
@@ -35,7 +36,18 @@ func _ready() -> void:
 	if not area_periksa.body_exited.is_connected(_on_area_exited):
 		area_periksa.body_exited.connect(_on_area_exited)
 		
+	if label_periksa and label_periksa.text.strip_edges() != "":
+		teks_periksa_mentah = label_periksa.text
+	_perbarui_label_periksa()
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
 	cek_status_jembatan()
+
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	_perbarui_label_periksa()
+
+func _perbarui_label_periksa() -> void:
+	if label_periksa:
+		label_periksa.text = GameManager.format_teks_tombol(teks_periksa_mentah)
 
 func _physics_process(_delta: float) -> void:
 	if label_periksa:

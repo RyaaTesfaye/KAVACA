@@ -18,6 +18,7 @@ var label_info: Label
 func _ready() -> void:
 	collision_mask = 2
 	_buat_label_interaksi()
+	GameManager.perangkat_input_berubah.connect(_on_perangkat_input_berubah)
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 	if not body_exited.is_connected(_on_body_exited):
@@ -25,7 +26,7 @@ func _ready() -> void:
 
 func _buat_label_interaksi() -> void:
 	label_info = Label.new()
-	label_info.text = teks_interaksi
+	label_info.text = GameManager.format_teks_tombol(teks_interaksi)
 	var ls = LabelSettings.new()
 	ls.font_size = 9
 	ls.font_color = Color(0.98, 0.92, 0.58, 1.0)
@@ -37,6 +38,10 @@ func _buat_label_interaksi() -> void:
 	label_info.size = Vector2(110, 16)
 	label_info.visible = false
 	add_child(label_info)
+
+func _on_perangkat_input_berubah(_pakai_gamepad: bool) -> void:
+	if label_info:
+		label_info.text = GameManager.format_teks_tombol(teks_interaksi)
 
 func _physics_process(_delta: float) -> void:
 	if label_info:

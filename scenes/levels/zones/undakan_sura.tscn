@@ -1,4 +1,4 @@
-[gd_scene load_steps=112 format=4 uid="uid://0hqh6x1mjrww"]
+[gd_scene load_steps=111 format=4 uid="uid://0hqh6x1mjrww"]
 
 [ext_resource type="Texture2D" uid="uid://b2royg8ni0m8h" path="res://assets/tilesets/Tiles/Grass/Grass_Tiles_2.png" id="1_s2ed1"]
 [ext_resource type="Texture2D" uid="uid://cr0ba17yxp58l" path="res://assets/tilesets/Tiles/Grass/Grass_2_Middle.png" id="2_de8q5"]
@@ -35,7 +35,6 @@
 [ext_resource type="Script" uid="uid://b0dfgce2k60uk" path="res://scripts/utils/area_dialog.gd" id="73_65szu"]
 [ext_resource type="Script" uid="uid://ul0lbhmso5rg" path="res://scenes/actors/npcs/npc_dialog_sederhana.gd" id="74_aipva"]
 [ext_resource type="PackedScene" path="res://scenes/actors/enemies/skeleton_bowman.tscn" id="75_9bp04"]
-[ext_resource type="PackedScene" path="res://scenes/actors/enemies/skeleton_mage.tscn" id="76_ullii"]
 [ext_resource type="Texture2D" uid="uid://ckyqwux5xh40s" path="res://assets/sprites/NPCs/Fisherman_Fin.png" id="77_o60az"]
 [ext_resource type="Script" uid="uid://d3mj5kowjqo5d" path="res://scripts/utils/batas_kamera.gd" id="78_stbr2"]
 [ext_resource type="PackedScene" uid="uid://dla71xjxxneuf" path="res://scenes/objects/interactables/shrine.tscn" id="81_te06s"]
@@ -3933,7 +3932,7 @@ zone_id = "undakan_sura"
 y_sort_enabled = true
 position = Vector2(224, 384)
 script = ExtResource("74_aipva")
-daftar_baris_bicara = Array[String](["Hei, anak muda! Jangan asal lari naik tangga batu itu. Undakan di atas sempit, licin kena percikan air terjun, dan penuh jamur peledak.", "Di dataran paling atas ada penyihir tengkorak yang menjaga celah menuju Lintasan Maruta. Atur napas dan jangan sampai tersudut di tebing."])
+daftar_baris_bicara = Array[String](["Hei, anak muda! Jangan asal lari naik tangga batu itu. Undakan di atas sempit, licin kena percikan air terjun, dan penuh jamur peledak.", "Di dataran paling atas ada pemanah tengkorak yang menjaga celah menuju Lintasan Maruta. Atur napas dan jangan sampai tersudut di tebing."])
 daftar_balasan_baskara = Array[String](["Terima kasih peringatannya, Bang. Saya memang harus menembus sampai puncak sana.", "Akan saya ingat. Setelah latihan dari Ayah, langkah saya nggak gampang goyah lagi."])
 nama_npc = "Jaka"
 teks_interaksi = "[E] Tanya Jaka"
@@ -3989,7 +3988,7 @@ max_hp = 4
 position = Vector2(24, 190)
 max_hp = 4
 
-[node name="skeleton_mage" parent="entitas" instance=ExtResource("76_ullii")]
+[node name="skeleton_bowman5" parent="entitas" instance=ExtResource("75_9bp04")]
 position = Vector2(192, 48)
 damage_kontak = 20
 
@@ -4028,7 +4027,7 @@ max_hp = 4
 position = Vector2(104, 212)
 max_hp = 4
 
-[node name="skeleton_mage2" parent="entitas" instance=ExtResource("76_ullii")]
+[node name="skeleton_bowman6" parent="entitas" instance=ExtResource("75_9bp04")]
 position = Vector2(144, 108)
 
 [node name="slime_ijogede" parent="entitas" instance=ExtResource("85_nie96")]

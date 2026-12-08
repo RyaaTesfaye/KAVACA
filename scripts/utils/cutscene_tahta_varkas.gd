@@ -19,6 +19,7 @@ func _ready() -> void:
 		if varkas_node:
 			varkas_node.queue_free()
 		_buka_portal_pasca_cutscene()
+		call_deferred("_pulihkan_objektif_tahta")
 	else:
 		if varkas_node:
 			varkas_node.visible = true
@@ -36,6 +37,16 @@ func _buka_portal_pasca_cutscene() -> void:
 	else:
 		portal_node.visible = true
 		portal_node.set_deferred("monitoring", true)
+
+func _pulihkan_objektif_tahta() -> void:
+	if not is_inside_tree() or portal_node == null:
+		return
+	if bool(portal_node.get("portal_aktif")):
+		GameManager.set_objektif("Kejar Varkas lewat Portal Tahta")
+	elif portal_node.has_method("ambil_teks_objektif_altar"):
+		var teks_altar: String = portal_node.ambil_teks_objektif_altar()
+		if teks_altar != "":
+			GameManager.set_objektif(teks_altar)
 
 func _on_body_entered(body: Node2D) -> void:
 	if sudah_terpicu or not body.is_in_group("player"):
@@ -64,6 +75,8 @@ func _jalankan_konfrontasi(player: Node2D) -> void:
 		await tw_cam.finished
 	else:
 		await get_tree().create_timer(0.35).timeout
+	if not is_inside_tree() or not is_instance_valid(player):
+		return
 	
 	var baris_konfrontasi: Array[DialogBaris] = [
 		DialogBaris.buat("BossVarkas", "Akhirnya anak Darma datang juga sampai ke ruang tahtaku. Aku kira kau mati beku di jalan.", "Varkas"),
@@ -75,6 +88,8 @@ func _jalankan_konfrontasi(player: Node2D) -> void:
 	
 	DialogManager.mulai_dialog(baris_konfrontasi, varkas_node if varkas_node else self)
 	await DialogManager.dialog_selesai
+	if not is_inside_tree() or not is_instance_valid(player):
+		return
 	
 	if varkas_node and is_instance_valid(varkas_node):
 		AudioManager.play_sfx(sfx_kabur, 0.05)
@@ -93,20 +108,29 @@ func _jalankan_konfrontasi(player: Node2D) -> void:
 		tw.tween_property(varkas_node, "modulate", Color(0.25, 0.05, 0.35, 0.0), 0.45)
 		tw.tween_property(varkas_node, "scale", Vector2(0.5, 1.4), 0.45)
 		await tw.finished
-		varkas_node.queue_free()
+		if not is_inside_tree():
+			return
+		if is_instance_valid(varkas_node):
+			varkas_node.queue_free()
 		
 	await get_tree().create_timer(0.25).timeout
+	if not is_inside_tree() or not is_instance_valid(player):
+		return
 	
 	if cam and is_instance_valid(cam):
 		var tw_balik: Tween = create_tween()
 		tw_balik.tween_property(cam, "position", Vector2.ZERO, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		await tw_balik.finished
+		if not is_inside_tree() or not is_instance_valid(player):
+			return
 		
 	var baris_reaksi: Array[DialogBaris] = [
 		DialogBaris.buat("player", "Dia kabur lewat portal itu... nggak akan kubiarkan lolos. Aku menyusul sekarang!", "Baskara")
 	]
 	DialogManager.mulai_dialog(baris_reaksi, player)
 	await DialogManager.dialog_selesai
+	if not is_inside_tree() or not is_instance_valid(player):
+		return
 	
 	_buka_portal_pasca_cutscene()
 	GameManager.sedang_cutscene = false

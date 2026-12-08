@@ -13,7 +13,7 @@ var bayangan: Polygon2D = null
 func masuk() -> void:
 	aktor.velocity = Vector2.ZERO
 	aktor.hadap_ke_target()
-	aktor.anim.play("idle")
+	aktor.mainkan_anim("idle")
 	
 	fase = FaseSlam.PERSIAPAN
 	waktu = 0.28
